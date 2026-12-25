@@ -3796,8 +3796,9 @@ bit-for-bit identical to the published one (SHA-256
 <h2 id="next-executable-steps">Next executable steps<a class="headerlink" href="#next-executable-steps" title="Permanent link">&para;</a></h2>
 <ol>
 <li>Once GitHub Actions runs for the account: let <code>verify</code> run on its four platforms and record the
-   results here; switch Pages back to the <code>pages</code> workflow (<code>build_type=workflow</code>); publish 1.0.1
-   through the <code>release</code> workflow (macOS builds, attestations, desktop packages built on Ubuntu 22.04).</li>
+   results here, and add its status badge back to the README; switch Pages back to the <code>pages</code>
+   workflow (<code>build_type=workflow</code>); publish 1.0.1 through the <code>release</code> workflow (macOS builds,
+   attestations, desktop packages built on Ubuntu 22.04).</li>
 <li>M5: iOS and the desktop app on macOS need a Mac (or the CI runners above); physical phones and
    real ARM64 hardware need devices. The same journeys apply (<code>apps/mobile/tests/mobile.e2e.mjs</code>
    drives emulators only by design).</li>
