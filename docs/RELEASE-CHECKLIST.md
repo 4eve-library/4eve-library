@@ -81,6 +81,35 @@ not published if a step fails; write down any exception in the release notes.
     repository exists; open the next `Unreleased` section; archive the verification logs with the
     release.
 
+## When GitHub Actions is unavailable
+
+What 1.0.0 needed (GitHub started no job for the account). The same files are built by hand from the
+tag's commit; they have no attestations, and the release text says so (`--built-locally`).
+
+1. **Windows**: `node scripts/release.mjs --version X.Y.Z --output dist --platform windows-x86_64`;
+   the installer with the steps of 9a (`cargo build --release -p four_eve_cli`,
+   `pnpm --filter @4eve/web build`, `prepare.mjs`, `npx @tauri-apps/cli@2.13.1 build`), renamed
+   `4eve-desktop-X.Y.Z-windows-x86_64-setup.exe`.
+2. **Linux command-line tools** in a `rust:<toolchain>-bookworm` container (glibc 2.36): the
+   reproducible build for `x86_64-unknown-linux-gnu` and, with `gcc-aarch64-linux-gnu`, for
+   `aarch64-unknown-linux-gnu`, with the settings of `deploy/docker/Dockerfile`; then, on Linux,
+   `node scripts/release.mjs --version X.Y.Z --output dist --bin <binary> --platform linux-x86_64`
+   (and `linux-aarch64`).
+3. **Linux desktop packages**: on Linux with WebKitGTK 4.1, the steps of 9a with the Linux CLI as the
+   sidecar (`APPIMAGE_EXTRACT_AND_RUN=1` where FUSE is missing), renamed
+   `4eve-desktop-X.Y.Z-linux-x86_64.AppImage` and `.deb`.
+4. **Android**: 9b with `FOUR_EVE_ANDROID_KEYSTORE`, `FOUR_EVE_ANDROID_KEYSTORE_PASSWORD` and
+   `FOUR_EVE_ANDROID_KEY_ALIAS` set (`plugins/release-signing.js`) and
+   `-PreactNativeArchitectures=arm64-v8a,armeabi-v7a,x86_64`; `apksigner verify --print-certs` must
+   show the digest in `apps/mobile/release-certificate.txt`. Renamed `4eve-android-X.Y.Z.apk`.
+5. **Publish**: smoke-test every file as in 9; copy `sbom/*.cdx.json` next to them; `sha256sum *`
+   into `SHA256SUMS`;
+   `node scripts/release-notes.mjs --version X.Y.Z --dist dist --built-locally "on …" > notes.md`;
+   push the tag, then `gh release create vX.Y.Z dist/* --verify-tag --title "4Eve Library X.Y.Z"
+   --notes-file notes.md`.
+6. **Site**: `node site/build.mjs`, then publish `target/site/html` (with an empty `.nojekyll`) to
+   the `gh-pages` branch, with Pages building from that branch.
+
 ## Not available yet
 
 * Project root keys, their holders and the timestamp host are owner decisions

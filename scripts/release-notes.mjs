@@ -6,15 +6,18 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { REPOSITORY, classify, formatSize } from "./downloads.mjs";
+import { KINDS, REPOSITORY, classify, formatSize } from "./downloads.mjs";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
 const opt = (f) => (args.includes(f) ? args[args.indexOf(f) + 1] : undefined);
 const version = opt("--version");
 const dist = opt("--dist");
+// Where the files were built when GitHub Actions could not build them (no attestations then), e.g.
+// "on Windows 11 and in a Debian 12 container"; the marker below tells the site's download page.
+const builtLocally = opt("--built-locally");
 if (!version || !dist) {
-  console.error("usage: node scripts/release-notes.mjs --version X.Y.Z --dist <directory of release files>");
+  console.error('usage: node scripts/release-notes.mjs --version X.Y.Z --dist <directory of release files> [--built-locally "on …"]');
   process.exit(2);
 }
 
@@ -51,17 +54,35 @@ lines.push(
   `The [download page](${site}/download/) (also [in Romanian](${site}/ro/download/)) explains which file to choose. The desktop installers are not code-signed yet, so Windows SmartScreen and macOS Gatekeeper ask before the first start; the page says how to check the file and continue.`,
   "",
 );
+if (!files.some((f) => KINDS.some((k) => k.os === "macos" && k.re.test(f.name)))) {
+  lines.push(`This version has no macOS builds; on a Mac, build it from source ([docs/BUILD.md](${blob}/docs/BUILD.md)).`, "");
+}
 if (certificate) lines.push(`The Android app is signed with the project's key, whose certificate SHA-256 is \`${certificate}\`.`, "");
+lines.push("## Check a download", "");
+if (builtLocally) {
+  lines.push(
+    `These files were built by the maintainer from this tag ${builtLocally}, because GitHub Actions was not available to the project when this version was published; they have no build-provenance attestations. Every file is listed in \`SHA256SUMS\`:`,
+    "",
+    "```sh",
+    "sha256sum --check --ignore-missing SHA256SUMS      # macOS: shasum -a 256 --check --ignore-missing SHA256SUMS",
+    "```",
+    "",
+    "On Windows: `Get-FileHash <file> -Algorithm SHA256` in PowerShell, compared with the line for that file.",
+    "",
+  );
+} else {
+  lines.push(
+    "Every file was built by GitHub Actions from this tag, is listed in `SHA256SUMS` and has a build-provenance attestation:",
+    "",
+    "```sh",
+    "sha256sum --check --ignore-missing SHA256SUMS      # macOS: shasum -a 256 --check --ignore-missing SHA256SUMS",
+    `gh attestation verify <file> --repo ${REPOSITORY}`,
+    "```",
+    "",
+  );
+}
 lines.push(
-  "## Check a download",
-  "",
-  "Every file was built by GitHub Actions from this tag, is listed in `SHA256SUMS` and has a build-provenance attestation:",
-  "",
-  "```sh",
-  "sha256sum --check --ignore-missing SHA256SUMS      # macOS: shasum -a 256 --check --ignore-missing SHA256SUMS",
-  `gh attestation verify <file> --repo ${REPOSITORY}`,
-  "```",
-  "",
   `All changes in this version are in [CHANGELOG.md](${blob}/CHANGELOG.md); what was verified, how, and what was not, is in [docs/STATUS.md](${blob}/docs/STATUS.md).`,
 );
+if (builtLocally) lines.push("", "<!-- 4eve:built-locally -->");
 process.stdout.write(`${lines.join("\n")}\n`);

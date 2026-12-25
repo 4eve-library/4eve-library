@@ -54,8 +54,8 @@ export const KINDS = [
   { id: "cli-windows", group: "cli", os: "windows", re: new RegExp(`^4eve-${V}-windows-x86_64\\.zip$`), label: { en: "Windows x64", ro: "Windows x64" } },
   { id: "cli-macos-arm", group: "cli", os: "macos", re: new RegExp(`^4eve-${V}-macos-aarch64\\.tar\\.gz$`), label: { en: "macOS, Apple silicon", ro: "macOS, Apple silicon" } },
   { id: "cli-macos-intel", group: "cli", os: "macos", re: new RegExp(`^4eve-${V}-macos-x86_64\\.tar\\.gz$`), label: { en: "macOS, Intel", ro: "macOS, Intel" } },
-  { id: "cli-linux-x64", group: "cli", os: "linux", re: new RegExp(`^4eve-${V}-linux-x86_64\\.tar\\.gz$`), label: { en: "Linux x86-64 (glibc 2.35 or later)", ro: "Linux x86-64 (glibc 2.35 sau mai nou)" } },
-  { id: "cli-linux-arm", group: "cli", os: "linux", re: new RegExp(`^4eve-${V}-linux-aarch64\\.tar\\.gz$`), label: { en: "Linux ARM64 (glibc 2.35 or later; for example a 64-bit Raspberry Pi OS)", ro: "Linux ARM64 (glibc 2.35 sau mai nou; de exemplu Raspberry Pi OS pe 64 de biți)" } },
+  { id: "cli-linux-x64", group: "cli", os: "linux", re: new RegExp(`^4eve-${V}-linux-x86_64\\.tar\\.gz$`), label: { en: "Linux x86-64 (glibc 2.34 or later, such as Ubuntu 22.04 or Debian 12)", ro: "Linux x86-64 (glibc 2.34 sau mai nou, de exemplu Ubuntu 22.04 sau Debian 12)" } },
+  { id: "cli-linux-arm", group: "cli", os: "linux", re: new RegExp(`^4eve-${V}-linux-aarch64\\.tar\\.gz$`), label: { en: "Linux ARM64 (glibc 2.34 or later, such as a 64-bit Raspberry Pi OS)", ro: "Linux ARM64 (glibc 2.34 sau mai nou, de exemplu Raspberry Pi OS pe 64 de biți)" } },
   { id: "sums", group: "verify", re: /^SHA256SUMS$/, label: { en: "SHA-256 of every file", ro: "SHA-256 pentru fiecare fișier" } },
   { id: "sbom", group: "verify", re: /^4eve-[a-z]+\.cdx\.json$/, label: { en: "bill of materials (CycloneDX)", ro: "listă de componente (CycloneDX)" } },
 ];

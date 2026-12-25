@@ -2,6 +2,7 @@
 name = "four_eve_desktop"
 description = "4Eve Library for desktop computers: libraries opened from folders on this computer or on removable media, checked against a separately obtained trusted reference, and read through the shared web interface served by the local 4eve node."
 version = "1.0.0"
+authors = ["Dragos Catalin <dragoscv12@gmail.com>"]
 edition = "2024"
 rust-version = "1.85"
 # Apache-2.0, like the rest of the code (REUSE.toml, docs/LICENSING.md).

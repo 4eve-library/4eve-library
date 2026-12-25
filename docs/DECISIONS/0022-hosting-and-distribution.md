@@ -45,3 +45,11 @@ distribution, not for preservation: a bundle, its trusted reference and the reco
 sufficient without the repository, the site or the releases. Unsigned installers trigger operating
 system warnings until certificates exist; iOS needs an Apple developer account and is not
 distributed.
+
+**Update (2026-12-25, 1.0.0).** GitHub Actions started no job for the account when 1.0.0 was
+published (a billing lock). The maintainer built 1.0.0's files from the tag with the release
+checklist's procedure for that case (Windows 11; a Debian 12 container for the Linux command-line
+archives; Ubuntu 24.04 under WSL2 for the Linux desktop packages); they are listed in `SHA256SUMS`,
+without attestations or macOS builds, and the site is published from the `gh-pages` branch, whose
+Pages builds still ran. Once Actions runs, the workflows apply unchanged: Pages returns to the
+`pages` workflow (`build_type=workflow`) and the next release is built by CI.

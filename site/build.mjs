@@ -163,6 +163,8 @@ if (release) {
   }
 }
 const version = release ? release.tag_name.replace(/^v/, "") : null;
+// Set by scripts/release-notes.mjs --built-locally: files built without GitHub Actions, no attestations.
+const builtLocally = Boolean(release?.body?.includes("<!-- 4eve:built-locally -->"));
 const certificate = /^(?:[0-9A-F]{2}:){31}[0-9A-F]{2}$/m.exec(readFileSync(path.join(root, "apps", "mobile", "release-certificate.txt"), "utf8"))?.[0];
 
 // --- Download pages (English, Romanian) ------------------------------------------------------
@@ -175,6 +177,8 @@ const T = {
     notes: "release notes",
     all: "all releases",
     builtBy: "Every file below was built by GitHub Actions from this version's published source, is listed in `SHA256SUMS` and has a build-provenance attestation:",
+    builtByLocal: "The files below were built by the maintainer from this version's published source, because GitHub Actions was not available to the project at the time. They are listed in `SHA256SUMS` but have no build-provenance attestations:",
+    noMac: "**Mac:** this version has no macOS builds; on a Mac, [build from source](docs/BUILD.md).",
     howToCheck: "how to check a file",
     file: "File",
     for: "For",
@@ -207,6 +211,8 @@ const T = {
     notes: "note de versiune",
     all: "toate versiunile",
     builtBy: "Fiecare fișier de mai jos a fost construit de GitHub Actions din sursa publicată a acestei versiuni, apare în `SHA256SUMS` și are o atestare a provenienței:",
+    builtByLocal: "Fișierele de mai jos au fost construite de autorul proiectului din sursa publicată a acestei versiuni, pentru că GitHub Actions nu era disponibil atunci. Apar în `SHA256SUMS`, dar nu au atestări ale provenienței:",
+    noMac: "**Mac:** această versiune nu are build-uri pentru macOS; pe un Mac, [construiește din sursă](../docs/BUILD.md) (în engleză).",
     howToCheck: "cum verifici un fișier",
     file: "Fișier",
     for: "Pentru",
@@ -246,7 +252,7 @@ function downloadPage(lang) {
   lines.push(
     `${t.published(version, t.date(new Date(release.published_at)))} · [${t.notes}](${releaseUrl}) · [${t.all}](${GITHUB}/releases)`,
     "",
-    `${t.builtBy} [${t.howToCheck}](#check).`,
+    `${builtLocally ? t.builtByLocal : t.builtBy} [${t.howToCheck}](#check).`,
     "",
   );
   const group = (id) => GROUPS.find((g) => g.id === id);
@@ -282,8 +288,7 @@ function downloadPage(lang) {
       lang === "ro" ? "./4eve serve --root demo/library --web web   # apoi deschide http://127.0.0.1:8080/" : "./4eve serve --root demo/library --web web   # then open http://127.0.0.1:8080/",
       "```",
       "",
-      t.cliMac,
-      "",
+      ...(cli.files.some((a) => a.kind.os === "macos") ? [t.cliMac, ""] : []),
       t.cliMore,
       "",
     );
@@ -306,18 +311,14 @@ function downloadPage(lang) {
     "",
     indent(["```sh", "sha256sum --check --ignore-missing SHA256SUMS", "```"].join("\n")),
     "",
-    t.attest,
-    "",
-    "```sh",
-    `gh attestation verify ${example} --repo ${REPOSITORY}`,
-    "```",
-    "",
+    ...(builtLocally ? [] : [t.attest, "", "```sh", `gh attestation verify ${example} --repo ${REPOSITORY}`, "```", ""]),
     `??? note "${t.allSums}"`,
     "",
     indent([`| ${t.file} | ${t.sha} |`, "| --- | --- |", ...assets.filter((a) => a.sha256).map((a) => `| [\`${a.name}\`](${a.url}) | <code>${a.sha256}</code> |`)].join("\n")),
     "",
     `## ${t.other}`,
     "",
+    ...(assets.some((a) => KINDS.some((k) => k.os === "macos" && k.re.test(a.name))) ? [] : [`* ${t.noMac}`]),
     `* ${t.source}`,
     `* ${t.older(`${GITHUB}/releases`)}`,
     `* ${t.ios}`,

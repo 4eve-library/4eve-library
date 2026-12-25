@@ -38,26 +38,29 @@ format specification.
 > **Status: 1.0.0, the first stable release.** Milestones M0 (foundation), M1 (recovery first),
 > M2 (public library), M3 (stewardship), M4 (federation) and M6 (optional intelligence: OCR and
 > corrections, page comparison, knowledge graph, research assistant) are complete with test
-> evidence. M5 (portability) and M7 (operational readiness) continue: iOS, physical phones and
-> ARM64 boards are not tested yet, installers are not code-signed, and the project's update keys
-> are not provisioned. [docs/STATUS.md](docs/STATUS.md) says what was verified, how, and what is
-> missing.
+> evidence. M5 (portability) and M7 (operational readiness) continue: macOS, iOS, physical phones
+> and ARM64 boards are not tested yet, installers are not code-signed, and the project's update
+> keys are not provisioned. [docs/STATUS.md](docs/STATUS.md) says what was verified, how, and what
+> is missing.
 
 ## Download
 
-Every file is built by GitHub Actions from the tagged source, listed in `SHA256SUMS` and covered
-by a build-provenance attestation (`gh attestation verify <file> --repo dragoscv/4eve-library`).
+Release files are built from the tagged source and listed in `SHA256SUMS`; releases built by GitHub
+Actions also carry build-provenance attestations (`gh attestation verify <file> --repo
+dragoscv/4eve-library`). Version 1.0.0 was built by the maintainer while Actions was unavailable to
+the project: it has no attestations and no macOS builds yet (on a Mac, build from source,
+[docs/BUILD.md](docs/BUILD.md)).
 
 | To… | Get |
 | --- | --- |
-| read and keep libraries on a computer | the **desktop app**: Windows installer (`.exe`), macOS for Apple silicon (`.dmg`), Linux (`.AppImage`, `.deb`) |
+| read and keep libraries on a computer | the **desktop app**: Windows installer (`.exe`), Linux (`.AppImage`, `.deb`) |
 | read on a phone or tablet | the **Android app** (`.apk`, signed with the project's key) |
-| run a library node, curate, verify or restore | the **`4eve` command-line tool and node** for Windows, macOS and Linux (x86-64 and ARM64), with the web app, the recovery tools and the guides |
+| run a library node, curate, verify or restore | the **`4eve` command-line tool and node** for Windows and Linux (x86-64 and ARM64), with the web app, the recovery tools and the guides |
 
 **[Download page](https://dragoscv.github.io/4eve-library/download/)** (direct links, checksums,
 first-start help; also [in Romanian](https://dragoscv.github.io/4eve-library/ro/download/)) ·
 [all releases](https://github.com/dragoscv/4eve-library/releases). Installers are not code-signed
-yet, so Windows SmartScreen and macOS Gatekeeper ask before the first start.
+yet, so Windows SmartScreen asks before the first start.
 
 From a downloaded archive, the demo library is two commands away:
 

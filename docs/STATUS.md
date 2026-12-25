@@ -5,6 +5,8 @@ Updated: 2026-12-25. Environment: Windows 11 Pro 10.0.26300 x64, Intel Core i9-1
 Python 3.14.11 with `cryptography` 48.0.0, Microsoft Edge (Chromium) for browser tests.
 Version control: Git, hosted at <https://github.com/dragoscv/4eve-library> (ADR-0022). Licenses:
 Apache-2.0 for code, CC BY 4.0 for documentation, CC0 for test data (ADR-0021).
+Release: 1.0.0 (2026-12-25), built by the maintainer because GitHub Actions started no job for the
+account (a billing lock); see "Release 1.0.0" below. No workflow has run yet.
 
 ## Milestones
 
@@ -17,7 +19,7 @@ Apache-2.0 for code, CC BY 4.0 for documentation, CC0 for test data (ADR-0021).
 | M4 Federation | done (LAN discovery and a libp2p/QUIC peer transport remain open, SY-02) | followed collections kept as verified mirrors by pulling from other nodes' read-only bundle views (`serve --share`) or from media; the newest release authenticated first and its restrictions applied before anything new; incremental, resumable, budgeted transfers with quotas, pause and resume; conflicting releases freeze one feed with evidence until a person resolves them; node cards with declared failure domains pinned out of band; signed inventories (which also acknowledge partners' case notifications once they hold the release carrying the outcome), sampled and full reads, copy states, status against published copy targets and correlated-loss measurement; the curator workspace's Copies section (status, repair order with next steps, checks of pinned nodes); partition, conflict, correlated-loss and clean-successor drills with three or more isolated nodes and verification logs (`crates/cli/tests/federation.rs`, `target/drills/`) |
 | M5 Portability | in progress | Linux build and full test suite (WSL2 Ubuntu 24.04), README shell exercises and the restore exercise (A14) on Linux; container image built and run as a non-root, read-only node behind an HTTPS proxy in a real browser; ARM64 image cross-compiled and run under emulation only; systemd unit verified; independent restore and extract in the Python tool (byte-identical to `4eve restore`); BagIt, OCFL and PREMIS adapters validated by independent tools; offline build kit checked on Windows and on Linux without network; desktop app (Tauri 2, ADR-0019) built and tested through its real window on Windows 11 (WebView2) and Ubuntu 24.04 in WSL2 (WebKitGTK 4.1 under Xvfb): libraries from folders and removable media checked against a separate reference, one window per library served by the shipped node, opt-in volunteer preservation within limits; NSIS installer for Windows; mobile app (Expo, React Native) built for Android and tested through the real app on an Android 15 emulator: collections, search, checksum-verified reading, a chosen subset kept on the device and read offline, withdrawn editions removed. Open: iOS and physical phones, the desktop app on macOS, real ARM64 hardware |
 | M6 Intelligence | done (optional; no OCR engine bundled, no neural model) | OCR from a local Tesseract or any engine's hOCR into attributed text and OCR layers (page coordinates, per-word confidence, languages) validated at import, only where rights grant `ocr`/`transform`; corrected transcriptions as new files with history, superseded texts never searched or cited; page- and word-level comparison in the CLI and the web side-by-side review (word boxes over the scan, uncertain words, differences, history; axe clean); knowledge graph with declared, quoted and inferred edges, provenance, confidence, review and reversal, served by a node (`serve --graph`) and explored in the web Connections view with every node and edge checked again per answer; hybrid retrieval and an extractive assistant with permission-aware, verified citations; revocation (withdrawal) tests for the assistant and the graph; evaluator at 100% decision accuracy, recall and citation validity on the fixture; AI-free regression suite (the whole CLI suite without the feature) |
-| M7 Operational readiness | in progress (owner decisions outstanding) | capacity calculator, SBOM and license inventory with drift check, release script and checklist, reproducible builds (identical Linux builds), compatibility and deprecation proposal, governance and succession proposals, pilot benchmarks on a declared machine (docs/BENCHMARKS.md: 1,000 records with files and 100,000 metadata records, synthetic). Open: licensing, hosting, legal review, contacts and project keys (owner), a signed project release, a physical-scale restoration, Raspberry Pi hardware |
+| M7 Operational readiness | in progress (owner decisions outstanding) | capacity calculator, SBOM and license inventory with drift check, licenses decided and REUSE 3.3 compliant (ADR-0021), public repository and documentation site with download pages (ADR-0022), release 1.0.0 with checksums and an Android package signed with the project's key, version, release-notes and release scripts with a checklist, workflows for verification on four platforms and for releases built from tags, reproducible builds (identical Linux builds), compatibility policy in force, governance and succession proposals, pilot benchmarks on a declared machine (docs/BENCHMARKS.md: 1,000 records with files and 100,000 metadata records, synthetic). Open: GitHub Actions for the account (billing lock: no workflow has run), so CI on four platforms, releases built by CI with attestations, and macOS builds; legal review and update root keys (owner); code-signing certificates; a physical-scale restoration; Raspberry Pi hardware |
 
 M3 gate ("corruption, permission, rollback and handoff tests pass"): the four test families
 exist and pass (`crates/cli/tests/stewardship.rs`), and every M3 view exists with browser
@@ -26,9 +28,11 @@ evidence. Copy targets across operators are measured since M4 (`4eve placement`,
 ## How to verify
 
 `node scripts/verify.mjs` runs every check below and prints a summary that also lists steps
-it did not run and why; `--fast` runs the quick subset (about 20 s). Last full run (Windows 11, with
-the desktop WebDriver tools, the Android SDK and an emulator available): all 28 steps passed in
-about 10 minutes; the interoperability step ran 7 of its 9 checks (2 need Linux or macOS).
+it did not run and why; `--fast` runs the quick subset (about 20 s). Last full run (2026-12-25,
+Windows 11): 25 of 29 steps passed in about 10 minutes; the desktop WebDriver journeys and the three
+Android steps did not run because their tools were not on that session's PATH (the run before,
+with them, passed every one of the 28 steps then present); the interoperability step ran 7 of its
+9 checks (2 need Linux or macOS).
 
 | Check | Command (inside `verify.mjs`) | Result |
 | --- | --- | --- |
@@ -268,16 +272,20 @@ Real hardware: one x86-64 machine (above). Linux runs in WSL2 on that machine; c
 
 ## Next executable steps
 
-1. M5: iOS and the desktop app on macOS need a Mac; physical phones and real ARM64 hardware need
-   devices. The same journeys apply (`apps/mobile/tests/mobile.e2e.mjs` drives emulators only by design).
-2. M7: the open owner decisions below; then signed application updates (ADR-0013) and code-signed
+1. Once GitHub Actions runs for the account: let `verify` run on its four platforms and record the
+   results here; switch Pages back to the `pages` workflow (`build_type=workflow`); publish 1.0.1
+   through the `release` workflow (macOS builds, attestations, desktop packages built on Ubuntu 22.04).
+2. M5: iOS and the desktop app on macOS need a Mac (or the CI runners above); physical phones and
+   real ARM64 hardware need devices. The same journeys apply (`apps/mobile/tests/mobile.e2e.mjs`
+   drives emulators only by design).
+3. M7: the open owner decisions below; then signed application updates (ADR-0013) and code-signed
    installers.
-3. Scale: write release segments as they are made (a release now holds one copy of its records:
+4. Scale: write release segments as they are made (a release now holds one copy of its records:
    880 MB at 100,000 metadata records, from 2.3 GB); measure 100,000
    records with files and a physical restoration.
-4. M6 follow-ups: richer, versioned inference methods for the knowledge graph (authority files,
+5. M6 follow-ups: richer, versioned inference methods for the knowledge graph (authority files,
    citation parsing).
-5. M4 follow-ups: opt-in LAN discovery.
+6. M4 follow-ups: opt-in LAN discovery.
 
 ## Decisions for the owner
 
@@ -285,9 +293,11 @@ Decided on 2026-12-25: licenses (ADR-0021); Git hosting, continuous verification
 CI, the apps' identifier `io.github.dragoscv.foureve`, the Android release key and the contacts
 (ADR-0022). Still open:
 
-1. Legal review before any real (non-demo) collection is published, per jurisdiction.
-2. Who may declare succession for collections the project curates (`docs/GOVERNANCE.md`).
-3. Who holds the project's update root keys (k of n, offline, different people) and which host
+1. The GitHub account's billing lock: until it is resolved (GitHub → Settings → Billing), GitHub
+   starts no workflow job, so nothing is verified or built by CI.
+2. Legal review before any real (non-demo) collection is published, per jurisdiction.
+3. Who may declare succession for collections the project curates (`docs/GOVERNANCE.md`).
+4. Who holds the project's update root keys (k of n, offline, different people) and which host
    renews update timestamps (`docs/OPERATOR.md`, application updates).
-4. Code-signing certificates for the Windows and macOS installers, an Apple developer account for
+5. Code-signing certificates for the Windows and macOS installers, an Apple developer account for
    iOS, and whether the apps are published in app stores.

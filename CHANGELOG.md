@@ -31,10 +31,16 @@ only as `docs/COMPATIBILITY.md` allows.
 
 * Licenses: Apache-2.0 for code, CC BY 4.0 for documentation and the specification's prose, CC0 1.0
   for test vectors and fixtures, declared per path in `REUSE.toml` (ADR-0021).
-* Hosted at `github.com/dragoscv/4eve-library`, verified on every change on Linux (x86-64 and
-  ARM64), Windows and macOS. Releases are built by CI from the tag, with `SHA256SUMS` and
-  build-provenance attestations; the documentation site has a download page in English and
-  Romanian (ADR-0022).
+* Hosted at `github.com/dragoscv/4eve-library`, with workflows that verify every change on Linux
+  (x86-64 and ARM64), Windows and macOS, build each release from its tag with `SHA256SUMS` and
+  build-provenance attestations, and publish the documentation site with its download page in
+  English and Romanian (ADR-0022).
+* GitHub Actions was not available to the project's account when 1.0.0 was published (a billing
+  lock), so the maintainer built 1.0.0's files from the tag: on Windows 11 (the Windows
+  command-line archive and installer, the Android package), in a Debian 12 container (the Linux
+  command-line archives, x86-64 and ARM64) and on Ubuntu 24.04 under WSL2 (the Linux desktop
+  packages). They are listed in `SHA256SUMS` and have no attestations, and there are no macOS
+  builds of 1.0.0; the documentation site is published from the `gh-pages` branch meanwhile.
 * The desktop and mobile apps' identifier is `io.github.dragoscv.foureve`; settings saved by
   earlier desktop builds (`invalid.foureve.library`) are not carried over. The Android package is
   signed with the project's release key; desktop installers are not code-signed yet.
@@ -42,7 +48,8 @@ only as `docs/COMPATIBILITY.md` allows.
   `4eve-1.0.0-windows-x86_64.zip`, `4eve-1.0.0-linux-aarch64.tar.gz`) and carry `LICENSE`,
   `LICENSES/` and `REUSE.toml`.
 * `scripts/set-version.mjs` sets the version in every manifest; the release workflow uses it to
-  check the tag.
+  check the tag. `scripts/release-notes.mjs` writes a release's text from this changelog and its
+  files; `site/build.mjs` builds the documentation site and its download pages.
 * The dependency inventory check no longer depends on the platform it runs on: platform-specific
   optional packages keep the license recorded where they were installed.
 
