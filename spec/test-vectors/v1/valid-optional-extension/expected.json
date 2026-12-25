@@ -1,0 +1,5 @@
+{
+  "code": "",
+  "description": "Unknown optional fields and a non-critical unknown record type are preserved and ignored.",
+  "outcome": "valid"
+}

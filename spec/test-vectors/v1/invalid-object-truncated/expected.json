@@ -1,0 +1,5 @@
+{
+  "code": "OBJECT_SIZE_MISMATCH",
+  "description": "The object lost its last byte.",
+  "outcome": "invalid"
+}

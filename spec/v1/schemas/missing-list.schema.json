@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Salvage missing list (salvage/missing.json)",
+  "description": "Written only by an opt-in salvage restore. Lists every required item that had no valid copy in any source.",
+  "type": "object",
+  "required": ["schema", "collection_id", "release", "missing"],
+  "properties": {
+    "schema": { "const": "4eve.missing-list/1" },
+    "collection_id": { "$ref": "common.schema.json#/$defs/collectionId" },
+    "release": { "$ref": "common.schema.json#/$defs/releaseRef" },
+    "missing": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["kind", "path", "sha256", "bytes", "described_as", "problem"],
+        "properties": {
+          "kind": { "enum": ["object", "segment", "file"] },
+          "path": { "$ref": "common.schema.json#/$defs/relativePath" },
+          "sha256": { "$ref": "common.schema.json#/$defs/sha256" },
+          "bytes": { "$ref": "common.schema.json#/$defs/count" },
+          "described_as": { "type": "array", "items": { "type": "string" } },
+          "problem": { "type": "string", "minLength": 1 }
+        },
+        "patternProperties": { "^x-": { "$ref": "common.schema.json#/$defs/strictValue" } }
+      }
+    }
+  },
+  "patternProperties": { "^x-": { "$ref": "common.schema.json#/$defs/strictValue" } }
+}

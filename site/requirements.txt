@@ -1,0 +1,4 @@
+# The documentation site's build tools (site/build.mjs, .github/workflows/pages.yml).
+mkdocs==1.6.1
+mkdocs-material==9.8.3
+mdx-truly-sane-lists==1.3

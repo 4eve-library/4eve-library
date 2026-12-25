@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-volunteer-remove"
+description = "Enables the volunteer_remove command without any pre-configured scope."
+commands.allow = ["volunteer_remove"]
+
+[[permission]]
+identifier = "deny-volunteer-remove"
+description = "Denies the volunteer_remove command without any pre-configured scope."
+commands.deny = ["volunteer_remove"]

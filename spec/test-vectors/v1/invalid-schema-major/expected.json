@@ -1,0 +1,5 @@
+{
+  "code": "SCHEMA_UNSUPPORTED_VERSION",
+  "description": "The manifest uses schema 4eve.release/2.",
+  "outcome": "invalid"
+}

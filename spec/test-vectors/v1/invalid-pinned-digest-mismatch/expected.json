@@ -1,0 +1,5 @@
+{
+  "code": "TRUST_PINNED_DIGEST_MISMATCH",
+  "description": "A re-signed manifest differs from the digest pinned in the trust reference.",
+  "outcome": "invalid"
+}

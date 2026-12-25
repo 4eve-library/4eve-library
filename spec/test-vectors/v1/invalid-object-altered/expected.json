@@ -1,0 +1,5 @@
+{
+  "code": "OBJECT_DIGEST_MISMATCH",
+  "description": "One byte of the object changed; size unchanged.",
+  "outcome": "invalid"
+}

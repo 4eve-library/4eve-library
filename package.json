@@ -1,0 +1,22 @@
+{
+  "name": "4eve-library",
+  "version": "1.0.0",
+  "private": true,
+  "description": "4Eve Library: read today, preserve for tomorrow.",
+  "packageManager": "pnpm@12.3.4",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "check": "turbo run check",
+    "test": "turbo run test",
+    "e2e": "pnpm --filter @4eve/web e2e",
+    "verify": "node scripts/verify.mjs",
+    "verify:fast": "node scripts/verify.mjs --fast"
+  },
+  "devDependencies": {
+    "turbo": "2.11.17",
+    "typescript": "6.0.3"
+  }
+}

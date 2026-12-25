@@ -1,0 +1,13 @@
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "strict": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "paths": {
+      "@4eve/contracts": ["../../packages/contracts/generated/contracts.ts"]
+    }
+  },
+  "include": ["App.tsx", "index.ts", "src/**/*.ts"]
+}

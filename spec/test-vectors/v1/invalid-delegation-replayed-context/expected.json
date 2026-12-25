@@ -1,0 +1,5 @@
+{
+  "code": "DELEGATION_INVALID",
+  "description": "The custodians signed the delegation in the release-signature context, so their signatures do not count (domain separation).",
+  "outcome": "invalid"
+}

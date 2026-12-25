@@ -1,0 +1,5 @@
+{
+  "code": "PATH_COLLISION",
+  "description": "Two support file paths differ only by case.",
+  "outcome": "invalid"
+}

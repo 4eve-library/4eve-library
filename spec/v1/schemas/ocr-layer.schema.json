@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OCR layer (application/vnd.4eve.ocr-layer+json)",
+  "description": "Text recognized from a scan, with page coordinates and per-word confidence (AI-01, docs/INTELLIGENCE.md). A layer is an artifact of its own, derived from the scan (`derived_from`) and attributed through the artifact's `transformation` (tool, version, configuration, time) and `quality`; it never replaces the scan, and a manually corrected transcription stays the primary text. Rules JSON Schema cannot state are checked by readers too: pages are numbered 1, 2, 3 in order; every box [left, top, right, bottom] lies inside its page (left <= right <= width, top <= bottom <= height); words are non-empty and contain no control characters; at most 2,000,000 words. No extension fields: a layer is plain data.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "engine", "languages", "pages"],
+  "properties": {
+    "schema": { "const": "4eve.ocr-layer/1" },
+    "engine": {
+      "description": "The engine that produced the text. `simulated-ocr` marks a fixture written without any engine.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "version": { "type": "string", "minLength": 1 },
+        "configuration": { "description": "Languages, page segmentation and other settings, as the engine was run.", "type": "string" }
+      }
+    },
+    "languages": { "description": "Languages the engine was asked to recognize.", "type": "array", "items": { "$ref": "common.schema.json#/$defs/languageTag" } },
+    "pages": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/ocrPage" } }
+  },
+  "$defs": {
+    "ocrBox": {
+      "description": "[left, top, right, bottom] in pixels of the page image.",
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": { "type": "integer", "minimum": 0 }
+    },
+    "ocrPage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["number", "width", "height", "lines"],
+      "properties": {
+        "number": { "description": "1-based page number within the scan.", "type": "integer", "minimum": 1 },
+        "width": { "type": "integer", "minimum": 1 },
+        "height": { "type": "integer", "minimum": 1 },
+        "lines": { "type": "array", "items": { "$ref": "#/$defs/ocrLine" } }
+      }
+    },
+    "ocrLine": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["bbox", "words"],
+      "properties": {
+        "bbox": { "$ref": "#/$defs/ocrBox" },
+        "paragraph": { "description": "Paragraph number on the page; lines of one paragraph share it.", "type": "integer", "minimum": 0 },
+        "words": { "type": "array", "items": { "$ref": "#/$defs/ocrWord" } }
+      }
+    },
+    "ocrWord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["text", "bbox"],
+      "properties": {
+        "text": { "type": "string", "minLength": 1, "maxLength": 65536 },
+        "bbox": { "$ref": "#/$defs/ocrBox" },
+        "confidence": { "description": "The engine's own confidence, 0 to 100, when it reports one. Not a measured accuracy.", "type": "integer", "minimum": 0, "maximum": 100 }
+      }
+    }
+  }
+}

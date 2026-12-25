@@ -1,0 +1,26 @@
+{
+  "metadata": { "title": "Fixture Lending Shelf (fictional), OPDS 2" },
+  "links": [{ "rel": "self", "href": "catalog.opds2.json", "type": "application/opds+json" }],
+  "navigation": [{ "href": "newest.json", "title": "Newest additions", "type": "application/opds+json", "rel": "current" }],
+  "publications": [
+    {
+      "metadata": {
+        "@type": "http://schema.org/Book",
+        "identifier": "urn:isbn:978-1-4028-9462-6",
+        "title": { "en": "The Harbor at Dawn", "ro": "Portul în zori" },
+        "subtitle": "A fixture text",
+        "author": [{ "name": "Ioana Testwriter", "sortAs": "Testwriter, Ioana" }],
+        "translator": "Mihai Translator",
+        "language": "en",
+        "published": "1921",
+        "publisher": { "name": "Fixture Press (fictional)" },
+        "subject": [{ "name": "Harbors", "scheme": "https://repository.example/subjects" }, "Mornings"],
+        "description": "<p>An original fixture text about a harbor at dawn.</p>"
+      },
+      "links": [
+        { "rel": "http://opds-spec.org/acquisition/open-access", "href": "harbor.txt", "type": "text/plain" },
+        { "rel": ["self"], "href": "https://repository.example/publications/harbor.json", "type": "application/opds-publication+json" }
+      ]
+    }
+  ]
+}

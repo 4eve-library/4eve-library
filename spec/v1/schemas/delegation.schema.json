@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Publishing delegation (releases/<n>/delegation/delegation.json)",
+  "description": "Authority for one delegate key to sign routine releases of one collection for a bounded period. It is authenticated only by at least `threshold` custodian signatures of the collection's trust anchor, made in the context 4eve/delegation-signature/v1 over these exact bytes (releases/<n>/delegation/signatures/*.json, signed_path delegation.json). See spec/v1/TRUST.md section 6.4.",
+  "type": "object",
+  "required": ["schema", "collection_id", "delegate", "scope", "audiences", "after_sequence", "valid_from", "valid_until", "created"],
+  "properties": {
+    "schema": { "const": "4eve.delegation/1" },
+    "collection_id": { "$ref": "common.schema.json#/$defs/collectionId" },
+    "delegate": {
+      "type": "object",
+      "required": ["key_id", "public_key"],
+      "properties": {
+        "key_id": { "$ref": "common.schema.json#/$defs/keyId" },
+        "public_key": { "$ref": "common.schema.json#/$defs/publicKey" },
+        "name": { "type": "string" }
+      },
+      "patternProperties": { "^x-": { "$ref": "common.schema.json#/$defs/strictValue" } }
+    },
+    "scope": { "const": "routine-release", "description": "The only scope in version 1: routine releases of this collection. Trust changes always need the custodians." },
+    "audiences": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 }, "description": "Release audiences the delegate may sign for." },
+    "after_sequence": { "type": "integer", "minimum": 0, "maximum": 9007199254740991, "description": "The delegate may sign only releases with a higher sequence." },
+    "valid_from": { "$ref": "common.schema.json#/$defs/timestamp" },
+    "valid_until": { "$ref": "common.schema.json#/$defs/timestamp" },
+    "successor_of": {
+      "type": "object",
+      "description": "Releases signed under this delegation must carry exactly this succession link (or none when absent).",
+      "required": ["collection_id", "release", "statement"],
+      "properties": {
+        "collection_id": { "$ref": "common.schema.json#/$defs/collectionId" },
+        "release": { "$ref": "common.schema.json#/$defs/releaseRef" },
+        "statement": { "type": "string", "minLength": 1 }
+      }
+    },
+    "created": { "$ref": "common.schema.json#/$defs/timestamp" }
+  },
+  "patternProperties": { "^x-": { "$ref": "common.schema.json#/$defs/strictValue" } }
+}

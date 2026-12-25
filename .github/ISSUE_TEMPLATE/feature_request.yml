@@ -1,0 +1,23 @@
+name: Feature request
+description: Propose a change or a new capability.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: Who needs this (reader, curator, operator, implementer) and what they cannot do today.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: What should happen. Mention requirement identifiers from docs/REQUIREMENTS.md if any apply.
+    validations:
+      required: true
+  - type: textarea
+    id: preservation
+    attributes:
+      label: Effect on preservation, privacy and rights
+      description: Does it change the bundle format, what is published, what is logged, or who may do what?

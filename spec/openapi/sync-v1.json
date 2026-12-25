@@ -1,0 +1,386 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "4Eve Library bundle view (sync between nodes)",
+    "version": "1.0.0",
+    "summary": "Read-only view of the bundles a node shares with other nodes (versioned under /bundle/v1).",
+    "description": "Served by `4eve serve --share`. It serves what an export of the release in use contains: format and pointer files, release manifests with their authentication files, the active release's segments and support files, and the objects it includes; never custody-only bytes, bytes that fail their checksum, or bytes of items withdrawn or disputed since that release. Nothing here is trusted by the receiver: manifests are authenticated with the receiver's own trusted reference and every file is checked against the digests they list (spec/v1/SYNC.md). Errors are RFC 9457 problem documents with a stable `code`; a node started without --share answers SHARING_DISABLED."
+  },
+  "paths": {
+    "/bundle/v1": {
+      "get": {
+        "operationId": "syncCapabilities",
+        "summary": "Protocol versions and the collections this node shares",
+        "responses": {
+          "200": {
+            "description": "Capabilities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SyncCapabilities"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "RFC 9457 problem document",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "node-v1.json#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bundle/v1/inventory": {
+      "get": {
+        "operationId": "inventory",
+        "summary": "This node's inventory of every copy it holds, signed by its node key",
+        "responses": {
+          "200": {
+            "description": "Signed inventory",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SignedInventory"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "RFC 9457 problem document",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "node-v1.json#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bundle/v1/{collection}/head": {
+      "parameters": [
+        {
+          "name": "collection",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "get": {
+        "operationId": "feedHead",
+        "summary": "The releases this node holds of a collection, up to the one in use",
+        "responses": {
+          "200": {
+            "description": "Head",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedHead"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "RFC 9457 problem document",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "node-v1.json#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bundle/v1/{collection}/files/{path}": {
+      "parameters": [
+        {
+          "name": "collection",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "path",
+          "in": "path",
+          "required": true,
+          "description": "Bundle-relative path (format.json, collection.json, releases/<n>/…, objects/sha256/<aa>/<hex>).",
+          "schema": {
+            "$ref": "../v1/schemas/common.schema.json#/$defs/relativePath"
+          }
+        },
+        {
+          "name": "Range",
+          "in": "header",
+          "required": false,
+          "description": "A single byte range, for resuming a transfer.",
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "get": {
+        "operationId": "bundleFile",
+        "summary": "One shared file, exactly as stored; ETag and x-4eve-sha256 carry the digest when the release lists it",
+        "responses": {
+          "200": {
+            "description": "The whole file",
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "type": "string",
+                  "contentEncoding": "binary"
+                }
+              }
+            }
+          },
+          "206": {
+            "description": "The requested range",
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "type": "string",
+                  "contentEncoding": "binary"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "RFC 9457 problem document",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "node-v1.json#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "416": {
+            "description": "Range not satisfiable"
+          },
+          "503": {
+            "description": "RFC 9457 problem document",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "node-v1.json#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "SyncCapabilities": {
+        "type": "object",
+        "required": [
+          "schema",
+          "protocol",
+          "versions",
+          "collections"
+        ],
+        "properties": {
+          "schema": {
+            "const": "4eve.sync-capabilities/1"
+          },
+          "protocol": {
+            "const": "4eve-bundle-view"
+          },
+          "versions": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "collections": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SharedCollection"
+            }
+          }
+        }
+      },
+      "SharedCollection": {
+        "type": "object",
+        "required": [
+          "name",
+          "collection_id",
+          "title",
+          "active_release",
+          "head"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "collection_id": {
+            "$ref": "../v1/schemas/common.schema.json#/$defs/collectionId"
+          },
+          "title": {
+            "type": "string"
+          },
+          "active_release": {
+            "$ref": "../v1/schemas/common.schema.json#/$defs/releaseRef"
+          },
+          "head": {
+            "type": "string"
+          }
+        }
+      },
+      "FeedHead": {
+        "type": "object",
+        "description": "What a source holds. Untrusted: the receiver authenticates every manifest and checks every file.",
+        "required": [
+          "schema",
+          "releases"
+        ],
+        "properties": {
+          "schema": {
+            "const": "4eve.feed-head/1"
+          },
+          "collection_id": {
+            "$ref": "../v1/schemas/common.schema.json#/$defs/collectionId"
+          },
+          "title": {
+            "type": "string"
+          },
+          "active_release": {
+            "$ref": "../v1/schemas/common.schema.json#/$defs/releaseRef"
+          },
+          "releases": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HeadRelease"
+            }
+          }
+        }
+      },
+      "HeadRelease": {
+        "type": "object",
+        "required": [
+          "sequence",
+          "authentication"
+        ],
+        "properties": {
+          "sequence": {
+            "$ref": "../v1/schemas/common.schema.json#/$defs/sequence"
+          },
+          "sha256": {
+            "$ref": "../v1/schemas/common.schema.json#/$defs/sha256"
+          },
+          "authentication": {
+            "type": "array",
+            "description": "Bundle-relative paths of the release's signatures and delegation files.",
+            "items": {
+              "$ref": "../v1/schemas/common.schema.json#/$defs/relativePath"
+            }
+          }
+        }
+      },
+      "SignedInventory": {
+        "type": "object",
+        "description": "Signed with the context 4eve-inventory-v1 over the strict-JSON bytes of `inventory`; peers verify it with the key they pinned from the node's card.",
+        "required": [
+          "inventory",
+          "signature"
+        ],
+        "properties": {
+          "inventory": {
+            "$ref": "#/components/schemas/Inventory"
+          },
+          "signature": {
+            "$ref": "../v1/schemas/common.schema.json#/$defs/signatureValue"
+          }
+        }
+      },
+      "Inventory": {
+        "type": "object",
+        "required": [
+          "schema",
+          "node_id",
+          "generated",
+          "collections"
+        ],
+        "properties": {
+          "schema": {
+            "const": "4eve.inventory/1"
+          },
+          "node_id": {
+            "$ref": "../v1/schemas/common.schema.json#/$defs/keyId"
+          },
+          "generated": {
+            "$ref": "../v1/schemas/common.schema.json#/$defs/timestamp"
+          },
+          "collections": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InventoryEntry"
+            }
+          }
+        }
+      },
+      "InventoryEntry": {
+        "type": "object",
+        "required": [
+          "collection_id",
+          "name",
+          "active_release",
+          "objects_expected",
+          "objects_present",
+          "bytes_present",
+          "missing",
+          "missing_truncated"
+        ],
+        "properties": {
+          "collection_id": {
+            "$ref": "../v1/schemas/common.schema.json#/$defs/collectionId"
+          },
+          "name": {
+            "type": "string"
+          },
+          "active_release": {
+            "$ref": "../v1/schemas/common.schema.json#/$defs/releaseRef"
+          },
+          "objects_expected": {
+            "$ref": "../v1/schemas/common.schema.json#/$defs/count"
+          },
+          "objects_present": {
+            "$ref": "../v1/schemas/common.schema.json#/$defs/count"
+          },
+          "bytes_present": {
+            "$ref": "../v1/schemas/common.schema.json#/$defs/count"
+          },
+          "missing": {
+            "type": "array",
+            "maxItems": 256,
+            "items": {
+              "$ref": "../v1/schemas/common.schema.json#/$defs/sha256"
+            }
+          },
+          "missing_truncated": {
+            "type": "boolean"
+          },
+          "verified_at": {
+            "$ref": "../v1/schemas/common.schema.json#/$defs/timestamp",
+            "description": "The holder's last full read of every object of this copy."
+          }
+        }
+      }
+    }
+  }
+}

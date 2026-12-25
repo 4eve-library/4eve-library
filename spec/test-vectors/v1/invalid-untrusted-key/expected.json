@@ -1,0 +1,5 @@
+{
+  "code": "SIGNATURE_THRESHOLD_NOT_MET",
+  "description": "Signed only by a key absent from the trust reference.",
+  "outcome": "invalid"
+}

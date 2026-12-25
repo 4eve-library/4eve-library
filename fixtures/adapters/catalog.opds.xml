@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A fictional OPDS 1.2 acquisition feed written for the 4Eve Library adapter tests. -->
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:opds="http://opds-spec.org/2010/catalog">
+  <id>urn:uuid:5f0c4c9e-0000-4000-8000-000000000001</id>
+  <title>Fixture Lending Shelf (fictional)</title>
+  <updated>2026-09-01T10:00:00Z</updated>
+  <link rel="self" href="catalog.opds.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
+  <entry>
+    <title>Newest additions</title>
+    <id>urn:uuid:5f0c4c9e-0000-4000-8000-000000000002</id>
+    <updated>2026-09-01T10:00:00Z</updated>
+    <link rel="subsection" href="newest.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
+    <content type="text">The twenty most recent additions.</content>
+  </entry>
+  <entry>
+    <title>The Lighthouse Keeper's Ledger</title>
+    <id>urn:uuid:5f0c4c9e-0000-4000-8000-000000000003</id>
+    <updated>2026-09-01T10:00:00Z</updated>
+    <author><name>Margaret Whitlow</name><uri>https://repository.example/people/whitlow</uri></author>
+    <contributor><name>Ana Petrescu</name></contributor>
+    <dc:identifier>urn:isbn:978-3-16-148410-0</dc:identifier>
+    <dc:language>en</dc:language>
+    <dc:issued>1898</dc:issued>
+    <dc:publisher>Fixture Press (fictional)</dc:publisher>
+    <category scheme="http://www.bisg.org/standards/bisac_subject/" term="FIC019000" label="Literary fiction"/>
+    <rights>Public domain according to the source shelf.</rights>
+    <summary type="text">Nightly entries of a lighthouse keeper &amp; the ships that passed.</summary>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="ledger.txt" type="text/plain"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://repository.example/books/ledger.txt" type="text/plain"/>
+    <link rel="http://opds-spec.org/image" href="covers/ledger.png" type="image/png"/>
+  </entry>
+  <entry>
+    <title>Orchard Notes, Volume 2</title>
+    <id>https://repository.example/books/orchard-2</id>
+    <updated>2026-09-01T10:00:00Z</updated>
+    <author><name>Ana Gardener</name></author>
+    <dc:language>English</dc:language>
+    <published>1931-03-01T00:00:00Z</published>
+    <content type="xhtml"><div xmlns="http://www.w3.org/1999/xhtml"><p>A catalog record whose book is only sold by the source.</p></div></content>
+    <link rel="http://opds-spec.org/acquisition/buy" href="https://shop.example/orchard-2" type="application/epub+zip">
+      <opds:price currencycode="EUR">4.99</opds:price>
+    </link>
+  </entry>
+  <entry>
+    <title>Portul în zori</title>
+    <id>urn:uuid:5f0c4c9e-0000-4000-8000-000000000004</id>
+    <updated>2026-09-01T10:00:00Z</updated>
+    <author><name>Ioana Testwriter</name></author>
+    <dc:language>ro</dc:language>
+    <dc:issued>1923-05</dc:issued>
+    <link rel="http://opds-spec.org/acquisition" href="harbor%2Dro.txt" type="text/plain"/>
+    <link rel="http://opds-spec.org/acquisition/sample" href="/samples/harbor-ro.txt" type="text/plain"/>
+  </entry>
+</feed>

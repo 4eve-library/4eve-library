@@ -1,0 +1,81 @@
+{
+  "schema": "4eve.import/1",
+  "source": {
+    "name": "4Eve Library mandatory recovery fixture",
+    "terms": "Original texts written for the 4Eve Library test suite. Test-only permission for the purposes test and demo; not a public license.",
+    "provenance": "Written for the 4eve-library repository (fixtures/recovery)."
+  },
+  "works": [
+    {
+      "key": "river",
+      "titles": [{ "value": "River", "lang": "en" }],
+      "contributors": [{ "name": "4Eve Library Test Fixtures", "role": "author" }],
+      "subjects": [{ "value": "Rivers", "lang": "en" }],
+      "original_language": "en"
+    },
+    {
+      "key": "lamp",
+      "titles": [{ "value": "Lamp", "lang": "en" }],
+      "contributors": [{ "name": "4Eve Library Test Fixtures", "role": "author" }],
+      "subjects": [{ "value": "Light", "lang": "en" }],
+      "original_language": "en"
+    },
+    {
+      "key": "shelf",
+      "titles": [{ "value": "Shelf", "lang": "en" }],
+      "contributors": [{ "name": "4Eve Library Test Fixtures", "role": "author" }],
+      "subjects": [{ "value": "Households", "lang": "en" }],
+      "original_language": "en"
+    }
+  ],
+  "editions": [
+    {
+      "key": "river-en",
+      "work": "river",
+      "title": "River",
+      "language": "en",
+      "date": { "value": "2026", "precision": "year" },
+      "publisher": "4Eve Library test fixtures",
+      "files": [{ "path": "river.txt", "media_type": "text/plain; charset=utf-8", "role": "original", "label": "river.txt", "text_access": "text" }],
+      "rights": {
+        "basis": "test-only",
+        "statement": "Original test text. Test-only permission for testing and demonstrating 4Eve Library; not a public license.",
+        "license": "LicenseRef-4eve-test-only",
+        "attribution": "4Eve Library test fixture",
+        "grants": [{ "actions": ["hold", "copy", "preserve", "index", "display_metadata", "offline_export"], "audience": "public", "territories": ["*"] }, { "actions": ["read", "download"], "audience": "public", "territories": ["*"], "purposes": ["test", "demo"] }]
+      }
+    },
+    {
+      "key": "lamp-en",
+      "work": "lamp",
+      "title": "Lamp",
+      "language": "en",
+      "date": { "value": "2026", "precision": "year" },
+      "publisher": "4Eve Library test fixtures",
+      "files": [{ "path": "lamp.txt", "media_type": "text/plain; charset=utf-8", "role": "original", "label": "lamp.txt", "text_access": "text" }],
+      "rights": {
+        "basis": "test-only",
+        "statement": "Original test text. Test-only permission for testing and demonstrating 4Eve Library; not a public license.",
+        "license": "LicenseRef-4eve-test-only",
+        "attribution": "4Eve Library test fixture",
+        "grants": [{ "actions": ["hold", "copy", "preserve", "index", "display_metadata", "offline_export"], "audience": "public", "territories": ["*"] }, { "actions": ["read", "download"], "audience": "public", "territories": ["*"], "purposes": ["test", "demo"] }]
+      }
+    },
+    {
+      "key": "shelf-en",
+      "work": "shelf",
+      "title": "Shelf",
+      "language": "en",
+      "date": { "value": "2026", "precision": "year" },
+      "publisher": "4Eve Library test fixtures",
+      "files": [{ "path": "shelf.txt", "media_type": "text/plain; charset=utf-8", "role": "original", "label": "shelf.txt", "text_access": "text" }],
+      "rights": {
+        "basis": "test-only",
+        "statement": "Original test text. Test-only permission for testing and demonstrating 4Eve Library; not a public license.",
+        "license": "LicenseRef-4eve-test-only",
+        "attribution": "4Eve Library test fixture",
+        "grants": [{ "actions": ["hold", "copy", "preserve", "index", "display_metadata", "offline_export"], "audience": "public", "territories": ["*"] }, { "actions": ["read", "download"], "audience": "public", "territories": ["*"], "purposes": ["test", "demo"] }]
+      }
+    }
+  ]
+}

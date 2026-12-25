@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Edition record",
+  "description": "A specific published form of a work. Titles keep their original spelling and diacritics.",
+  "type": "object",
+  "required": ["type", "id", "work_id", "title", "language", "date"],
+  "properties": {
+    "type": { "const": "edition" },
+    "id": { "$ref": "common.schema.json#/$defs/editionId" },
+    "work_id": { "$ref": "common.schema.json#/$defs/workId" },
+    "title": { "type": "string", "minLength": 1 },
+    "alternate_titles": { "type": "array", "items": { "$ref": "work.schema.json#/$defs/title" } },
+    "language": { "$ref": "common.schema.json#/$defs/languageTag" },
+    "contributors": { "type": "array", "items": { "$ref": "work.schema.json#/$defs/contributor" } },
+    "edition_statement": { "type": "string" },
+    "publisher": { "type": "string" },
+    "place": { "type": "string" },
+    "date": { "$ref": "#/$defs/partialDate" },
+    "identifiers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["scheme", "value"],
+        "properties": { "scheme": { "type": "string", "minLength": 1 }, "value": { "type": "string", "minLength": 1 } },
+        "patternProperties": { "^x-": { "$ref": "common.schema.json#/$defs/strictValue" } }
+      }
+    },
+    "subjects": { "type": "array", "items": { "$ref": "work.schema.json#/$defs/subject" } },
+    "relations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["kind", "target"],
+        "properties": { "kind": { "type": "string", "description": "translation_of, revision_of, reprint_of or another documented kind." }, "target": { "$ref": "common.schema.json#/$defs/localId" } },
+        "patternProperties": { "^x-": { "$ref": "common.schema.json#/$defs/strictValue" } }
+      }
+    },
+    "description": { "type": "string" },
+    "accessibility": {
+      "type": "object",
+      "properties": {
+        "access_modes": { "type": "array", "items": { "type": "string" } },
+        "features": { "type": "array", "items": { "type": "string" } },
+        "hazards": { "type": "array", "items": { "type": "string" } },
+        "summary": { "type": "string" },
+        "conforms_to": { "type": "string" }
+      },
+      "patternProperties": { "^x-": { "$ref": "common.schema.json#/$defs/strictValue" } }
+    },
+    "source_institution": { "type": "string" },
+    "provenance": { "type": "string" },
+    "corrections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "date", "field", "summary"],
+        "properties": {
+          "id": { "$ref": "common.schema.json#/$defs/localId" },
+          "date": { "$ref": "common.schema.json#/$defs/timestamp" },
+          "field": { "type": "string", "minLength": 1 },
+          "summary": { "type": "string", "minLength": 1 }
+        },
+        "patternProperties": { "^x-": { "$ref": "common.schema.json#/$defs/strictValue" } }
+      }
+    }
+  },
+  "patternProperties": { "^x-": { "$ref": "common.schema.json#/$defs/strictValue" } },
+  "$defs": {
+    "partialDate": {
+      "type": "object",
+      "required": ["precision"],
+      "properties": {
+        "value": { "anyOf": [{ "type": "string", "pattern": "^[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$" }, { "type": "null" }] },
+        "precision": { "enum": ["year", "month", "day", "unknown"] },
+        "approximate": { "type": "boolean" }
+      },
+      "patternProperties": { "^x-": { "$ref": "common.schema.json#/$defs/strictValue" } }
+    }
+  }
+}

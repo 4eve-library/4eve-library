@@ -1,0 +1,31 @@
+{
+  "anchors": [
+    {
+      "collection_id": "col_bmgzdoiubpurm5xpvutnlxpkxe",
+      "collection_title": "4eve test vectors",
+      "keys": [
+        {
+          "key_id": "ed25519:a996235ae68926038e5227ca404b42e8",
+          "name": "vector-curator-1",
+          "public_key": "a51fc6bf571adcfd6be7bd21a35174004fd7592a5e37bfd8c8c67f7922ea6e87",
+          "roles": [
+            "release"
+          ]
+        },
+        {
+          "key_id": "ed25519:4563d84438269a4b78b6ef5f8e329a30",
+          "name": "vector-curator-2",
+          "public_key": "2f96925176cca536b028791ed2d561789b640a1ef417dec911b49c0589c343f5",
+          "revoked_at": "2026-01-02T00:00:00Z",
+          "roles": [
+            "release"
+          ]
+        }
+      ],
+      "threshold": 1
+    }
+  ],
+  "created": "2026-01-01T00:00:00Z",
+  "label": "4Eve public test vector trust reference (TEST ONLY)",
+  "schema": "4eve.trust/1"
+}

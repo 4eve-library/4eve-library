@@ -1,0 +1,19 @@
+[package]
+name = "four_eve_policy"
+description = "4Eve Library rights and permission evaluation with an injectable clock."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+four_eve_core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+
+[lints]
+workspace = true

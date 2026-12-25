@@ -1,0 +1,4 @@
+The Harbor at Dawn
+
+An original text written for the adapter tests of 4Eve Library. Gulls lift from the breakwater
+before the first boat leaves; the harbor master counts the moored hulls twice. Test-only permission.

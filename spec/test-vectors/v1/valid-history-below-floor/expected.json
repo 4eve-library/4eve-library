@@ -1,0 +1,5 @@
+{
+  "code": "",
+  "description": "Releases 1 and 2 are present and the trust reference requires sequence 2 or later: the floor applies to the active release; history below it still authenticates by signature.",
+  "outcome": "valid"
+}

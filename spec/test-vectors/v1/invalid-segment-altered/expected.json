@@ -1,0 +1,5 @@
+{
+  "code": "SEGMENT_DIGEST_MISMATCH",
+  "description": "A catalog segment changed.",
+  "outcome": "invalid"
+}

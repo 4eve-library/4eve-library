@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-volunteer-update"
+description = "Enables the volunteer_update command without any pre-configured scope."
+commands.allow = ["volunteer_update"]
+
+[[permission]]
+identifier = "deny-volunteer-update"
+description = "Denies the volunteer_update command without any pre-configured scope."
+commands.deny = ["volunteer_update"]

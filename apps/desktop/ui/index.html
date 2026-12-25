@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>4Eve Library</title>
+    <link rel="stylesheet" href="launcher.css" />
+    <script src="launcher.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main" data-t="desktop.skip">Skip to content</a>
+    <header class="top">
+      <img src="icon.svg" alt="" width="40" height="40" />
+      <div class="brand">
+        <p class="name" data-t="app.name">4Eve Library</p>
+        <p class="tagline" data-t="app.tagline">Read today. Preserve for tomorrow.</p>
+      </div>
+      <label class="language">
+        <span data-t="desktop.language">Language</span>
+        <select id="language">
+          <option value="en" lang="en">English</option>
+          <option value="ro" lang="ro">Română</option>
+        </select>
+      </label>
+    </header>
+    <main id="main" tabindex="-1">
+      <h1 data-t="desktop.title">Open a library</h1>
+      <p data-t="desktop.intro"></p>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+
+      <section aria-labelledby="h-open">
+        <h2 id="h-open" data-t="desktop.open.title">A library on this computer</h2>
+        <p class="help" data-t="desktop.open.help"></p>
+        <form id="open-form" novalidate>
+          <label for="open-path" data-t="desktop.folder">Folder</label>
+          <div class="row">
+            <input id="open-path" name="path" type="text" spellcheck="false" autocomplete="off" />
+            <button type="button" id="open-browse" data-t="desktop.browse">Choose folder…</button>
+          </div>
+          <label for="open-trust" data-t="desktop.trustOptional">Trusted reference</label>
+          <div class="row">
+            <input id="open-trust" name="trust" type="text" spellcheck="false" autocomplete="off" />
+            <button type="button" id="open-trust-browse" data-t="desktop.browseFile">Choose file…</button>
+          </div>
+          <button type="submit" class="primary" data-t="desktop.open">Open</button>
+        </form>
+      </section>
+
+      <section aria-labelledby="h-check">
+        <h2 id="h-check" data-t="desktop.check.title">Check a copy</h2>
+        <p class="help" data-t="desktop.check.help"></p>
+        <form id="check-form" novalidate>
+          <label for="check-path" data-t="desktop.folder">Folder</label>
+          <div class="row">
+            <input id="check-path" name="path" type="text" spellcheck="false" autocomplete="off" />
+            <button type="button" id="check-browse" data-t="desktop.browse">Choose folder…</button>
+          </div>
+          <label for="check-trust" data-t="desktop.trust">Trusted reference</label>
+          <div class="row">
+            <input id="check-trust" name="trust" type="text" spellcheck="false" autocomplete="off" />
+            <button type="button" id="check-trust-browse" data-t="desktop.browseFile">Choose file…</button>
+          </div>
+          <button type="submit" class="primary" data-t="desktop.check.run">Check this copy</button>
+        </form>
+        <div id="check-result" class="result" hidden>
+          <p id="check-outcome"></p>
+          <ul id="check-problems"></ul>
+          <button type="button" id="check-read" class="primary" hidden></button>
+        </div>
+      </section>
+
+      <section aria-labelledby="h-recent">
+        <h2 id="h-recent" data-t="desktop.recent.title">Recent libraries</h2>
+        <p id="recent-empty" data-t="desktop.recent.empty">No library opened yet.</p>
+        <ul id="recent-list" class="recent"></ul>
+      </section>
+
+      <section aria-labelledby="h-volunteer">
+        <h2 id="h-volunteer" data-t="desktop.volunteer.title">Help preserve collections</h2>
+        <p class="help" data-t="desktop.volunteer.help"></p>
+        <p class="help" data-t="desktop.volunteer.notShared"></p>
+        <p id="volunteer-status" class="status" role="status" aria-live="polite"></p>
+        <form id="volunteer-start" novalidate hidden>
+          <label for="volunteer-folder" data-t="desktop.volunteer.folder">Folder for the copies</label>
+          <p class="help" id="volunteer-folder-help" data-t="desktop.volunteer.folderHelp"></p>
+          <div class="row">
+            <input id="volunteer-folder" name="folder" type="text" spellcheck="false" autocomplete="off" aria-describedby="volunteer-folder-help" />
+            <button type="button" id="volunteer-folder-browse" data-t="desktop.browse">Choose folder…</button>
+          </div>
+          <button type="submit" class="primary" data-t="desktop.volunteer.start">Start helping</button>
+        </form>
+        <div id="volunteer-on" hidden>
+          <p id="volunteer-where" tabindex="-1"></p>
+          <p id="volunteer-auto" class="help"></p>
+          <div class="actions">
+            <button type="button" id="volunteer-read" data-t="desktop.volunteer.read">Read the copies kept here</button>
+            <button type="button" id="volunteer-update-all" data-t="desktop.volunteer.updateAll">Update all now</button>
+          </div>
+
+          <h3 id="h-copies" tabindex="-1" data-t="desktop.volunteer.copies">Collections you help preserve</h3>
+          <p id="volunteer-none" data-t="desktop.volunteer.none">No collection yet.</p>
+          <ul id="volunteer-list" class="copies" aria-labelledby="h-copies"></ul>
+
+          <h3 id="h-add" data-t="desktop.volunteer.add">Add a collection</h3>
+          <p class="help" data-t="desktop.volunteer.addHelp"></p>
+          <form id="volunteer-add" novalidate aria-labelledby="h-add">
+            <label for="volunteer-trust" data-t="desktop.trust">Trusted reference</label>
+            <div class="row">
+              <input id="volunteer-trust" name="trust" type="text" spellcheck="false" autocomplete="off" />
+              <button type="button" id="volunteer-trust-browse" data-t="desktop.browseFile">Choose file…</button>
+            </div>
+            <label for="volunteer-source" data-t="desktop.volunteer.source">Source</label>
+            <div class="row">
+              <input id="volunteer-source" name="source" type="text" spellcheck="false" autocomplete="off" />
+              <button type="button" id="volunteer-source-browse" data-t="desktop.browse">Choose folder…</button>
+            </div>
+            <label for="volunteer-quota" data-t="desktop.volunteer.quota">Most storage for this collection, in MB</label>
+            <input id="volunteer-quota" name="quota" class="number" type="text" inputmode="numeric" autocomplete="off" />
+            <div><button type="submit" class="primary" data-t="desktop.volunteer.addRun">Add and fetch</button></div>
+          </form>
+
+          <h3 id="h-limits" data-t="desktop.volunteer.limits">Limits</h3>
+          <form id="volunteer-limits" novalidate aria-labelledby="h-limits">
+            <label for="volunteer-every" data-t="desktop.volunteer.every">Update automatically</label>
+            <select id="volunteer-every" name="every">
+              <option value="" data-t="desktop.volunteer.every.never">Only when I ask</option>
+              <option value="6" data-t="desktop.volunteer.every.6">Every 6 hours</option>
+              <option value="24" data-t="desktop.volunteer.every.24">Once a day</option>
+            </select>
+            <label for="volunteer-run" data-t="desktop.volunteer.runLimit">Most data fetched by one update, in MB</label>
+            <input id="volunteer-run" name="run" class="number" type="text" inputmode="numeric" autocomplete="off" />
+            <fieldset>
+              <legend data-t="desktop.volunteer.quiet">Quiet hours</legend>
+              <div class="row">
+                <span>
+                  <label for="volunteer-quiet-from" data-t="desktop.volunteer.quietFrom">From</label>
+                  <select id="volunteer-quiet-from" name="quietFrom"></select>
+                </span>
+                <span>
+                  <label for="volunteer-quiet-to" data-t="desktop.volunteer.quietTo">Until</label>
+                  <select id="volunteer-quiet-to" name="quietTo"></select>
+                </span>
+              </div>
+            </fieldset>
+            <button type="submit" data-t="desktop.volunteer.saveLimits">Save limits</button>
+          </form>
+
+          <p class="help stop-help" data-t="desktop.volunteer.stopHelp"></p>
+          <button type="button" id="volunteer-stop" data-t="desktop.volunteer.stop">Stop helping</button>
+        </div>
+      </section>
+
+      <footer class="notes">
+        <p data-t="desktop.privacy"></p>
+        <p data-t="desktop.recovery"></p>
+      </footer>
+    </main>
+  </body>
+</html>

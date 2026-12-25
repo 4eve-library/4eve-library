@@ -1,0 +1,74 @@
+4EVE LIBRARY - ESSENTIAL RECOVERY STEPS (format version 1)
+============================================================
+
+This plain-text file travels inside every bundle. It needs no software from the
+original organization. Full guide: docs/RECOVERY.md in the 4Eve Library sources.
+
+WHAT YOU NEED
+- One or more copies of the bundle (folders containing format.json, releases/, objects/).
+- A trusted reference (trust.json) obtained through a DIFFERENT channel than the copies,
+  and its published SHA-256 fingerprint (for example printed on paper).
+- Python 3.8 or newer. For signature checks also the "cryptography" package
+  (pip install cryptography, or an offline wheel). Without it, authenticity is
+  reported as NOT CHECKED and verification fails closed.
+
+1. CHECK THE TRUSTED REFERENCE
+   python recovery/four_eve_recovery.py fingerprint path/to/trust.json
+   Compare the printed value with the published fingerprint. Stop if they differ.
+   Never trust keys that arrived only inside a bundle.
+
+2. VERIFY EACH COPY (read-only; nothing is modified)
+   python recovery/four_eve_recovery.py verify COPY --trust path/to/trust.json
+   Outcomes: VALID (complete and authentic), INCOMPLETE (authentic but items missing),
+   PARTIAL (labeled salvage), INVALID (altered, unauthenticated or unsupported).
+   Missing and altered files are listed by path, digest and title.
+
+3. RESTORE FROM SEVERAL INCOMPLETE COPIES
+   python recovery/four_eve_recovery.py restore --source COPY-A --source COPY-B
+          --trust path/to/trust.json --output NEW-FOLDER
+   (or, with the 4eve tool: 4eve restore with the same options). Each file is taken
+   from a copy whose SHA-256 matches the signed manifest, written to a staging folder,
+   re-read, and published only if everything is present. If any required file has no
+   valid copy, the restore FAILS (exit 4), names the gap and publishes nothing. Only
+   with --salvage is a clearly labeled partial copy produced (salvage/missing.json).
+   An existing destination is never overwritten (exit 8). Both tools produce the same
+   files; local/restore-report.txt records which copy supplied each file.
+
+   By hand: create an empty folder, copy format.json and releases/ from a copy whose
+   release manifest verifies, then copy each objects/sha256/xx/<digest> file from any
+   copy where it verifies. Run step 2 on the result.
+
+4. READ OFFLINE
+   python recovery/four_eve_recovery.py list FOLDER --trust path/to/trust.json
+   python recovery/four_eve_recovery.py read FOLDER "title or edition id" --trust path/to/trust.json
+   python recovery/four_eve_recovery.py html FOLDER --output READING-COPY --trust path/to/trust.json
+   Or open recovery/reader.html in a web browser and choose the bundle folder.
+   To hand the books to another system (a repository, a reading app, a spreadsheet):
+   python recovery/four_eve_recovery.py extract FOLDER --trust path/to/trust.json --output NEW-FOLDER
+   writes only verified, included files plus catalog.json and catalog.csv with titles,
+   contributors, rights statements and digests.
+
+5. REBUILD SEARCH (with the 4eve tool)
+   4eve catalog build --root FOLDER
+   4eve search "words" --root FOLDER
+
+6. CONTINUE AS A SUCCESSOR (only when permitted by the rights records)
+   Keep the last verified release unchanged. With the 4eve tool, in a NEW workspace with
+   your own identities:
+   4eve collection succeed NEW-SLUG --from FOLDER --trust path/to/trust.json
+        --title "TITLE" --curator YOU --statement "who continues, why, on whose authority"
+        --as YOU --root NEW-WORKSPACE
+   The successor gets its own identifier and keys and links to the prior authenticated
+   release; every item returns to rights review and earlier withdrawals stay in force.
+   Readers decide whether to trust it. See docs/SUCCESSION.md.
+
+FORMAT IN ONE PARAGRAPH
+Objects are exact original bytes stored at objects/sha256/<first two hex>/<SHA-256>.
+releases/<n>/release.json lists catalog segments and support files with SHA-256 digests;
+segments are UTF-8 NDJSON records (work, edition, artifact, rights). Artifacts with
+"included": true must be present. A detached Ed25519 signature in releases/<n>/signatures/
+covers the bytes "4eve/release-signature/v1" + LF + the exact release.json bytes. The trust
+reference says how many custodian keys must sign (threshold). A release signed by a delegate
+(a publisher key) carries releases/<n>/delegation/delegation.json, which at least threshold
+custodian keys signed with the context "4eve/delegation-signature/v1"; it counts only within
+the delegation's period and scope (spec/v1/TRUST.md section 6.4).

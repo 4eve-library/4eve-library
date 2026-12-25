@@ -1,0 +1,26 @@
+[package]
+name = "four_eve_catalog"
+description = "4Eve Library search normalization, audience-specific FTS5 indexes, search and citations."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+four_eve_core.workspace = true
+four_eve_policy.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+rusqlite.workspace = true
+unicode-normalization.workspace = true
+caseless.workspace = true
+strsim.workspace = true
+zip.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+proptest.workspace = true
+
+[lints]
+workspace = true

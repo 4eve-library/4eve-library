@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-volunteer-limits"
+description = "Enables the volunteer_limits command without any pre-configured scope."
+commands.allow = ["volunteer_limits"]
+
+[[permission]]
+identifier = "deny-volunteer-limits"
+description = "Denies the volunteer_limits command without any pre-configured scope."
+commands.deny = ["volunteer_limits"]

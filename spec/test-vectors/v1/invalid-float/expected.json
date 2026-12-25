@@ -1,0 +1,5 @@
+{
+  "code": "JSON_FLOAT_NOT_ALLOWED",
+  "description": "The signed manifest contains a fractional number.",
+  "outcome": "invalid"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "@4eve/i18n",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Typed UI translation resources for 4Eve Library (English canonical, Romanian, pseudo-locale).",
+  "license": "Apache-2.0",
+  "exports": {
+    ".": "./src/index.ts",
+    "./format": "./src/format.ts",
+    "./messages/*": "./messages/*"
+  },
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "test": "node scripts/check.mjs"
+  }
+}

@@ -1,0 +1,12 @@
+# Build context filter for deploy/docker/Dockerfile (BuildKit reads <Dockerfile>.dockerignore).
+**/target
+**/node_modules
+**/.next
+**/out
+**/test-results
+**/playwright-report
+**/__pycache__
+**/*.tsbuildinfo
+.demo
+docs/screenshots
+apps/web/public/vendor

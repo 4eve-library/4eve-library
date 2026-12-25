@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "4Eve Library v1: shared definitions",
+  "description": "Reusable definitions for the v1 interchange documents. Objects accept unknown properties; extensions should use an x- prefix.",
+  "$defs": {
+    "timestamp": {
+      "description": "UTC instant with second precision, for example 2026-12-24T00:00:00Z.",
+      "type": "string",
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]Z$"
+    },
+    "sha256": { "description": "Lowercase hexadecimal SHA-256 of exact bytes.", "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "count": { "description": "Non-negative integer within the exactly representable JSON range.", "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+    "sequence": { "description": "Release sequence number, starting at 1.", "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
+    "localId": { "description": "Identifier <prefix>_<26 lowercase base32 characters>.", "type": "string", "pattern": "^[a-z]{2,8}_[a-z2-7]{26}$" },
+    "collectionId": { "type": "string", "pattern": "^col_[a-z2-7]{26}$" },
+    "workId": { "type": "string", "pattern": "^wrk_[a-z2-7]{26}$" },
+    "editionId": { "type": "string", "pattern": "^edn_[a-z2-7]{26}$" },
+    "artifactId": { "type": "string", "pattern": "^art_[a-z2-7]{26}$" },
+    "rightsId": { "type": "string", "pattern": "^rgt_[a-z2-7]{26}$" },
+    "keyId": { "description": "ed25519: followed by the first 32 hex characters of SHA-256 of the raw public key.", "type": "string", "pattern": "^ed25519:[0-9a-f]{32}$" },
+    "publicKey": { "description": "Raw 32-byte Ed25519 public key, lowercase hex.", "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "signatureValue": { "description": "Raw 64-byte Ed25519 signature, lowercase hex.", "type": "string", "pattern": "^[0-9a-f]{128}$" },
+    "languageTag": { "description": "BCP 47 language tag.", "type": "string", "maxLength": 35, "pattern": "^[A-Za-z]{2,8}(-[A-Za-z0-9]{1,8})*$" },
+    "relativePath": {
+      "description": "Safe relative path: no leading slash, no empty, '.' or '..' segments, no backslashes or drive letters.",
+      "type": "string",
+      "maxLength": 1024,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*(/[A-Za-z0-9][A-Za-z0-9._-]*)*$"
+    },
+    "reasonCode": { "description": "Stable machine code.", "type": "string", "pattern": "^[A-Z][A-Z0-9_]*$" },
+    "releaseRef": {
+      "type": "object",
+      "required": ["sequence", "sha256"],
+      "properties": {
+        "sequence": { "$ref": "#/$defs/sequence" },
+        "sha256": { "$ref": "#/$defs/sha256", "description": "SHA-256 of the exact bytes of release.json." }
+      },
+      "patternProperties": { "^x-": { "$ref": "#/$defs/strictValue" } }
+    },
+    "optionalTimestamp": { "anyOf": [{ "$ref": "#/$defs/timestamp" }, { "type": "null" }] },
+    "strictValue": {
+      "description": "Any JSON value permitted by the strict JSON profile: no fractional numbers, integers within +/-(2^53-1). Used for extension fields.",
+      "anyOf": [
+        { "type": "string" },
+        { "type": "integer", "minimum": -9007199254740991, "maximum": 9007199254740991 },
+        { "type": "boolean" },
+        { "type": "null" },
+        { "type": "array", "items": { "$ref": "#/$defs/strictValue" } },
+        { "type": "object", "additionalProperties": { "$ref": "#/$defs/strictValue" } }
+      ]
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Public identity (4eve identity export)",
+  "description": "The shareable part of a custodian's identity. It never contains a secret key. A receiving workspace grants roles itself (4eve identity import --role) and should confirm the key_id with its holder through an independent channel.",
+  "type": "object",
+  "required": ["schema", "name", "key_id", "public_key", "roles", "note"],
+  "properties": {
+    "schema": { "const": "4eve.public-identity/1" },
+    "name": { "type": "string", "pattern": "^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$" },
+    "key_id": { "$ref": "common.schema.json#/$defs/keyId" },
+    "public_key": { "$ref": "common.schema.json#/$defs/publicKey" },
+    "roles": { "type": "array", "items": { "enum": ["curator", "rights-reviewer", "publisher", "auditor", "operator"] }, "description": "Roles held in the exporting workspace; informational only." },
+    "note": { "type": "string" }
+  },
+  "patternProperties": { "^x-": { "$ref": "common.schema.json#/$defs/strictValue" } }
+}

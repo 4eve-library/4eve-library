@@ -1,0 +1,43 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "4Eve Library",
+  "mainBinaryName": "4eve-desktop",
+  "version": "1.0.0",
+  "identifier": "io.github.dragoscv.foureve",
+  "build": {
+    "frontendDist": "../ui"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "4Eve Library",
+        "width": 960,
+        "height": 760,
+        "minWidth": 360,
+        "minHeight": 480
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src ipc: http://ipc.localhost; object-src 'none'; base-uri 'none'; form-action 'none'",
+      "dangerousDisableAssetCspModification": false
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/icon.png", "icons/icon.ico"],
+    "externalBin": ["binaries/4eve"],
+    "resources": {
+      "../../web/out/": "web/",
+      "../../../tools/recovery/RECOVERY.txt": "recovery/RECOVERY.txt",
+      "../../../tools/recovery/four_eve_recovery.py": "recovery/four_eve_recovery.py",
+      "../../../tools/recovery/reader.html": "recovery/reader.html"
+    },
+    "category": "Education",
+    "shortDescription": "Read and preserve a 4Eve library from folders and removable media.",
+    "longDescription": "Opens 4Eve libraries kept in folders on this computer or on removable media, checks copies against a trusted reference obtained separately, and reads them offline through the local library node.",
+    "copyright": "Copyright 2026 Dragos Catalin and the 4Eve Library contributors. Apache License 2.0."
+  }
+}

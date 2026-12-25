@@ -1,0 +1,10 @@
+{
+  "active_release": {
+    "sequence": 2,
+    "sha256": "bc52a9ccbc1463fa8af5eaa0a176fd7e853b21553a2e58aacafd178e4fbfbe40"
+  },
+  "collection_id": "col_bmgzdoiubpurm5xpvutnlxpkxe",
+  "note": "Convenience pointer only. Authenticity comes from signed release manifests and a separately supplied trust reference.",
+  "schema": "4eve.collection/1",
+  "title": "4Eve test vectors"
+}

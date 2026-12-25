@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Release manifest (releases/<n>/release.json)",
+  "description": "The signed unit. Its exact bytes are covered by detached signatures; segments, files and objects are bound by SHA-256.",
+  "type": "object",
+  "required": ["schema", "collection", "sequence", "kind", "audience", "created", "segments", "files", "objects"],
+  "properties": {
+    "schema": { "const": "4eve.release/1" },
+    "collection": {
+      "type": "object",
+      "required": ["id", "title"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/collectionId" },
+        "title": { "type": "string", "minLength": 1 },
+        "description": { "type": "string" },
+        "languages": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/languageTag" } },
+        "curators": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "key_id", "role"],
+            "properties": { "name": { "type": "string" }, "key_id": { "$ref": "common.schema.json#/$defs/keyId" }, "role": { "type": "string" } },
+            "patternProperties": { "^x-": { "$ref": "common.schema.json#/$defs/strictValue" } }
+          }
+        },
+        "succession": { "type": "string", "description": "Human-readable succession arrangement." }
+      },
+      "patternProperties": { "^x-": { "$ref": "common.schema.json#/$defs/strictValue" } }
+    },
+    "sequence": { "$ref": "common.schema.json#/$defs/sequence" },
+    "kind": { "enum": ["complete", "metadata-only"] },
+    "audience": { "type": "string", "minLength": 1 },
+    "created": { "$ref": "common.schema.json#/$defs/timestamp" },
+    "predecessor": { "anyOf": [{ "$ref": "common.schema.json#/$defs/releaseRef" }, { "type": "null" }] },
+    "segments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["kind", "schema", "path", "sha256", "bytes", "records"],
+        "properties": {
+          "kind": { "type": "string", "minLength": 1 },
+          "schema": { "const": "4eve.records/1" },
+          "path": { "$ref": "common.schema.json#/$defs/relativePath" },
+          "sha256": { "$ref": "common.schema.json#/$defs/sha256" },
+          "bytes": { "$ref": "common.schema.json#/$defs/count" },
+          "records": { "$ref": "common.schema.json#/$defs/count" }
+        },
+        "patternProperties": { "^x-": { "$ref": "common.schema.json#/$defs/strictValue" } }
+      }
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path", "role", "sha256", "bytes"],
+        "properties": {
+          "path": { "$ref": "common.schema.json#/$defs/relativePath" },
+          "role": { "type": "string", "minLength": 1 },
+          "sha256": { "$ref": "common.schema.json#/$defs/sha256" },
+          "bytes": { "$ref": "common.schema.json#/$defs/count" }
+        },
+        "patternProperties": { "^x-": { "$ref": "common.schema.json#/$defs/strictValue" } }
+      }
+    },
+    "objects": {
+      "type": "object",
+      "required": ["count", "bytes"],
+      "properties": { "count": { "$ref": "common.schema.json#/$defs/count" }, "bytes": { "$ref": "common.schema.json#/$defs/count" } },
+      "patternProperties": { "^x-": { "$ref": "common.schema.json#/$defs/strictValue" } }
+    },
+    "withdrawn": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["target", "since_sequence", "reason_code"],
+        "properties": {
+          "target": { "$ref": "common.schema.json#/$defs/localId" },
+          "since_sequence": { "$ref": "common.schema.json#/$defs/sequence" },
+          "reason_code": { "$ref": "common.schema.json#/$defs/reasonCode" }
+        },
+        "patternProperties": { "^x-": { "$ref": "common.schema.json#/$defs/strictValue" } }
+      }
+    },
+    "successor_of": {
+      "type": "object",
+      "required": ["collection_id", "release", "statement"],
+      "properties": {
+        "collection_id": { "$ref": "common.schema.json#/$defs/collectionId" },
+        "release": { "$ref": "common.schema.json#/$defs/releaseRef" },
+        "statement": { "type": "string", "minLength": 1 }
+      },
+      "patternProperties": { "^x-": { "$ref": "common.schema.json#/$defs/strictValue" } }
+    }
+  },
+  "patternProperties": { "^x-": { "$ref": "common.schema.json#/$defs/strictValue" } }
+}

@@ -1,0 +1,33 @@
+# Which license covers which part of this repository (REUSE specification 3.2,
+# https://reuse.software). The decision and its reasons: docs/LICENSING.md and ADR-0021.
+# When several annotations match a file, the last one applies.
+version = 1
+SPDX-PackageName = "4eve-library"
+SPDX-PackageSupplier = "Dragos Catalin"
+SPDX-PackageDownloadLocation = "https://github.com/dragoscv/4eve-library"
+
+# Software: Rust crates, the CLI and node, the web, desktop and mobile apps, scripts and tools.
+[[annotations]]
+path = "**"
+SPDX-FileCopyrightText = "2026 Dragos Catalin and the 4Eve Library contributors"
+SPDX-License-Identifier = "Apache-2.0"
+
+# Documentation and the prose of the specification.
+[[annotations]]
+path = ["*.md", "docs/**", "spec/**/*.md", "apps/*/README.md", "deploy/README.md", "tools/recovery/RECOVERY.txt", "site/pages/**"]
+SPDX-FileCopyrightText = "2026 Dragos Catalin and the 4Eve Library contributors"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# Schemas, OpenAPI documents and the error-code registry: implementations may copy them under
+# either license.
+[[annotations]]
+path = ["spec/v1/schemas/**", "spec/openapi/**", "spec/v1/error-codes.json"]
+SPDX-FileCopyrightText = "2026 Dragos Catalin and the 4Eve Library contributors"
+SPDX-License-Identifier = "CC-BY-4.0 OR Apache-2.0"
+
+# Test vectors, fixtures (original texts written for this project) and dependency inventories:
+# dedicated to the public domain so that any test suite may embed them.
+[[annotations]]
+path = ["spec/test-vectors/**", "fixtures/**", "sbom/**", "docs/DEPENDENCIES.md"]
+SPDX-FileCopyrightText = "2026 Dragos Catalin and the 4Eve Library contributors"
+SPDX-License-Identifier = "CC0-1.0"

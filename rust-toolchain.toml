@@ -1,0 +1,5 @@
+[toolchain]
+# Pinned exact toolchain for reproducible builds. Update deliberately and record the change in CHANGELOG.md.
+channel = "1.100.1"
+components = ["rustfmt", "clippy"]
+profile = "minimal"

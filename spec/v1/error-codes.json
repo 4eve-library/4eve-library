@@ -1,0 +1,715 @@
+{
+  "codes": [
+    {
+      "code": "INTERNAL",
+      "description": "Unexpected internal failure.",
+      "exit_code": 1
+    },
+    {
+      "code": "USAGE",
+      "description": "Invalid command-line usage.",
+      "exit_code": 2
+    },
+    {
+      "code": "IO_ERROR",
+      "description": "A filesystem or device operation failed.",
+      "exit_code": 1
+    },
+    {
+      "code": "NOT_FOUND",
+      "description": "The requested item does not exist or is not visible to this audience.",
+      "exit_code": 11
+    },
+    {
+      "code": "JSON_INVALID",
+      "description": "The document is not valid JSON.",
+      "exit_code": 3
+    },
+    {
+      "code": "JSON_BOM",
+      "description": "The document starts with a byte order mark; UTF-8 without BOM is required.",
+      "exit_code": 3
+    },
+    {
+      "code": "JSON_INVALID_UTF8",
+      "description": "The document is not valid UTF-8.",
+      "exit_code": 3
+    },
+    {
+      "code": "JSON_DUPLICATE_KEY",
+      "description": "An object contains the same key more than once.",
+      "exit_code": 3
+    },
+    {
+      "code": "JSON_FLOAT_NOT_ALLOWED",
+      "description": "Fractional or exponent numbers are not allowed in protocol documents.",
+      "exit_code": 3
+    },
+    {
+      "code": "JSON_INTEGER_OUT_OF_RANGE",
+      "description": "An integer is outside the interoperable range of +/-(2^53-1).",
+      "exit_code": 3
+    },
+    {
+      "code": "JSON_TOO_DEEP",
+      "description": "The document exceeds the maximum nesting depth.",
+      "exit_code": 3
+    },
+    {
+      "code": "JSON_TOO_LARGE",
+      "description": "The document, a string, or a collection exceeds a size limit.",
+      "exit_code": 3
+    },
+    {
+      "code": "JSON_KEY_INVALID",
+      "description": "An object key is not printable ASCII.",
+      "exit_code": 3
+    },
+    {
+      "code": "JSON_STRING_INVALID",
+      "description": "A string contains a forbidden character such as U+0000.",
+      "exit_code": 3
+    },
+    {
+      "code": "FORMAT_MISSING",
+      "description": "format.json is missing; this is not a 4Eve bundle.",
+      "exit_code": 3
+    },
+    {
+      "code": "FORMAT_UNSUPPORTED_VERSION",
+      "description": "The bundle format version is not supported by this implementation.",
+      "exit_code": 9
+    },
+    {
+      "code": "FORMAT_UNSUPPORTED_FEATURE",
+      "description": "The bundle requires a mandatory feature this implementation does not support.",
+      "exit_code": 9
+    },
+    {
+      "code": "SCHEMA_INVALID",
+      "description": "A document or record violates its schema.",
+      "exit_code": 3
+    },
+    {
+      "code": "SCHEMA_UNSUPPORTED_VERSION",
+      "description": "A document uses an unsupported schema major version.",
+      "exit_code": 9
+    },
+    {
+      "code": "RECORD_UNSUPPORTED_CRITICAL",
+      "description": "A record marked critical has an unknown type.",
+      "exit_code": 9
+    },
+    {
+      "code": "RECORD_DUPLICATE_ID",
+      "description": "Two records share the same identifier.",
+      "exit_code": 3
+    },
+    {
+      "code": "RECORD_DANGLING_REFERENCE",
+      "description": "A record refers to an identifier that is not present.",
+      "exit_code": 3
+    },
+    {
+      "code": "PATH_INVALID",
+      "description": "A path is not a valid portable relative path.",
+      "exit_code": 3
+    },
+    {
+      "code": "PATH_TRAVERSAL",
+      "description": "A path attempts to escape its root.",
+      "exit_code": 3
+    },
+    {
+      "code": "PATH_COLLISION",
+      "description": "Two paths collide after Unicode normalization and case folding.",
+      "exit_code": 3
+    },
+    {
+      "code": "PATH_NONCANONICAL",
+      "description": "A path or name is not in canonical form.",
+      "exit_code": 3
+    },
+    {
+      "code": "OBJECT_MISSING",
+      "description": "A required object is absent.",
+      "exit_code": 4
+    },
+    {
+      "code": "OBJECT_SIZE_MISMATCH",
+      "description": "An object has the wrong byte count.",
+      "exit_code": 3
+    },
+    {
+      "code": "OBJECT_DIGEST_MISMATCH",
+      "description": "An object's SHA-256 digest does not match.",
+      "exit_code": 3
+    },
+    {
+      "code": "OBJECT_UNREFERENCED",
+      "description": "An object is present but not part of the authenticated release closure.",
+      "exit_code": 3
+    },
+    {
+      "code": "OBJECT_NOT_AUTHORIZED",
+      "description": "An object is included without a permission for offline distribution to this audience.",
+      "exit_code": 5
+    },
+    {
+      "code": "SEGMENT_MISSING",
+      "description": "A release segment is absent.",
+      "exit_code": 4
+    },
+    {
+      "code": "SEGMENT_DIGEST_MISMATCH",
+      "description": "A release segment's digest or size does not match.",
+      "exit_code": 3
+    },
+    {
+      "code": "FILE_MISSING",
+      "description": "A file listed in the release is absent.",
+      "exit_code": 4
+    },
+    {
+      "code": "FILE_DIGEST_MISMATCH",
+      "description": "A file listed in the release has the wrong digest or size.",
+      "exit_code": 3
+    },
+    {
+      "code": "SUPPORT_COPY_MISMATCH",
+      "description": "A top-level convenience copy differs from its authenticated copy.",
+      "exit_code": 3
+    },
+    {
+      "code": "SUPPORT_COPY_MISSING",
+      "description": "A top-level convenience copy is absent (the authenticated copy remains).",
+      "exit_code": 0
+    },
+    {
+      "code": "BUNDLE_UNKNOWN_FILE",
+      "description": "A file outside the defined layout was ignored.",
+      "exit_code": 0
+    },
+    {
+      "code": "OBJECTS_NOT_HASHED",
+      "description": "Objects were checked by presence and size only; digests are verified on read.",
+      "exit_code": 0
+    },
+    {
+      "code": "BUNDLE_PARTIAL",
+      "description": "The bundle is a labeled partial salvage, not a complete snapshot.",
+      "exit_code": 4
+    },
+    {
+      "code": "TRUST_INVALID",
+      "description": "The trust reference is malformed.",
+      "exit_code": 3
+    },
+    {
+      "code": "TRUST_NO_ANCHOR",
+      "description": "The trust reference has no anchor for this collection.",
+      "exit_code": 3
+    },
+    {
+      "code": "SIGNATURE_MISSING",
+      "description": "A release has no signatures.",
+      "exit_code": 3
+    },
+    {
+      "code": "SIGNATURE_INVALID",
+      "description": "A signature does not verify.",
+      "exit_code": 3
+    },
+    {
+      "code": "SIGNATURE_DIGEST_MISMATCH",
+      "description": "A signature names a different manifest digest than the bytes present.",
+      "exit_code": 3
+    },
+    {
+      "code": "SIGNATURE_UNTRUSTED_KEY",
+      "description": "A signature was made by a key not present in the trust reference.",
+      "exit_code": 3
+    },
+    {
+      "code": "SIGNATURE_KEY_REVOKED",
+      "description": "A signature was made by a revoked key.",
+      "exit_code": 3
+    },
+    {
+      "code": "SIGNATURE_KEY_EXPIRED",
+      "description": "A signature was made outside the key's validity period.",
+      "exit_code": 3
+    },
+    {
+      "code": "SIGNATURE_THRESHOLD_NOT_MET",
+      "description": "Too few distinct trusted keys signed the release.",
+      "exit_code": 3
+    },
+    {
+      "code": "SIGNATURE_CONFLICT",
+      "description": "A trusted key signed conflicting manifests for the same release.",
+      "exit_code": 6
+    },
+    {
+      "code": "TRUST_PINNED_DIGEST_MISMATCH",
+      "description": "The release differs from the digest pinned in the trust reference.",
+      "exit_code": 3
+    },
+    {
+      "code": "RELEASE_MISSING",
+      "description": "No verifiable release is present.",
+      "exit_code": 3
+    },
+    {
+      "code": "RELEASE_ROLLBACK",
+      "description": "The release is older than the minimum sequence accepted by the trust reference.",
+      "exit_code": 3
+    },
+    {
+      "code": "RELEASE_CONFLICT",
+      "description": "Different validly signed manifests exist for the same release sequence.",
+      "exit_code": 6
+    },
+    {
+      "code": "RELEASE_HISTORY_GAP",
+      "description": "Some historical releases are absent; the active release is still verifiable.",
+      "exit_code": 0
+    },
+    {
+      "code": "RELEASE_PREDECESSOR_MISMATCH",
+      "description": "A release does not link to the authenticated predecessor.",
+      "exit_code": 3
+    },
+    {
+      "code": "RESTORE_INCOMPLETE",
+      "description": "A complete restore is impossible: at least one required item has no valid copy.",
+      "exit_code": 4
+    },
+    {
+      "code": "DESTINATION_EXISTS",
+      "description": "The destination already exists; it will not be overwritten.",
+      "exit_code": 8
+    },
+    {
+      "code": "RESTORE_STAGING_EXISTS",
+      "description": "An interrupted restore exists; resume it or discard it explicitly.",
+      "exit_code": 8
+    },
+    {
+      "code": "RESTORE_JOURNAL_MISMATCH",
+      "description": "The interrupted restore belongs to a different release or set of inputs.",
+      "exit_code": 6
+    },
+    {
+      "code": "INSUFFICIENT_SPACE",
+      "description": "Not enough free space at the destination.",
+      "exit_code": 7
+    },
+    {
+      "code": "QUOTA_EXCEEDED",
+      "description": "The operation would exceed a configured quota.",
+      "exit_code": 7
+    },
+    {
+      "code": "INTERRUPTED",
+      "description": "The operation was interrupted; durable state is consistent.",
+      "exit_code": 10
+    },
+    {
+      "code": "SOURCE_UNREADABLE",
+      "description": "A source could not be read and was skipped.",
+      "exit_code": 0
+    },
+    {
+      "code": "POLICY_DENIED",
+      "description": "The rights policy does not permit this action.",
+      "exit_code": 5
+    },
+    {
+      "code": "CLOCK_UNCERTAIN",
+      "description": "The device time cannot be trusted for a time-limited permission.",
+      "exit_code": 5
+    },
+    {
+      "code": "RIGHTS_REVIEW_REQUIRED",
+      "description": "Rights have not been reviewed and approved.",
+      "exit_code": 5
+    },
+    {
+      "code": "RIGHTS_EXPIRED",
+      "description": "The applicable permission has expired.",
+      "exit_code": 5
+    },
+    {
+      "code": "WITHDRAWN",
+      "description": "The item has been withdrawn.",
+      "exit_code": 5
+    },
+    {
+      "code": "IMPORT_INVALID",
+      "description": "The import manifest or an imported file is invalid.",
+      "exit_code": 12
+    },
+    {
+      "code": "IMPORT_PROVENANCE_REQUIRED",
+      "description": "Imports must declare provenance and source terms.",
+      "exit_code": 12
+    },
+    {
+      "code": "IMPORT_LIMIT_EXCEEDED",
+      "description": "An import limit (size, count, depth, ratio) was exceeded.",
+      "exit_code": 12
+    },
+    {
+      "code": "IMPORT_UNSAFE_CONTENT",
+      "description": "A file contains active content, remote resources or unsafe structure.",
+      "exit_code": 12
+    },
+    {
+      "code": "IMPORT_FORMAT_MISMATCH",
+      "description": "A file's detected format does not match its declared format.",
+      "exit_code": 12
+    },
+    {
+      "code": "IMPORT_DUPLICATE_BYTES",
+      "description": "Identical bytes already exist; provenance and rights are kept separately.",
+      "exit_code": 0
+    },
+    {
+      "code": "LEGACY_DIGEST_MISMATCH",
+      "description": "A legacy inventory does not match its separately trusted digest.",
+      "exit_code": 3
+    },
+    {
+      "code": "CUSTODY_UNREPAIRABLE",
+      "description": "No verified copy was available to repair a missing or damaged custody or bundle copy.",
+      "exit_code": 4
+    },
+    {
+      "code": "SUCCESSION_REVIEW_REQUIRED",
+      "description": "An item carried over from a predecessor collection must be reviewed again before release.",
+      "exit_code": 0
+    },
+    {
+      "code": "WORKSPACE_BUSY",
+      "description": "Another operation holds the workspace lease; retry when it finishes or after the lease expires.",
+      "exit_code": 6
+    },
+    {
+      "code": "RESTRICTIONS_UNPUBLISHED",
+      "description": "Withdrawals or restrictions recorded since the last release are not in a signed release yet; create a release first.",
+      "exit_code": 5
+    },
+    {
+      "code": "CASE_REPORT_INVALID",
+      "description": "A case report or review request file is malformed or does not match this collection.",
+      "exit_code": 12
+    },
+    {
+      "code": "DELEGATION_INVALID",
+      "description": "A publishing delegation is malformed, names another collection, scope or key, or lacks the custodian signatures its trust anchor requires.",
+      "exit_code": 3
+    },
+    {
+      "code": "DELEGATION_EXPIRED",
+      "description": "A delegated release was created outside the validity period of its delegation.",
+      "exit_code": 3
+    },
+    {
+      "code": "DELEGATION_SCOPE_EXCEEDED",
+      "description": "A delegated release goes beyond its delegation (audience, sequence range or succession link).",
+      "exit_code": 3
+    },
+    {
+      "code": "DELEGATION_REVOKED",
+      "description": "The delegate key is revoked in the trust reference; releases it signs do not count.",
+      "exit_code": 3
+    },
+    {
+      "code": "PROPOSAL_NOT_FOUND",
+      "description": "The signing proposal does not exist in this workspace.",
+      "exit_code": 11
+    },
+    {
+      "code": "PROPOSAL_STALE",
+      "description": "The workspace changed after the proposal was opened; discard it and propose again so custodians sign what will be published.",
+      "exit_code": 6
+    },
+    {
+      "code": "UPDATE_VERIFICATION_FAILED",
+      "description": "Update metadata or an update artifact failed TUF verification (signatures, thresholds, hashes or lengths).",
+      "exit_code": 3
+    },
+    {
+      "code": "UPDATE_EXPIRED",
+      "description": "Update metadata has expired; the repository or mirror may be frozen. Obtain a current copy.",
+      "exit_code": 3
+    },
+    {
+      "code": "UPDATE_ROLLBACK",
+      "description": "Update metadata is older than metadata this installation already trusted.",
+      "exit_code": 3
+    },
+    {
+      "code": "UPDATE_UNAVAILABLE",
+      "description": "The update repository or a file it lists could not be read.",
+      "exit_code": 11
+    },
+    {
+      "code": "UPDATE_NOT_FOUND",
+      "description": "No signed update exists for this version, channel and platform.",
+      "exit_code": 11
+    },
+    {
+      "code": "UPDATE_NOT_IN_ROLLOUT",
+      "description": "This installation is not yet included in the staged rollout of the recommended version.",
+      "exit_code": 5
+    },
+    {
+      "code": "UPDATE_DOWNGRADE_REFUSED",
+      "description": "The version is older than the installed one and the signed metadata does not recommend it.",
+      "exit_code": 5
+    },
+    {
+      "code": "UPDATE_ROOT_INCOMPLETE",
+      "description": "The update root metadata lacks its threshold of root signatures; collect them before publishing.",
+      "exit_code": 5
+    },
+    {
+      "code": "ADMIN_DISABLED",
+      "description": "The curator workspace is not enabled on this node; start it with `4eve serve --admin` on a workspace.",
+      "exit_code": 11
+    },
+    {
+      "code": "ADMIN_LOOPBACK_ONLY",
+      "description": "The curator workspace answers only requests made on this machine (loopback).",
+      "exit_code": 5
+    },
+    {
+      "code": "ADMIN_SIGN_IN_REQUIRED",
+      "description": "Sign in with a one-time code from `4eve admin code --as <identity>`.",
+      "exit_code": 5
+    },
+    {
+      "code": "ADMIN_CODE_INVALID",
+      "description": "The one-time code is unknown, already used, expired or issued for another identity.",
+      "exit_code": 5
+    },
+    {
+      "code": "ADMIN_SESSION_EXPIRED",
+      "description": "The session ended or expired; sign in again.",
+      "exit_code": 5
+    },
+    {
+      "code": "ADMIN_CONFIRMATION_REQUIRED",
+      "description": "This action needs a fresh one-time code to confirm it.",
+      "exit_code": 5
+    },
+    {
+      "code": "ADMIN_REQUEST_FORGERY",
+      "description": "The request lacks the session's anti-forgery token or a same-origin Origin header.",
+      "exit_code": 5
+    },
+    {
+      "code": "ADMIN_RATE_LIMITED",
+      "description": "Too many failed one-time codes; wait a minute before trying again.",
+      "exit_code": 5
+    },
+    {
+      "code": "WORKSPACE_NOT_FOUND",
+      "description": "No 4Eve workspace or bundle exists at this path.",
+      "exit_code": 11
+    },
+    {
+      "code": "WORKSPACE_EXISTS",
+      "description": "A workspace already exists at this path.",
+      "exit_code": 8
+    },
+    {
+      "code": "COLLECTION_NOT_FOUND",
+      "description": "The collection does not exist.",
+      "exit_code": 11
+    },
+    {
+      "code": "COLLECTION_EXISTS",
+      "description": "The collection already exists.",
+      "exit_code": 8
+    },
+    {
+      "code": "IDENTITY_NOT_FOUND",
+      "description": "The identity does not exist.",
+      "exit_code": 11
+    },
+    {
+      "code": "IDENTITY_EXISTS",
+      "description": "The identity already exists.",
+      "exit_code": 8
+    },
+    {
+      "code": "ROLE_REQUIRED",
+      "description": "The actor lacks the role required for this action.",
+      "exit_code": 5
+    },
+    {
+      "code": "SEPARATION_OF_DUTIES_REQUIRED",
+      "description": "This decision must be made by a different authorized person.",
+      "exit_code": 5
+    },
+    {
+      "code": "INVALID_STATE",
+      "description": "The item is not in a state that permits this transition.",
+      "exit_code": 6
+    },
+    {
+      "code": "NOTHING_TO_RELEASE",
+      "description": "No approved, publishable items exist.",
+      "exit_code": 12
+    },
+    {
+      "code": "INDEX_MISSING",
+      "description": "The search index has not been built.",
+      "exit_code": 11
+    },
+    {
+      "code": "INDEX_STALE",
+      "description": "The search index was built from an older release.",
+      "exit_code": 0
+    },
+    {
+      "code": "SEARCH_QUERY_INVALID",
+      "description": "The search query is invalid.",
+      "exit_code": 2
+    },
+    {
+      "code": "SEARCH_SNAPSHOT_CHANGED",
+      "description": "The catalog changed; restart pagination from the first page.",
+      "exit_code": 6
+    },
+    {
+      "code": "CONTENT_UNAVAILABLE",
+      "description": "Content bytes are not available for this item and audience.",
+      "exit_code": 5
+    },
+    {
+      "code": "RANGE_NOT_SATISFIABLE",
+      "description": "The requested byte range is invalid.",
+      "exit_code": 12
+    },
+    {
+      "code": "SOURCE_UNREACHABLE",
+      "description": "No source could be reached; the copies there are unknown, not lost. The last verified release stays in use.",
+      "exit_code": 10
+    },
+    {
+      "code": "SOURCE_WITHHELD",
+      "description": "A source did not supply a required file (absent there, not shared or restricted).",
+      "exit_code": 4
+    },
+    {
+      "code": "SOURCE_STALE",
+      "description": "A source offers only releases older than the one in use; nothing was taken from it.",
+      "exit_code": 0
+    },
+    {
+      "code": "SOURCE_INVALID",
+      "description": "A source offered a release or file that failed authentication or its checksum; it was not used.",
+      "exit_code": 3
+    },
+    {
+      "code": "FEED_NOT_FOUND",
+      "description": "No followed collection has this name.",
+      "exit_code": 11
+    },
+    {
+      "code": "FEED_EXISTS",
+      "description": "This collection is already followed, or the local name is taken.",
+      "exit_code": 8
+    },
+    {
+      "code": "FEED_FROZEN",
+      "description": "The feed is frozen after conflicting releases; review the evidence and resolve the conflict before it syncs again.",
+      "exit_code": 6
+    },
+    {
+      "code": "FEED_TRUST_REQUIRED",
+      "description": "Newer releases are signed by keys the trusted reference does not list (for example after a handoff); obtain the new reference independently.",
+      "exit_code": 3
+    },
+    {
+      "code": "HTTP_NOT_ALLOWED",
+      "description": "Plain HTTP is refused except on this machine; use HTTPS, or --allow-http on a network you trust.",
+      "exit_code": 2
+    },
+    {
+      "code": "SHARING_DISABLED",
+      "description": "This node does not share bundles with other nodes; start it with `4eve serve --share`.",
+      "exit_code": 11
+    },
+    {
+      "code": "NODE_NOT_INITIALIZED",
+      "description": "This node has no identity yet; create one with `4eve node init --operator <name> --as <operator>`.",
+      "exit_code": 11
+    },
+    {
+      "code": "PEER_NOT_FOUND",
+      "description": "No peer node with this id is registered.",
+      "exit_code": 11
+    },
+    {
+      "code": "CARD_INVALID",
+      "description": "The node card is malformed or its signature does not match its key.",
+      "exit_code": 3
+    },
+    {
+      "code": "INVENTORY_INVALID",
+      "description": "A peer inventory is malformed or not signed by the key pinned for that peer; it was not used.",
+      "exit_code": 3
+    },
+    {
+      "code": "BAG_INVALID",
+      "description": "A BagIt bag is incomplete, lists files it does not hold, or uses an unsupported feature; nothing was imported.",
+      "exit_code": 12
+    },
+    {
+      "code": "OCFL_INVALID",
+      "description": "The directory is not an OCFL storage root or object that this tool can read or extend; nothing was written.",
+      "exit_code": 12
+    },
+    {
+      "code": "FEATURE_UNAVAILABLE",
+      "description": "This installation was built without the optional feature the command needs; everything else works without it.",
+      "exit_code": 9
+    },
+    {
+      "code": "QUESTION_INVALID",
+      "description": "The question for the research assistant is empty, too long, or has unknown or out-of-range fields.",
+      "exit_code": 2
+    },
+    {
+      "code": "HARVEST_UNAVAILABLE",
+      "description": "The OAI-PMH repository could not be reached, was busy for too long or answered with an HTTP error; the pages saved so far are kept, and the same command continues the harvest.",
+      "exit_code": 10
+    },
+    {
+      "code": "HARVEST_REFUSED",
+      "description": "The OAI-PMH repository answered with a protocol error (for example an unknown metadata format or an expired resumption token) or with something that is not an OAI-PMH response; it was not saved.",
+      "exit_code": 12
+    }
+  ],
+  "exit_codes": {
+    "0": "ok",
+    "1": "failure",
+    "10": "interrupted",
+    "11": "not found",
+    "12": "invalid input",
+    "2": "usage",
+    "3": "verification failed",
+    "4": "incomplete or partial",
+    "5": "denied by policy",
+    "6": "conflict",
+    "7": "insufficient resources",
+    "8": "destination exists",
+    "9": "unsupported"
+  },
+  "schema": "4eve.error-codes/1"
+}

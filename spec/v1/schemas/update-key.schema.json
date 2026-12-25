@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Public update key (4eve dist keygen)",
+  "description": "The shareable part of an application-update key (ADR-0013, docs/OPERATOR.md). Update keys are separate from collection keys. This file never contains the secret PKCS#8 key, which stays with its holder. `key` is a TUF 1.0 Ed25519 public key; `key_id` is its TUF key ID (SHA-256 of the key's canonical JSON), which whoever builds root metadata should confirm with the holder through an independent channel.",
+  "type": "object",
+  "required": ["schema", "key_id", "key", "note"],
+  "properties": {
+    "schema": { "const": "4eve.update-key/1" },
+    "key_id": { "description": "TUF key ID, lowercase hex.", "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "key": {
+      "description": "TUF 1.0 public key object.",
+      "type": "object",
+      "required": ["keytype", "scheme", "keyval"],
+      "properties": {
+        "keytype": { "const": "ed25519" },
+        "scheme": { "const": "ed25519" },
+        "keyval": {
+          "type": "object",
+          "required": ["public"],
+          "properties": { "public": { "$ref": "common.schema.json#/$defs/publicKey" } }
+        }
+      }
+    },
+    "note": { "type": "string" }
+  },
+  "patternProperties": { "^x-": { "$ref": "common.schema.json#/$defs/strictValue" } }
+}

@@ -1,0 +1,5 @@
+{
+  "code": "",
+  "description": "The trust reference requires 2 of 3 custodian keys; two of them signed.",
+  "outcome": "valid"
+}

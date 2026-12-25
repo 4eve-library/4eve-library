@@ -1,0 +1,5 @@
+{
+  "code": "",
+  "description": "Signed only by a key outside the trust reference, but the manifest digest is pinned in the trust reference.",
+  "outcome": "valid"
+}

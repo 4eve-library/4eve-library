@@ -1,0 +1,5 @@
+{
+  "code": "OBJECT_UNREFERENCED",
+  "description": "An extra object outside the authenticated closure is present.",
+  "outcome": "invalid"
+}

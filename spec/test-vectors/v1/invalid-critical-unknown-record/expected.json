@@ -1,0 +1,5 @@
+{
+  "code": "RECORD_UNSUPPORTED_CRITICAL",
+  "description": "A record of an unknown type is marked critical.",
+  "outcome": "invalid"
+}

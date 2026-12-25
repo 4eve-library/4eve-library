@@ -1,0 +1,11 @@
+{
+  "algorithm": "ed25519",
+  "context": "4eve/delegation-signature/v1",
+  "created": "2026-01-01T00:00:00Z",
+  "key_id": "ed25519:4563d84438269a4b78b6ef5f8e329a30",
+  "public_key": "2f96925176cca536b028791ed2d561789b640a1ef417dec911b49c0589c343f5",
+  "schema": "4eve.signature/1",
+  "signature": "5ad3fea0188c1ba8fe713349faabe8b79827b6afe3d55d574da35cc35a224dd517e405a27b3c69d5e6beae9420b51b70227bc49ffd1e1d6e61ca56a491b37502",
+  "signed_path": "delegation.json",
+  "signed_sha256": "8611e39ca3ef0819ed91b60f5f723087e4029684e6be2b3b4798dfb2fb617645"
+}

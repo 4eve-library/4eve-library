@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Collection pointer (collection.json)",
+  "description": "Unsigned convenience pointer to the active release. Never a source of authenticity.",
+  "type": "object",
+  "required": ["schema", "collection_id", "title", "active_release", "note"],
+  "properties": {
+    "schema": { "const": "4eve.collection/1" },
+    "collection_id": { "$ref": "common.schema.json#/$defs/collectionId" },
+    "title": { "type": "string", "minLength": 1 },
+    "active_release": { "$ref": "common.schema.json#/$defs/releaseRef" },
+    "note": { "type": "string" }
+  },
+  "patternProperties": { "^x-": { "$ref": "common.schema.json#/$defs/strictValue" } }
+}

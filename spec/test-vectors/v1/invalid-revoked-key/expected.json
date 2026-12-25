@@ -1,0 +1,5 @@
+{
+  "code": "SIGNATURE_THRESHOLD_NOT_MET",
+  "description": "The only signing key is revoked in the trust reference.",
+  "outcome": "invalid"
+}

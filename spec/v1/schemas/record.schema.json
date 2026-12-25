@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Record (one line of an NDJSON segment)",
+  "description": "Known record types are validated by their schema. Unknown types are preserved verbatim; a reader must refuse them only when critical is true.",
+  "type": "object",
+  "required": ["type"],
+  "properties": {
+    "type": { "type": "string", "pattern": "^[a-z][a-z0-9_-]*$" },
+    "critical": { "type": "boolean" }
+  },
+  "allOf": [
+    { "if": { "properties": { "type": { "const": "work" } } }, "then": { "$ref": "work.schema.json" } },
+    { "if": { "properties": { "type": { "const": "edition" } } }, "then": { "$ref": "edition.schema.json" } },
+    { "if": { "properties": { "type": { "const": "artifact" } } }, "then": { "$ref": "artifact.schema.json" } },
+    { "if": { "properties": { "type": { "const": "rights" } } }, "then": { "$ref": "rights.schema.json" } }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "algorithm": "ed25519",
+  "context": "4eve/release-signature/v1",
+  "created": "2026-01-01T00:00:00Z",
+  "key_id": "ed25519:a996235ae68926038e5227ca404b42e8",
+  "public_key": "a51fc6bf571adcfd6be7bd21a35174004fd7592a5e37bfd8c8c67f7922ea6e87",
+  "schema": "4eve.signature/1",
+  "signature": "3357cc71233bc5c8a8c584be5f2f1f81136140d768943f1c66528dd6a46bba7a6d6077142889ba34e7dfa45757927ed7a1c61df6497c8d07aea94db133986201",
+  "signed_path": "releases/1/release.json",
+  "signed_sha256": "e030143aec3311cd271146c3368104394caa4c31cdaafc73064307cad59ea108"
+}

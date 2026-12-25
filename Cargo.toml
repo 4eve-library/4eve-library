@@ -1,0 +1,92 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/core",
+    "crates/policy",
+    "crates/storage",
+    "crates/catalog",
+    "crates/update",
+    "crates/intelligence",
+    "crates/cli",
+]
+
+[workspace.package]
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.85"
+# Code is Apache-2.0; documentation, specifications and test data have their own licenses
+# (REUSE.toml, docs/LICENSING.md).
+license = "Apache-2.0"
+repository = "https://github.com/dragoscv/4eve-library"
+homepage = "https://dragoscv.github.io/4eve-library/"
+publish = false
+
+[workspace.dependencies]
+four_eve_core = { path = "crates/core" }
+four_eve_policy = { path = "crates/policy" }
+four_eve_storage = { path = "crates/storage" }
+four_eve_catalog = { path = "crates/catalog" }
+four_eve_update = { path = "crates/update" }
+four_eve_intelligence = { path = "crates/intelligence" }
+
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+sha2 = "0.11.3"
+hex = "0.4.3"
+ed25519-dalek = "3.0.0"
+getrandom = "0.4.4"
+unicode-normalization = "0.1.26"
+caseless = "0.2.2"
+time = { version = "0.3.55", features = ["formatting", "parsing", "macros"] }
+rusqlite = { version = "0.44.0", features = ["bundled"] }
+clap = { version = "4.6.10", features = ["derive", "env"] }
+fs4 = "1.1.1"
+strsim = "0.11.1"
+zip = { version = "9.10.1", default-features = false, features = ["deflate"] }
+tokio = { version = "1.55.0", features = ["rt-multi-thread", "macros", "net", "fs", "io-util", "signal", "sync", "time"] }
+axum = "0.8.9"
+tracing = "0.1.45"
+tracing-subscriber = { version = "0.3.24", features = ["env-filter"] }
+tempfile = "3.27.0"
+proptest = "1.12.0"
+assert_cmd = "2.2.2"
+predicates = "3.1.4"
+# Application updates (ADR-0013): TUF via awslabs/tough; its own crypto backend and time type.
+tough = "0.24.1"
+ureq = { version = "3.6.0", default-features = false, features = ["rustls"] }
+# The chunks of an update file read over HTTPS, in the stream type tough expects.
+bytes = "1.12.2"
+futures-core = "0.3.34"
+# Import adapters (`4eve convert`): CSV and library XML (MARCXML, Dublin Core, OAI-PMH).
+csv = "1.4.0"
+roxmltree = "0.21.3"
+aws-lc-rs = "1.20.0"
+jiff = "0.2.46"
+url = "2.5.9"
+semver = "1.0.28"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+unused_must_use = "deny"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+dbg_macro = "warn"
+todo = "warn"
+unwrap_used = "warn"
+
+[profile.release]
+lto = "thin"
+codegen-units = 4
+strip = "debuginfo"
+
+# Bit-for-bit reproducible release builds (docs/BUILD.md): fat LTO with one codegen unit avoids
+# the varying symbol suffixes of parallel thin LTO. Build in the same directory path, with the
+# path prefixes remapped, to compare results (scripts/release.mjs and the container do).
+[profile.reproducible]
+inherits = "release"
+lto = "fat"
+codegen-units = 1
+
+[profile.dev.package."*"]
+opt-level = 2

@@ -1,0 +1,304 @@
+name: release
+
+# Builds every download from the tagged source, each on its platform's own runner, and publishes them
+# as a GitHub release with SHA256SUMS and build-provenance attestations (docs/RELEASE-CHECKLIST.md,
+# ADR-0022). Started by hand it is a dry run: everything is built and kept as a workflow artifact, and
+# nothing is published.
+on:
+  push:
+    tags: ["v[0-9]+.[0-9]+.[0-9]+"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  CARGO_TERM_COLOR: always
+  NEXT_TELEMETRY_DISABLED: "1"
+
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      publish: ${{ steps.version.outputs.publish }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          package-manager-cache: false
+      - id: version
+        name: Version (the tag's, checked against every manifest and the changelog)
+        run: |
+          if [ "$GITHUB_REF_TYPE" = "tag" ]; then
+            VERSION="${GITHUB_REF_NAME#v}"; PUBLISH=true
+          else
+            VERSION="$(node -p "require('./package.json').version")"; PUBLISH=false
+          fi
+          node scripts/set-version.mjs --check "$VERSION"
+          grep -q "^## $VERSION " CHANGELOG.md || { echo "::error::CHANGELOG.md has no section for $VERSION"; exit 1; }
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "publish=$PUBLISH" >> "$GITHUB_OUTPUT"
+          echo "Version $VERSION; publish: $PUBLISH" >> "$GITHUB_STEP_SUMMARY"
+
+  cli:
+    needs: prepare
+    name: cli (${{ matrix.platform }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Ubuntu 22.04 (glibc 2.35), so the binaries also run on older distributions.
+          - { platform: linux-x86_64, os: ubuntu-22.04 }
+          - { platform: linux-aarch64, os: ubuntu-22.04-arm }
+          - { platform: windows-x86_64, os: windows-2025 }
+          - { platform: macos-aarch64, os: macos-15 }
+          - { platform: macos-x86_64, os: macos-15, target: x86_64-apple-darwin }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+    env:
+      VERSION: ${{ needs.prepare.outputs.version }}
+      PLATFORM: ${{ matrix.platform }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Rust toolchain (pinned in rust-toolchain.toml)
+        run: |
+          if ! command -v rustup >/dev/null; then
+            curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain none
+            echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+            export PATH="$HOME/.cargo/bin:$PATH"
+          fi
+          TOOLCHAIN="$(sed -n 's/^channel = "\(.*\)"/\1/p' rust-toolchain.toml)"
+          rustup toolchain install "$TOOLCHAIN" --profile minimal
+          if [ -n "${{ matrix.target }}" ]; then rustup target add --toolchain "$TOOLCHAIN" "${{ matrix.target }}"; fi
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          package-manager-cache: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - name: JavaScript dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Build the archive (scripts/release.mjs)
+        run: node scripts/release.mjs --version "$VERSION" --output dist --platform "$PLATFORM" ${{ matrix.target && format('--target {0}', matrix.target) || '' }}
+      - name: Smoke test (README's quick start, a restore and the independent verifier)
+        if: ${{ !matrix.target }}
+        run: |
+          python -m pip install cryptography
+          S="$RUNNER_TEMP/smoke"; mkdir -p "$S"
+          if [ "$RUNNER_OS" = "Windows" ]; then unzip -q "dist/4eve-$VERSION-$PLATFORM.zip" -d "$S"; EXE=./4eve.exe; else tar -xzf "dist/4eve-$VERSION-$PLATFORM.tar.gz" -C "$S"; EXE=./4eve; fi
+          cd "$S/4eve-$VERSION-$PLATFORM"
+          ls
+          $EXE --version | tee version.txt
+          grep -q " $VERSION" version.txt
+          $EXE demo --workdir demo > demo.log
+          $EXE restore --source demo/media/copy-a --source demo/media/copy-b --trust demo/trusted-reference/trust.json --output demo/restored-again
+          python recovery/four_eve_recovery.py verify demo/restored-again --trust demo/trusted-reference/trust.json
+          $EXE serve --root demo/library --web web --listen 127.0.0.1:8099 > serve.log 2>&1 &
+          NODE=$!
+          for i in $(seq 1 60); do $EXE probe --url http://127.0.0.1:8099 --ready && break; sleep 1; done
+          $EXE probe --url http://127.0.0.1:8099 --ready
+          curl -fsSL -o home.html http://127.0.0.1:8099/
+          grep -q '<html' home.html
+          kill $NODE
+      - uses: actions/upload-artifact@v7
+        with:
+          name: cli-${{ matrix.platform }}
+          path: |
+            dist/*.zip
+            dist/*.tar.gz
+          if-no-files-found: error
+
+  desktop:
+    needs: prepare
+    name: desktop (${{ matrix.platform }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Bundle formats per platform: tauri.conf.json (NSIS), tauri.macos.conf.json (DMG, ad-hoc
+          # signed) and tauri.linux.conf.json (AppImage and .deb).
+          - { platform: windows-x86_64, os: windows-2025 }
+          - { platform: macos-aarch64, os: macos-15 }
+          - { platform: linux-x86_64, os: ubuntu-22.04 }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+    env:
+      VERSION: ${{ needs.prepare.outputs.version }}
+      PLATFORM: ${{ matrix.platform }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Rust toolchain (pinned in rust-toolchain.toml)
+        run: |
+          if ! command -v rustup >/dev/null; then
+            curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain none
+            echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+            export PATH="$HOME/.cargo/bin:$PATH"
+          fi
+          rustup toolchain install "$(sed -n 's/^channel = "\(.*\)"/\1/p' rust-toolchain.toml)" --profile minimal
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          package-manager-cache: false
+      - name: Linux packages for the web view
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libsoup-3.0-dev librsvg2-dev patchelf
+      - name: JavaScript dependencies
+        run: pnpm install --frozen-lockfile
+      - name: The CLI the app runs, and the web interface it shows
+        run: |
+          cargo build --release --locked -p four_eve_cli
+          pnpm --filter @4eve/web build
+          if [ "$RUNNER_OS" = "Windows" ]; then CLI=target/release/4eve.exe; else CLI=target/release/4eve; fi
+          node apps/desktop/scripts/prepare.mjs --cli "$CLI"
+      - name: Installer (Tauri)
+        working-directory: apps/desktop
+        run: npx --yes @tauri-apps/cli@2.13.1 build
+      - name: Name the files
+        run: |
+          B=apps/desktop/src-tauri/target/release/bundle
+          mkdir -p dist
+          case "$RUNNER_OS" in
+            Windows) cp "$B"/nsis/*-setup.exe "dist/4eve-desktop-$VERSION-windows-x86_64-setup.exe" ;;
+            macOS)
+              codesign --verify --deep --strict --verbose=2 "$B"/macos/*.app
+              cp "$B"/dmg/*.dmg "dist/4eve-desktop-$VERSION-macos-aarch64.dmg" ;;
+            Linux)
+              dpkg-deb --info "$B"/deb/*.deb
+              cp "$B"/appimage/*.AppImage "dist/4eve-desktop-$VERSION-linux-x86_64.AppImage"
+              cp "$B"/deb/*.deb "dist/4eve-desktop-$VERSION-linux-x86_64.deb" ;;
+          esac
+          ls -l dist
+      - uses: actions/upload-artifact@v7
+        with:
+          name: desktop-${{ matrix.platform }}
+          path: dist/*
+          if-no-files-found: error
+
+  android:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+    env:
+      VERSION: ${{ needs.prepare.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          package-manager-cache: false
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Dependencies (the app's own npm lockfile)
+        working-directory: apps/mobile
+        run: npm ci
+      - name: Release key (repository secrets)
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            if [ "${{ needs.prepare.outputs.publish }}" = "true" ]; then echo "::error::the ANDROID_KEYSTORE_BASE64 secret is not set"; exit 1; fi
+            echo "::warning::no release key: this dry run's APK is signed with the debug key"
+            exit 0
+          fi
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.p12"
+          echo "FOUR_EVE_ANDROID_KEYSTORE=$RUNNER_TEMP/release.p12" >> "$GITHUB_ENV"
+      - name: Build (expo prebuild, Gradle; plugins/release-signing.js signs with the release key)
+        working-directory: apps/mobile
+        env:
+          FOUR_EVE_ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          FOUR_EVE_ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          npx expo prebuild --platform android --no-install --clean
+          cd android
+          ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a,armeabi-v7a,x86_64 --console=plain
+      - name: Check the signature against apps/mobile/release-certificate.txt
+        run: |
+          APK=apps/mobile/android/app/build/outputs/apk/release/app-release.apk
+          APKSIGNER="$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)apksigner"
+          "$APKSIGNER" verify --verbose --print-certs "$APK" | tee "$RUNNER_TEMP/signature.txt"
+          if [ -n "$FOUR_EVE_ANDROID_KEYSTORE" ]; then
+            EXPECTED="$(grep -E '^([0-9A-F]{2}:){31}[0-9A-F]{2}$' apps/mobile/release-certificate.txt | tr -d ':' | tr 'A-F' 'a-f')"
+            grep -q "certificate SHA-256 digest: $EXPECTED" "$RUNNER_TEMP/signature.txt" || { echo "::error::the APK is not signed with the published release key"; exit 1; }
+          fi
+          mkdir -p dist
+          cp "$APK" "dist/4eve-android-$VERSION.apk"
+      - name: Remove the key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/release.p12"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: android
+          path: dist/*.apk
+          if-no-files-found: error
+
+  publish:
+    needs: [prepare, cli, desktop, android]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+      actions: write
+    env:
+      VERSION: ${{ needs.prepare.outputs.version }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          package-manager-cache: false
+      - uses: actions/download-artifact@v8
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Bills of materials and checksums
+        run: |
+          cp sbom/*.cdx.json dist/
+          cd dist
+          sha256sum -- * > "$RUNNER_TEMP/SHA256SUMS"
+          mv "$RUNNER_TEMP/SHA256SUMS" SHA256SUMS
+          cat SHA256SUMS
+      - name: Release notes
+        run: |
+          node scripts/release-notes.mjs --version "$VERSION" --dist dist > "$RUNNER_TEMP/notes.md"
+          cat "$RUNNER_TEMP/notes.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Keep the dry run's files
+        if: needs.prepare.outputs.publish != 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: release-dry-run-${{ env.VERSION }}
+          path: dist/*
+      - name: Attest build provenance
+        if: needs.prepare.outputs.publish == 'true'
+        uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: dist/*
+      - name: Publish the GitHub release
+        if: needs.prepare.outputs.publish == 'true'
+        run: gh release create "$GITHUB_REF_NAME" dist/* --verify-tag --latest --title "4Eve Library $VERSION" --notes-file "$RUNNER_TEMP/notes.md"
+      - name: Update the download page
+        if: needs.prepare.outputs.publish == 'true'
+        run: gh workflow run pages.yml --ref main

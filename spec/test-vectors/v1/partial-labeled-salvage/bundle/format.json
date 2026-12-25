@@ -1,0 +1,13 @@
+{
+  "completeness": "partial",
+  "format": "4eve-bundle",
+  "generator": "4eve test vector generator v1",
+  "optional_features": [],
+  "required_features": [
+    "sha256",
+    "ed25519-detached-v1",
+    "ndjson-records-v1"
+  ],
+  "schema": "4eve.format/1",
+  "version": 1
+}

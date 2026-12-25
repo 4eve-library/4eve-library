@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Knowledge graph export (4eve.graph/1)",
+  "description": "The knowledge graph of one authenticated release for one audience (AI-03, docs/INTELLIGENCE.md), as `4eve graph export --format json` writes it. Derived and disposable: rebuilt from the release, never part of a signed bundle. Every edge states its basis: `declared` (a signed catalog record states it; confidence 1000), `quoted` (a verbatim sentence located in a verified file; confidence 1000) or `inferred` (a judgment of a named, versioned method; its confidence is the method's own estimate, not a measured accuracy). Inferred edges carry the reviewers' decision when there is one; rejected edges are omitted unless the export asked to keep them. Only what the audience may list, and text it may index, read and have machine-processed, is included; nothing withdrawn or restricted when the graph was built.",
+  "type": "object",
+  "required": ["schema", "collection_id", "collection_title", "release_sequence", "release_sha256", "audience", "purpose", "methods", "counts", "nodes", "edges"],
+  "properties": {
+    "schema": { "const": "4eve.graph/1" },
+    "collection_id": { "$ref": "common.schema.json#/$defs/collectionId" },
+    "collection_title": { "type": "string" },
+    "release_sequence": { "$ref": "common.schema.json#/$defs/sequence" },
+    "release_sha256": { "$ref": "common.schema.json#/$defs/sha256" },
+    "audience": { "type": "string", "minLength": 1 },
+    "purpose": { "type": "string", "minLength": 1 },
+    "built_at": { "$ref": "common.schema.json#/$defs/timestamp" },
+    "methods": { "description": "Methods that may appear in edge provenance: `catalog-record`, `quotation` and versioned inference methods.", "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "counts": { "$ref": "#/$defs/graphCounts" },
+    "nodes": { "type": "array", "items": { "$ref": "#/$defs/graphNode" } },
+    "edges": { "type": "array", "items": { "$ref": "#/$defs/graphEdge" } }
+  },
+  "$defs": {
+    "graphNodeId": {
+      "description": "Works and editions keep their record identifiers; people, institutions and concepts are names as recorded (identical spellings are one node); claims are quoted sentences.",
+      "type": "string",
+      "pattern": "^(wrk|edn|per|ins|cpt|clm)_[a-z2-7]{26}$"
+    },
+    "graphEvidence": {
+      "description": "A verbatim quotation: character offsets in the text of a verified file, as citations use.",
+      "type": "object",
+      "required": ["edition_id", "artifact_id", "start", "end", "quote", "quote_sha256"],
+      "properties": {
+        "edition_id": { "$ref": "common.schema.json#/$defs/editionId" },
+        "artifact_id": { "$ref": "common.schema.json#/$defs/artifactId" },
+        "start": { "$ref": "common.schema.json#/$defs/count" },
+        "end": { "$ref": "common.schema.json#/$defs/count" },
+        "page": { "description": "1-based page, for texts paginated with form feeds.", "type": "integer", "minimum": 1 },
+        "quote": { "type": "string", "minLength": 1 },
+        "quote_sha256": { "$ref": "common.schema.json#/$defs/sha256" }
+      }
+    },
+    "graphNode": {
+      "type": "object",
+      "required": ["id", "kind", "label"],
+      "properties": {
+        "id": { "$ref": "#/$defs/graphNodeId" },
+        "kind": { "enum": ["work", "edition", "person", "institution", "concept", "claim"] },
+        "label": { "type": "string" },
+        "language": { "$ref": "common.schema.json#/$defs/languageTag" },
+        "date": { "type": "string" },
+        "scheme": { "description": "Subject vocabulary of a concept.", "type": "string" },
+        "evidence": { "$ref": "#/$defs/graphEvidence" }
+      }
+    },
+    "graphProvenance": {
+      "type": "object",
+      "required": ["records", "method"],
+      "properties": {
+        "records": { "description": "Signed records the edge comes from, or whose text it was found in.", "type": "array", "items": { "type": "string" } },
+        "method": { "type": "string", "minLength": 1 },
+        "note": { "type": "string" }
+      }
+    },
+    "graphReview": {
+      "type": "object",
+      "required": ["decision", "reviewer", "at", "reason"],
+      "properties": {
+        "decision": { "enum": ["confirmed", "rejected"] },
+        "reviewer": { "type": "string", "minLength": 1 },
+        "at": { "$ref": "common.schema.json#/$defs/timestamp" },
+        "reason": { "type": "string", "minLength": 1 }
+      }
+    },
+    "graphEdge": {
+      "type": "object",
+      "required": ["id", "kind", "source", "target", "basis", "confidence_permille", "provenance"],
+      "properties": {
+        "id": { "description": "Stable while what it connects stays the same, so reviewers' decisions persist across rebuilds.", "type": "string", "pattern": "^edg_[a-z2-7]{26}$" },
+        "kind": { "enum": ["edition-of", "contributor", "publisher", "held-by", "about", "relation", "same-name", "mentions", "states", "supports", "conflicts"] },
+        "source": { "$ref": "#/$defs/graphNodeId" },
+        "target": { "$ref": "#/$defs/graphNodeId" },
+        "basis": { "enum": ["declared", "quoted", "inferred"] },
+        "confidence_permille": { "type": "integer", "minimum": 0, "maximum": 1000 },
+        "role": { "description": "Contributor role, relation kind, or the title a mention matched.", "type": "string" },
+        "provenance": { "$ref": "#/$defs/graphProvenance" },
+        "evidence": { "type": "array", "items": { "$ref": "#/$defs/graphEvidence" } },
+        "review": { "$ref": "#/$defs/graphReview" }
+      }
+    },
+    "graphCounts": {
+      "type": "object",
+      "required": ["nodes", "edges", "declared", "quoted", "inferred", "confirmed", "rejected", "unreviewed", "orphaned_reviews", "truncated"],
+      "properties": {
+        "nodes": { "$ref": "common.schema.json#/$defs/count" },
+        "edges": { "$ref": "common.schema.json#/$defs/count" },
+        "declared": { "$ref": "common.schema.json#/$defs/count" },
+        "quoted": { "$ref": "common.schema.json#/$defs/count" },
+        "inferred": { "$ref": "common.schema.json#/$defs/count" },
+        "confirmed": { "$ref": "common.schema.json#/$defs/count" },
+        "rejected": { "$ref": "common.schema.json#/$defs/count" },
+        "unreviewed": { "$ref": "common.schema.json#/$defs/count" },
+        "orphaned_reviews": { "description": "Decisions on edges this release no longer yields: kept, not applied.", "$ref": "common.schema.json#/$defs/count" },
+        "truncated": { "description": "Inference stopped at one of its bounds; declared edges are complete regardless.", "type": "boolean" }
+      }
+    }
+  }
+}

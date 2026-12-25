@@ -1,0 +1,5 @@
+{
+  "code": "SIGNATURE_THRESHOLD_NOT_MET",
+  "description": "Release 1 was altered and re-signed with the revoked key; the chain from release 2 does not vouch for it and its own signature does not count.",
+  "outcome": "invalid"
+}

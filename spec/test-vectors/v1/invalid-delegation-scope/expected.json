@@ -1,0 +1,5 @@
+{
+  "code": "DELEGATION_SCOPE_EXCEEDED",
+  "description": "The delegation begins after release 1, so its delegate may not sign release 1.",
+  "outcome": "invalid"
+}

@@ -1,0 +1,5 @@
+{
+  "code": "DELEGATION_REVOKED",
+  "description": "The trust reference revokes the delegate key; releases it signs do not count.",
+  "outcome": "invalid"
+}

@@ -1,0 +1,5 @@
+{
+  "code": "JSON_DUPLICATE_KEY",
+  "description": "The signed manifest repeats a key.",
+  "outcome": "invalid"
+}

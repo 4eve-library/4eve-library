@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>4Eve Library - offline recovery reader</title>
+<style>
+  :root { --paper:#fbf8f1; --ink:#1d1b16; --teal:#0b5560; --amber:#8a5a00; --line:#d8d0bf; --ok:#1d6b35; --bad:#a3231b; }
+  @media (prefers-color-scheme: dark) { :root { --paper:#16181a; --ink:#ece6da; --teal:#7fd0d8; --amber:#f0b545; --line:#3a3d40; --ok:#7fd69b; --bad:#ff9b8f; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:17px/1.6 Georgia, "Iowan Old Style", "Times New Roman", serif; }
+  header, main { max-width: 52rem; margin: 0 auto; padding: 1rem 1.25rem; }
+  h1 { font-size: 1.6rem; margin: .5rem 0; } h2 { font-size: 1.2rem; }
+  label { display:block; font-weight:bold; margin-top:1rem; }
+  input, button { font: inherit; }
+  button { background: var(--teal); color: var(--paper); border: 0; border-radius: .35rem; padding: .45rem .9rem; cursor: pointer; }
+  button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+  .muted { opacity: .8; } .ok { color: var(--ok); } .bad { color: var(--bad); }
+  ul.items { list-style: none; padding: 0; } ul.items li { border-top: 1px solid var(--line); padding: .6rem 0; }
+  pre.text { white-space: pre-wrap; font: inherit; border-top: 1px solid var(--line); padding-top: 1rem; }
+  .status { border: 1px solid var(--line); padding: .75rem 1rem; border-radius: .4rem; }
+</style>
+</head>
+<body>
+<header>
+  <h1>4Eve Library &mdash; offline recovery reader</h1>
+  <p class="muted">Works from local files. Nothing is uploaded and no network request is made.
+  It checks every file against the SHA-256 digests in the signed release manifest before showing it.</p>
+</header>
+<main>
+  <section aria-labelledby="pick">
+    <h2 id="pick">1. Choose the bundle folder and trusted reference</h2>
+    <label for="folder">Bundle folder (contains format.json and releases/)</label>
+    <input id="folder" type="file" webkitdirectory directory multiple>
+    <label for="trust">Trusted reference (trust.json, obtained separately)</label>
+    <input id="trust" type="file" accept=".json,application/json">
+    <p><button id="open" type="button">Verify and open</button></p>
+    <div id="status" class="status" role="status" aria-live="polite">No bundle opened yet.</div>
+  </section>
+  <section aria-labelledby="list-h">
+    <h2 id="list-h">2. Editions</h2>
+    <ul id="items" class="items"></ul>
+  </section>
+  <section aria-labelledby="read-h">
+    <h2 id="read-h" tabindex="-1">3. Reading</h2>
+    <div id="reader"><p class="muted">Select an edition above.</p></div>
+  </section>
+</main>
+<script>
+"use strict";
+var files = {};
+var catalog = null;
+
+function el(tag, attrs, text) {
+  var node = document.createElement(tag);
+  Object.keys(attrs || {}).forEach(function (k) { node.setAttribute(k, attrs[k]); });
+  if (text !== undefined) { node.textContent = text; }
+  return node;
+}
+
+function setStatus(message, good) {
+  var box = document.getElementById("status");
+  box.textContent = message;
+  box.className = "status " + (good === true ? "ok" : good === false ? "bad" : "");
+}
+
+function hex(buffer) {
+  return Array.prototype.map.call(new Uint8Array(buffer), function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+}
+
+function sha256(bytes) {
+  return crypto.subtle.digest("SHA-256", bytes).then(hex);
+}
+
+function readFile(path) {
+  var f = files[path];
+  if (!f) { return Promise.reject(new Error("missing " + path)); }
+  return f.arrayBuffer();
+}
+
+function parseJson(buffer) {
+  var text = new TextDecoder("utf-8", { fatal: true }).decode(buffer);
+  return JSON.parse(text);
+}
+
+function fromHex(text) {
+  var out = new Uint8Array(text.length / 2);
+  for (var i = 0; i < out.length; i++) { out[i] = parseInt(text.substr(i * 2, 2), 16); }
+  return out;
+}
+
+function verifySignature(publicHex, signatureHex, manifestBytes) {
+  if (!crypto.subtle || !crypto.subtle.importKey) { return Promise.resolve(null); }
+  var context = new TextEncoder().encode("4eve/release-signature/v1\n");
+  var message = new Uint8Array(context.length + manifestBytes.byteLength);
+  message.set(context, 0);
+  message.set(new Uint8Array(manifestBytes), context.length);
+  return crypto.subtle.importKey("raw", fromHex(publicHex), { name: "Ed25519" }, false, ["verify"])
+    .then(function (key) { return crypto.subtle.verify({ name: "Ed25519" }, key, fromHex(signatureHex), message); })
+    .catch(function () { return null; });
+}
+
+function collectFiles(list) {
+  files = {};
+  var prefix = null;
+  Array.prototype.forEach.call(list, function (f) {
+    var rel = f.webkitRelativePath || f.name;
+    var parts = rel.split("/");
+    if (prefix === null) { prefix = parts[0]; }
+    files[parts.slice(1).join("/")] = f;
+  });
+}
+
+function openBundle() {
+  var folder = document.getElementById("folder").files;
+  var trustFile = document.getElementById("trust").files[0];
+  if (!folder || folder.length === 0) { setStatus("Choose the bundle folder first.", false); return; }
+  if (!trustFile) { setStatus("Choose the trusted reference (trust.json). Keys inside a bundle are never trusted on their own.", false); return; }
+  collectFiles(folder);
+  var trust, release, manifest, seq;
+  trustFile.arrayBuffer().then(function (buf) {
+    trust = parseJson(buf);
+    var seqs = Object.keys(files).map(function (p) { var m = /^releases\/([1-9][0-9]*)\/release\.json$/.exec(p); return m ? parseInt(m[1], 10) : 0; }).filter(Boolean).sort(function (a, b) { return a - b; });
+    if (seqs.length === 0) { throw new Error("no release manifest found"); }
+    seq = seqs[seqs.length - 1];
+    return readFile("releases/" + seq + "/release.json");
+  }).then(function (buf) {
+    manifest = buf;
+    release = parseJson(buf);
+    var anchor = (trust.anchors || []).filter(function (a) { return a.collection_id === release.collection.id; })[0];
+    if (!anchor) { throw new Error("the trusted reference has no anchor for this collection"); }
+    return sha256(buf).then(function (digest) {
+      var pinned = anchor.pinned_release && anchor.pinned_release.sequence === seq;
+      if (pinned && anchor.pinned_release.sha256 !== digest) { throw new Error("release manifest differs from the trusted reference (altered inventory)"); }
+      var sigPaths = Object.keys(files).filter(function (p) { return p.indexOf("releases/" + seq + "/signatures/") === 0 && /\.json$/.test(p); });
+      return Promise.all(sigPaths.map(function (p) { return readFile(p).then(parseJson); })).then(function (sigs) {
+        var checks = sigs.map(function (s) {
+          var key = (anchor.keys || []).filter(function (k) { return k.public_key === s.public_key && !k.revoked_at; })[0];
+          if (!key || s.signed_sha256 !== digest) { return Promise.resolve(false); }
+          return verifySignature(key.public_key, s.signature, manifest);
+        });
+        return Promise.all(checks).then(function (results) {
+          var valid = results.filter(function (r) { return r === true; }).length;
+          var unknown = results.some(function (r) { return r === null; });
+          if (pinned && anchor.pinned_release.sha256 === digest) { return "authenticated by pinned digest" + (valid ? " and " + valid + " signature(s)" : ""); }
+          if (valid >= anchor.threshold) { return "authenticated by " + valid + " trusted signature(s)"; }
+          if (unknown) { throw new Error("this browser cannot check Ed25519 signatures and no pinned digest matches; use four_eve_recovery.py instead"); }
+          throw new Error("not enough trusted signatures");
+        });
+      });
+    });
+  }).then(function (how) {
+    return loadSegments(release).then(function (cat) { catalog = cat; showList(how); });
+  }).catch(function (err) { setStatus("Cannot open: " + err.message, false); });
+}
+
+function loadSegments(rel) {
+  var cat = { work: {}, edition: {}, artifact: {}, rights: {} };
+  return Promise.all(rel.segments.map(function (s) {
+    return readFile(s.path).then(function (buf) {
+      return sha256(buf).then(function (d) {
+        if (d !== s.sha256) { throw new Error("segment " + s.path + " is altered"); }
+        new TextDecoder("utf-8", { fatal: true }).decode(buf).split("\n").filter(Boolean).forEach(function (line) {
+          var r = JSON.parse(line);
+          if (cat[r.type]) { cat[r.type][r.id] = r; }
+        });
+      });
+    });
+  })).then(function () { cat.release = rel; return cat; });
+}
+
+function showList(how) {
+  var list = document.getElementById("items");
+  list.textContent = "";
+  var editions = Object.keys(catalog.edition).map(function (k) { return catalog.edition[k]; }).sort(function (a, b) { return a.title.localeCompare(b.title); });
+  editions.forEach(function (e) {
+    var li = el("li", { lang: e.language });
+    var btn = el("button", { type: "button" }, "Read");
+    btn.addEventListener("click", function () { readEdition(e); });
+    li.appendChild(el("strong", {}, e.title));
+    li.appendChild(document.createTextNode(" (" + e.language + ") "));
+    li.appendChild(btn);
+    list.appendChild(li);
+  });
+  setStatus(catalog.release.collection.title + ": release " + catalog.release.sequence + ", " + how + ". " + editions.length + " editions.", true);
+}
+
+function readEdition(e) {
+  var box = document.getElementById("reader");
+  box.textContent = "";
+  box.appendChild(el("h3", { lang: e.language }, e.title));
+  var arts = Object.keys(catalog.artifact).map(function (k) { return catalog.artifact[k]; }).filter(function (a) { return a.edition_id === e.id && a.included; });
+  if (arts.length === 0) { box.appendChild(el("p", {}, "This edition is listed as metadata only; no bytes are included in this bundle.")); return; }
+  arts.forEach(function (a) {
+    var path = "objects/sha256/" + a.sha256.substr(0, 2) + "/" + a.sha256;
+    readFile(path).then(function (buf) {
+      return sha256(buf).then(function (d) {
+        if (d !== a.sha256) { box.appendChild(el("p", { class: "bad" }, (a.label || a.id) + ": file is altered and will not be shown.")); return; }
+        if (a.media_type.indexOf("text/plain") === 0) {
+          if (a.text_access === "ocr-uncertain") { box.appendChild(el("p", { class: "muted" }, "Machine OCR of a scanned page; may contain errors.")); }
+          box.appendChild(el("pre", { class: "text", lang: e.language }, new TextDecoder("utf-8").decode(buf)));
+        } else {
+          var ext = { "application/pdf": ".pdf", "application/epub+zip": ".epub", "image/png": ".png", "image/jpeg": ".jpg" }[a.media_type.split(";")[0]] || ".bin";
+          var link = el("a", { href: URL.createObjectURL(new Blob([buf], { type: a.media_type })), download: (a.label || a.id).replace(/[^A-Za-z0-9._-]/g, "_").replace(/\.[^.]*$/, "") + ext }, "Save verified " + (a.label || a.media_type));
+          var p = el("p");
+          p.appendChild(link);
+          box.appendChild(p);
+        }
+      });
+    }).catch(function () { box.appendChild(el("p", { class: "bad" }, (a.label || a.id) + ": file is missing from this copy.")); });
+  });
+  document.getElementById("read-h").focus();
+}
+
+document.getElementById("open").addEventListener("click", openBundle);
+</script>
+</body>
+</html>

@@ -1,0 +1,245 @@
+{
+  "cases": [
+    {
+      "case": "valid-minimal",
+      "code": "",
+      "description": "A complete, signed bundle with one text object.",
+      "outcome": "valid"
+    },
+    {
+      "case": "valid-optional-extension",
+      "code": "",
+      "description": "Unknown optional fields and a non-critical unknown record type are preserved and ignored.",
+      "outcome": "valid"
+    },
+    {
+      "case": "valid-pinned-digest",
+      "code": "",
+      "description": "Signed only by a key outside the trust reference, but the manifest digest is pinned in the trust reference.",
+      "outcome": "valid"
+    },
+    {
+      "case": "incomplete-object-missing",
+      "code": "OBJECT_MISSING",
+      "description": "The only object is absent.",
+      "outcome": "incomplete"
+    },
+    {
+      "case": "invalid-object-altered",
+      "code": "OBJECT_DIGEST_MISMATCH",
+      "description": "One byte of the object changed; size unchanged.",
+      "outcome": "invalid"
+    },
+    {
+      "case": "invalid-object-truncated",
+      "code": "OBJECT_SIZE_MISMATCH",
+      "description": "The object lost its last byte.",
+      "outcome": "invalid"
+    },
+    {
+      "case": "invalid-unreferenced-object",
+      "code": "OBJECT_UNREFERENCED",
+      "description": "An extra object outside the authenticated closure is present.",
+      "outcome": "invalid"
+    },
+    {
+      "case": "invalid-tampered-manifest",
+      "code": "SIGNATURE_DIGEST_MISMATCH",
+      "description": "The manifest changed after signing.",
+      "outcome": "invalid"
+    },
+    {
+      "case": "invalid-pinned-digest-mismatch",
+      "code": "TRUST_PINNED_DIGEST_MISMATCH",
+      "description": "A re-signed manifest differs from the digest pinned in the trust reference.",
+      "outcome": "invalid"
+    },
+    {
+      "case": "invalid-untrusted-key",
+      "code": "SIGNATURE_THRESHOLD_NOT_MET",
+      "description": "Signed only by a key absent from the trust reference.",
+      "outcome": "invalid"
+    },
+    {
+      "case": "invalid-conflicting-signatures",
+      "code": "SIGNATURE_CONFLICT",
+      "description": "The trusted key also signed a different manifest for the same release.",
+      "outcome": "invalid"
+    },
+    {
+      "case": "invalid-bad-signature",
+      "code": "SIGNATURE_INVALID",
+      "description": "The signature bytes were altered.",
+      "outcome": "invalid"
+    },
+    {
+      "case": "invalid-revoked-key",
+      "code": "SIGNATURE_THRESHOLD_NOT_MET",
+      "description": "The only signing key is revoked in the trust reference.",
+      "outcome": "invalid"
+    },
+    {
+      "case": "invalid-rollback",
+      "code": "RELEASE_ROLLBACK",
+      "description": "The trust reference requires sequence 2 or later.",
+      "outcome": "invalid"
+    },
+    {
+      "case": "valid-history-below-floor",
+      "code": "",
+      "description": "Releases 1 and 2 are present and the trust reference requires sequence 2 or later: the floor applies to the active release; history below it still authenticates by signature.",
+      "outcome": "valid"
+    },
+    {
+      "case": "valid-history-signed-by-revoked-key",
+      "code": "",
+      "description": "Release 1 was signed by a key now revoked; release 2, signed by a trusted key, names release 1's exact digest as its predecessor, so the history authenticates through the chain.",
+      "outcome": "valid"
+    },
+    {
+      "case": "invalid-history-forged-by-revoked-key",
+      "code": "SIGNATURE_THRESHOLD_NOT_MET",
+      "description": "Release 1 was altered and re-signed with the revoked key; the chain from release 2 does not vouch for it and its own signature does not count.",
+      "outcome": "invalid"
+    },
+    {
+      "case": "invalid-path-traversal",
+      "code": "PATH_TRAVERSAL",
+      "description": "A support file path escapes the bundle.",
+      "outcome": "invalid"
+    },
+    {
+      "case": "invalid-duplicate-normalized-paths",
+      "code": "PATH_COLLISION",
+      "description": "Two support file paths differ only by case.",
+      "outcome": "invalid"
+    },
+    {
+      "case": "invalid-unsupported-feature",
+      "code": "FORMAT_UNSUPPORTED_FEATURE",
+      "description": "format.json requires an unknown mandatory feature.",
+      "outcome": "invalid"
+    },
+    {
+      "case": "invalid-unsupported-version",
+      "code": "FORMAT_UNSUPPORTED_VERSION",
+      "description": "format.json declares version 2.",
+      "outcome": "invalid"
+    },
+    {
+      "case": "invalid-schema-major",
+      "code": "SCHEMA_UNSUPPORTED_VERSION",
+      "description": "The manifest uses schema 4eve.release/2.",
+      "outcome": "invalid"
+    },
+    {
+      "case": "invalid-duplicate-json-key",
+      "code": "JSON_DUPLICATE_KEY",
+      "description": "The signed manifest repeats a key.",
+      "outcome": "invalid"
+    },
+    {
+      "case": "invalid-float",
+      "code": "JSON_FLOAT_NOT_ALLOWED",
+      "description": "The signed manifest contains a fractional number.",
+      "outcome": "invalid"
+    },
+    {
+      "case": "invalid-bom",
+      "code": "JSON_BOM",
+      "description": "format.json starts with a byte order mark.",
+      "outcome": "invalid"
+    },
+    {
+      "case": "invalid-unauthorized-object",
+      "code": "OBJECT_NOT_AUTHORIZED",
+      "description": "An object is included although its rights grant no offline_export.",
+      "outcome": "invalid"
+    },
+    {
+      "case": "invalid-critical-unknown-record",
+      "code": "RECORD_UNSUPPORTED_CRITICAL",
+      "description": "A record of an unknown type is marked critical.",
+      "outcome": "invalid"
+    },
+    {
+      "case": "invalid-segment-altered",
+      "code": "SEGMENT_DIGEST_MISMATCH",
+      "description": "A catalog segment changed.",
+      "outcome": "invalid"
+    },
+    {
+      "case": "invalid-support-copy-altered",
+      "code": "SUPPORT_COPY_MISMATCH",
+      "description": "The top-level README.txt differs from its authenticated copy.",
+      "outcome": "invalid"
+    },
+    {
+      "case": "invalid-withdrawn-present",
+      "code": "WITHDRAWN",
+      "description": "A withdrawn edition is still present in the release.",
+      "outcome": "invalid"
+    },
+    {
+      "case": "valid-threshold-two-of-three",
+      "code": "",
+      "description": "The trust reference requires 2 of 3 custodian keys; two of them signed.",
+      "outcome": "valid"
+    },
+    {
+      "case": "invalid-threshold-not-met",
+      "code": "SIGNATURE_THRESHOLD_NOT_MET",
+      "description": "The trust reference requires 2 of 3 custodian keys; only one signed.",
+      "outcome": "invalid"
+    },
+    {
+      "case": "invalid-delegate-key-not-custodian",
+      "code": "SIGNATURE_THRESHOLD_NOT_MET",
+      "description": "Signed only by a key the trust reference lists as a delegate, not as a custodian, and no delegation is present.",
+      "outcome": "invalid"
+    },
+    {
+      "case": "valid-delegated-release",
+      "code": "",
+      "description": "Signed only by a delegate key, under a delegation that 2 of 2 custodian keys signed; the release lies within the delegation's period and scope.",
+      "outcome": "valid"
+    },
+    {
+      "case": "invalid-delegation-under-threshold",
+      "code": "DELEGATION_INVALID",
+      "description": "The delegation carries 1 of the 2 custodian signatures the trust reference requires.",
+      "outcome": "invalid"
+    },
+    {
+      "case": "invalid-delegation-replayed-context",
+      "code": "DELEGATION_INVALID",
+      "description": "The custodians signed the delegation in the release-signature context, so their signatures do not count (domain separation).",
+      "outcome": "invalid"
+    },
+    {
+      "case": "invalid-delegation-expired",
+      "code": "DELEGATION_EXPIRED",
+      "description": "The delegate signed a release created after the delegation's validity period ended.",
+      "outcome": "invalid"
+    },
+    {
+      "case": "invalid-delegation-scope",
+      "code": "DELEGATION_SCOPE_EXCEEDED",
+      "description": "The delegation begins after release 1, so its delegate may not sign release 1.",
+      "outcome": "invalid"
+    },
+    {
+      "case": "invalid-delegate-revoked",
+      "code": "DELEGATION_REVOKED",
+      "description": "The trust reference revokes the delegate key; releases it signs do not count.",
+      "outcome": "invalid"
+    },
+    {
+      "case": "partial-labeled-salvage",
+      "code": "",
+      "description": "A labeled partial salvage missing its only object.",
+      "outcome": "partial"
+    }
+  ],
+  "schema": "4eve.test-vectors/1"
+}

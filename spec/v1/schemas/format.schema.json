@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Bundle format declaration (format.json)",
+  "description": "Read first. A reader that does not support every required feature must refuse the bundle (FORMAT_FEATURE_UNSUPPORTED).",
+  "type": "object",
+  "required": ["schema", "format", "version", "required_features", "completeness"],
+  "properties": {
+    "schema": { "const": "4eve.format/1" },
+    "format": { "const": "4eve-bundle" },
+    "version": { "const": 1 },
+    "required_features": { "type": "array", "uniqueItems": true, "items": { "type": "string", "minLength": 1 } },
+    "optional_features": { "type": "array", "uniqueItems": true, "items": { "type": "string", "minLength": 1 } },
+    "completeness": { "enum": ["complete", "partial"], "description": "partial marks an opt-in salvage copy that must never be presented as complete." },
+    "generator": { "type": "string" }
+  },
+  "patternProperties": { "^x-": { "$ref": "common.schema.json#/$defs/strictValue" } }
+}

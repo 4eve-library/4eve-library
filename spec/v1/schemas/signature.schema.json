@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Detached signature (releases/<n>/signatures/*.json and releases/<n>/delegation/signatures/*.json)",
+  "description": "Ed25519 over UTF-8(context) + LF + the exact signed bytes. Release signatures use the context 4eve/release-signature/v1 over release.json (signed_path releases/<n>/release.json); custodian signatures over a delegation use 4eve/delegation-signature/v1 (signed_path delegation.json). The contexts separate the two, so one can never be replayed as the other.",
+  "type": "object",
+  "required": ["schema", "algorithm", "context", "key_id", "public_key", "signed_path", "signed_sha256", "signature", "created"],
+  "properties": {
+    "schema": { "const": "4eve.signature/1" },
+    "algorithm": { "const": "ed25519" },
+    "context": { "enum": ["4eve/release-signature/v1", "4eve/delegation-signature/v1"] },
+    "key_id": { "$ref": "common.schema.json#/$defs/keyId" },
+    "public_key": { "$ref": "common.schema.json#/$defs/publicKey" },
+    "signed_path": { "$ref": "common.schema.json#/$defs/relativePath" },
+    "signed_sha256": { "$ref": "common.schema.json#/$defs/sha256" },
+    "signature": { "$ref": "common.schema.json#/$defs/signatureValue" },
+    "created": { "$ref": "common.schema.json#/$defs/timestamp" }
+  },
+  "patternProperties": { "^x-": { "$ref": "common.schema.json#/$defs/strictValue" } }
+}

@@ -1,0 +1,5 @@
+{
+  "code": "SIGNATURE_THRESHOLD_NOT_MET",
+  "description": "Signed only by a key the trust reference lists as a delegate, not as a custodian, and no delegation is present.",
+  "outcome": "invalid"
+}

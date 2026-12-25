@@ -1,0 +1,5 @@
+{
+  "code": "SIGNATURE_CONFLICT",
+  "description": "The trusted key also signed a different manifest for the same release.",
+  "outcome": "invalid"
+}

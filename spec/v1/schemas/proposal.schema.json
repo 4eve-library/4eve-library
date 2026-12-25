@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Exported signing proposal (proposal.json, 4eve proposal export)",
+  "description": "What a custodian is asked to sign on their own device: the exact bytes are in the file named by `document` (release.json or delegation.json), which must hash to `sha256`. For releases, the catalog segments are included for review under segments/. The custodian runs `4eve sign <dir> --as <identity>`; the coordinator attaches the returned signature with `4eve proposal attach`.",
+  "type": "object",
+  "required": ["schema", "proposal_id", "collection_id", "collection_title", "kind", "document", "signed_path", "context", "sha256", "created", "requirement", "detail"],
+  "properties": {
+    "schema": { "const": "4eve.proposal/1" },
+    "proposal_id": { "type": "string", "pattern": "^prp_[a-z2-7]{26}$" },
+    "collection_id": { "$ref": "common.schema.json#/$defs/collectionId" },
+    "collection_title": { "type": "string" },
+    "kind": { "enum": ["release", "custodians", "delegation"] },
+    "document": { "enum": ["release.json", "delegation.json"] },
+    "signed_path": { "$ref": "common.schema.json#/$defs/relativePath" },
+    "context": { "enum": ["4eve/release-signature/v1", "4eve/delegation-signature/v1"] },
+    "sha256": { "$ref": "common.schema.json#/$defs/sha256" },
+    "sequence": { "$ref": "common.schema.json#/$defs/sequence" },
+    "created": { "$ref": "common.schema.json#/$defs/timestamp" },
+    "requirement": {
+      "type": "object",
+      "description": "Who must sign: threshold of the current custodians, the next threshold of the incoming set for a custodian change, and every incoming custodian.",
+      "required": ["threshold", "custodians", "must_sign"],
+      "properties": {
+        "threshold": { "type": "integer", "minimum": 1, "maximum": 1000 },
+        "custodians": { "type": "array", "items": { "type": "string" } },
+        "next_threshold": { "type": "integer", "minimum": 1, "maximum": 1000 },
+        "next_custodians": { "type": "array", "items": { "type": "string" } },
+        "must_sign": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "detail": {
+      "type": "object",
+      "properties": {
+        "change": {
+          "type": "object",
+          "required": ["label"],
+          "properties": {
+            "add": { "type": "array", "items": { "type": "string" } },
+            "remove": { "type": "array", "items": { "type": "string" } },
+            "threshold": { "type": "integer", "minimum": 1, "maximum": 1000 },
+            "label": { "enum": ["handoff", "custodians"] }
+          }
+        },
+        "delegate": { "type": "string" },
+        "valid_until": { "$ref": "common.schema.json#/$defs/timestamp" },
+        "release": { "type": "object", "description": "Summary of the release that would be published (counts, findings); informational." },
+        "stale_reason": { "type": "string" },
+        "discard_reason": { "type": "string" }
+      }
+    }
+  },
+  "patternProperties": { "^x-": { "$ref": "common.schema.json#/$defs/strictValue" } }
+}

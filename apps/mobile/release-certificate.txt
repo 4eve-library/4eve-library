@@ -1,0 +1,6 @@
+SHA-256 fingerprint of the certificate that signs the published Android packages of 4Eve Library
+(io.github.dragoscv.foureve; RSA 4096, valid until 2126). The release workflow refuses to publish an
+APK signed with any other key; `apksigner verify --print-certs <file>.apk` shows the same digest
+without colons. The key itself is held by the maintainer (docs/DECISIONS/0022-hosting-and-distribution.md).
+
+1E:18:4F:0C:41:94:85:8D:EA:C6:DB:96:17:C7:89:C7:60:3F:06:68:5F:F3:DA:AD:50:0B:C7:22:D0:92:FF:43

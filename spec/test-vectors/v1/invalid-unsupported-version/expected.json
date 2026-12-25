@@ -1,0 +1,5 @@
+{
+  "code": "FORMAT_UNSUPPORTED_VERSION",
+  "description": "format.json declares version 2.",
+  "outcome": "invalid"
+}

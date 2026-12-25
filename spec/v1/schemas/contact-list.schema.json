@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Contact list (4eve node card --contacts)",
+  "description": "Node cards as their nodes signed them. Importing a list trusts whoever handed it over for every card in it; exchange it as carefully as a single card.",
+  "type": "object",
+  "required": [
+    "schema",
+    "cards"
+  ],
+  "properties": {
+    "schema": {
+      "const": "4eve.contact-list/1"
+    },
+    "cards": {
+      "type": "array",
+      "items": {
+        "$ref": "node-card.schema.json"
+      }
+    }
+  }
+}

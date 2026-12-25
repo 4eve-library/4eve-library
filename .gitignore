@@ -1,0 +1,30 @@
+/target/
+node_modules/
+.next/
+/apps/web/out/
+.turbo/
+*.tsbuildinfo
+/test-results/
+/playwright-report/
+/.demo/
+/.tmp/
+__pycache__/
+*.pyc
+# Local workspaces and secrets must never be committed.
+keys/
+*.key.json
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.pk8
+.env
+.env.*
+# Release outputs (scripts/release.mjs) and the documentation site (site/build.mjs)
+/dist/
+# Web build and test artifacts
+/apps/web/test-results/
+/apps/web/playwright-report/
+/apps/web/public/vendor/
+/apps/web/next-env.d.ts
+/apps/web/.next/

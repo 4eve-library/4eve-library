@@ -1,0 +1,10 @@
+packages:
+  - apps/*
+  - packages/*
+  # The mobile app installs its own dependencies (React Native needs an exact React version that
+  # differs from the web app's); see apps/mobile/README.md.
+  - "!apps/mobile"
+# Real directories instead of junctions/symlinks: some Windows configurations refuse to
+# traverse junctions created by unprivileged processes (os error 448, untrusted mount point).
+nodeLinker: hoisted
+

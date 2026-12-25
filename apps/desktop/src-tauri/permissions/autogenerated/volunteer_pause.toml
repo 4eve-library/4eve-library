@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-volunteer-pause"
+description = "Enables the volunteer_pause command without any pre-configured scope."
+commands.allow = ["volunteer_pause"]
+
+[[permission]]
+identifier = "deny-volunteer-pause"
+description = "Denies the volunteer_pause command without any pre-configured scope."
+commands.deny = ["volunteer_pause"]

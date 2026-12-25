@@ -1,0 +1,5 @@
+{
+  "code": "PATH_TRAVERSAL",
+  "description": "A support file path escapes the bundle.",
+  "outcome": "invalid"
+}

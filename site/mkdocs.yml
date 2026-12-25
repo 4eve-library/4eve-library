@@ -1,0 +1,168 @@
+# The documentation site, https://dragoscv.github.io/4eve-library/ (ADR-0022).
+#
+#   node site/build.mjs        gathers the pages below from the repository into target/site/docs,
+#                              writes the home and download pages, and builds target/site/html
+#
+# Pages keep their repository paths (README.md becomes get-started.md); links to files that are not
+# pages point to GitHub. Nothing on the site loads from another host: no web fonts, Mermaid is served
+# by the site itself, and the GitHub link is a plain link.
+site_name: 4Eve Library
+site_description: A public digital library that people other than its founders can verify, recover, rebuild and read offline.
+site_url: https://dragoscv.github.io/4eve-library/
+site_author: Dragos Catalin and the 4Eve Library contributors
+copyright: Code under the Apache License 2.0 · documentation under CC BY 4.0 · test vectors and fixtures under CC0 1.0
+docs_dir: ../target/site/docs
+site_dir: ../target/site/html
+
+theme:
+  name: material
+  language: en
+  font: false
+  logo: assets/logo.svg
+  favicon: assets/logo.svg
+  icon:
+    repo: fontawesome/brands/github
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  features:
+    - content.code.copy
+    - content.tabs.link
+    - navigation.footer
+    - navigation.indexes
+    - navigation.instant
+    - navigation.sections
+    - navigation.tabs
+    - navigation.top
+    - search.highlight
+    - search.suggest
+    - toc.follow
+
+plugins:
+  - search:
+      lang: [en, ro]
+
+extra_css:
+  - assets/site.css
+extra_javascript:
+  - assets/mermaid.min.js
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/dragoscv/4eve-library
+      name: Source code, issues and releases on GitHub
+
+markdown_extensions:
+  - abbr
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - mdx_truly_sane_lists
+  - toc:
+      permalink: true
+      slugify: !!python/object/apply:pymdownx.slugs.slugify
+        kwds:
+          case: lower
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+
+nav:
+  - Home: index.md
+  - Download: download.md
+  - Get started: get-started.md
+  - Guides:
+      - Reader: docs/READER.md
+      - Desktop app: apps/desktop/README.md
+      - Android app: apps/mobile/README.md
+      - Curator: docs/CURATOR.md
+      - Operator: docs/OPERATOR.md
+      - Deployment: deploy/README.md
+      - Recovery: docs/RECOVERY.md
+      - Succession: docs/SUCCESSION.md
+      - Rights: docs/RIGHTS.md
+      - OCR, knowledge graph and assistant: docs/INTELLIGENCE.md
+      - Privacy: docs/PRIVACY.md
+      - Accessibility: docs/ACCESSIBILITY.md
+      - Languages: docs/I18N.md
+      - Building from source: docs/BUILD.md
+  - Specification:
+      - spec/README.md
+      - Interchange format: spec/v1/INTERCHANGE.md
+      - Trust model: spec/v1/TRUST.md
+      - Synchronization: spec/v1/SYNC.md
+      - Archival packages: spec/v1/ARCHIVAL.md
+      - Data dictionary: spec/v1/DATA-DICTIONARY.md
+      - Implementation guide: spec/v1/IMPLEMENTATION-GUIDE.md
+  - Project:
+      - Product: docs/PRODUCT.md
+      - Architecture: docs/ARCHITECTURE.md
+      - Status and evidence: docs/STATUS.md
+      - Requirements: docs/REQUIREMENTS.md
+      - Benchmarks: docs/BENCHMARKS.md
+      - Compatibility: docs/COMPATIBILITY.md
+      - Threat model: docs/THREAT-MODEL.md
+      - Security policy: SECURITY.md
+      - Governance: docs/GOVERNANCE.md
+      - Licensing: docs/LICENSING.md
+      - Dependencies: docs/DEPENDENCIES.md
+      - Release checklist: docs/RELEASE-CHECKLIST.md
+      - Changelog: CHANGELOG.md
+      - Contributing: CONTRIBUTING.md
+      - Code of conduct: CODE_OF_CONDUCT.md
+      - Decisions:
+          - docs/DECISIONS/README.md
+          - docs/DECISIONS/0001-repository-layout-and-toolchain.md
+          - docs/DECISIONS/0002-directory-bundle-format.md
+          - docs/DECISIONS/0003-strict-json.md
+          - docs/DECISIONS/0004-signatures-and-trust.md
+          - docs/DECISIONS/0005-custody-publication-search-personal.md
+          - docs/DECISIONS/0006-restore-staging.md
+          - docs/DECISIONS/0007-rights-evaluation.md
+          - docs/DECISIONS/0008-search.md
+          - docs/DECISIONS/0009-independent-verifier.md
+          - docs/DECISIONS/0010-web-delivery.md
+          - docs/DECISIONS/0011-contracts.md
+          - docs/DECISIONS/0012-multi-party-approval-and-delegation.md
+          - docs/DECISIONS/0013-application-updates-tuf.md
+          - docs/DECISIONS/0014-curator-workspace-authentication.md
+          - docs/DECISIONS/0015-federation-by-pull.md
+          - docs/DECISIONS/0016-archival-adapters.md
+          - docs/DECISIONS/0017-optional-intelligence.md
+          - docs/DECISIONS/0018-ocr-corrections-and-graph.md
+          - docs/DECISIONS/0019-desktop-app.md
+          - docs/DECISIONS/0020-mobile-app.md
+          - docs/DECISIONS/0021-licenses.md
+          - docs/DECISIONS/0022-hosting-and-distribution.md
+  - Română:
+      - ro/index.md
+      - Descărcare: ro/download.md
+  - GitHub: https://github.com/dragoscv/4eve-library

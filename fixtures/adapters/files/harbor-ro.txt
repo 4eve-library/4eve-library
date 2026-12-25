@@ -1,0 +1,4 @@
+Portul în zori
+
+Un text original scris pentru testele adaptoarelor din 4Eve Library. Pescărușii se ridică de pe dig
+înainte să plece prima barcă; căpitanul portului numără de două ori corăbiile ancorate. Permisiune doar pentru teste.

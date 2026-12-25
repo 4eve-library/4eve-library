@@ -1,0 +1,17 @@
+{
+  "after_sequence": 0,
+  "audiences": [
+    "public"
+  ],
+  "collection_id": "col_bmgzdoiubpurm5xpvutnlxpkxe",
+  "created": "2026-01-01T00:00:00Z",
+  "delegate": {
+    "key_id": "ed25519:990e8f12d43649b9ec6ee6fe55127b94",
+    "name": "vector-delegate",
+    "public_key": "1da18000465b66cee7197186263384c757b653c275a39be4060b8cc5baf4980e"
+  },
+  "schema": "4eve.delegation/1",
+  "scope": "routine-release",
+  "valid_from": "2026-01-01T00:00:00Z",
+  "valid_until": "2026-04-01T00:00:00Z"
+}

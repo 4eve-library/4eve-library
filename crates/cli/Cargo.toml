@@ -1,0 +1,45 @@
+[package]
+name = "four_eve_cli"
+description = "The 4eve command-line interface and local node."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "4eve"
+path = "src/main.rs"
+
+[dependencies]
+four_eve_core.workspace = true
+four_eve_policy.workspace = true
+four_eve_storage.workspace = true
+four_eve_catalog.workspace = true
+four_eve_update.workspace = true
+four_eve_intelligence = { workspace = true, optional = true }
+jiff.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+zip.workspace = true
+clap.workspace = true
+tokio.workspace = true
+axum.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+ureq.workspace = true
+url.workspace = true
+
+[features]
+# Optional intelligence (M6). Without it every other command works; "semantic" and "ask" report FEATURE_UNAVAILABLE.
+default = ["intelligence"]
+intelligence = ["dep:four_eve_intelligence"]
+
+[dev-dependencies]
+tempfile.workspace = true
+assert_cmd.workspace = true
+predicates.workspace = true
+fs4.workspace = true
+
+[lints]
+workspace = true

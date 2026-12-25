@@ -1,0 +1,45 @@
+[package]
+name = "four_eve_desktop"
+description = "4Eve Library for desktop computers: libraries opened from folders on this computer or on removable media, checked against a separately obtained trusted reference, and read through the shared web interface served by the local 4eve node."
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.85"
+# Apache-2.0, like the rest of the code (REUSE.toml, docs/LICENSING.md).
+license = "Apache-2.0"
+repository = "https://github.com/dragoscv/4eve-library"
+publish = false
+
+# A workspace of its own: the desktop shell needs the platform's web view (WebView2, WebKitGTK),
+# which the library's core, CLI and node never depend on, so they keep building everywhere.
+[workspace]
+
+[lib]
+name = "four_eve_desktop"
+path = "src/lib.rs"
+
+[[bin]]
+name = "4eve-desktop"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "=2.8.1", features = [] }
+
+[dependencies]
+tauri = { version = "=2.13.1", features = [] }
+tauri-plugin-dialog = "=2.9.0"
+tauri-plugin-opener = "=2.7.3"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+# Local time for quiet hours (time zone and daylight saving from the system).
+jiff = "0.2.46"
+
+[dev-dependencies]
+tempfile = "3.27.0"
+
+[lints.rust]
+unsafe_code = "forbid"
+unused_must_use = "deny"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+unwrap_used = "warn"

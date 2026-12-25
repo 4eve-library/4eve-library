@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-volunteer-check"
+description = "Enables the volunteer_check command without any pre-configured scope."
+commands.allow = ["volunteer_check"]
+
+[[permission]]
+identifier = "deny-volunteer-check"
+description = "Denies the volunteer_check command without any pre-configured scope."
+commands.deny = ["volunteer_check"]

@@ -1,0 +1,5 @@
+{
+  "code": "JSON_BOM",
+  "description": "format.json starts with a byte order mark.",
+  "outcome": "invalid"
+}

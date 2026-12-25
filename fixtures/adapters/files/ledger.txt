@@ -1,0 +1,4 @@
+The Lighthouse Keeper's Ledger
+
+An original text written for the adapter tests of 4Eve Library. Each night the keeper writes the
+hour the lamp was lit, the oil used and the ships that passed. Test-only permission.

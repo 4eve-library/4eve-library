@@ -1,0 +1,5 @@
+{
+  "code": "SIGNATURE_INVALID",
+  "description": "The signature bytes were altered.",
+  "outcome": "invalid"
+}

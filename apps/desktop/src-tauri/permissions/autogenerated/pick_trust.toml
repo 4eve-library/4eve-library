@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-pick-trust"
+description = "Enables the pick_trust command without any pre-configured scope."
+commands.allow = ["pick_trust"]
+
+[[permission]]
+identifier = "deny-pick-trust"
+description = "Denies the pick_trust command without any pre-configured scope."
+commands.deny = ["pick_trust"]

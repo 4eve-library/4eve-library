@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Artifact record",
+  "description": "Exact bytes identified by SHA-256. A scan is never presented as accessible text.",
+  "type": "object",
+  "required": ["type", "id", "edition_id", "sha256", "bytes", "media_type", "role", "included"],
+  "properties": {
+    "type": { "const": "artifact" },
+    "id": { "$ref": "common.schema.json#/$defs/artifactId" },
+    "edition_id": { "$ref": "common.schema.json#/$defs/editionId" },
+    "sha256": { "$ref": "common.schema.json#/$defs/sha256" },
+    "bytes": { "$ref": "common.schema.json#/$defs/count" },
+    "media_type": { "type": "string", "pattern": "^[a-z0-9][a-z0-9!#$&^_.+-]*/[a-z0-9][a-z0-9!#$&^_.+-]*(;.*)?$" },
+    "format_version": { "type": "string" },
+    "role": { "type": "string", "minLength": 1, "description": "original, transcription, ocr, derivative, cover or another documented role." },
+    "label": { "type": "string", "description": "Display label only; never a filesystem path." },
+    "derived_from": { "$ref": "common.schema.json#/$defs/artifactId" },
+    "transformation": {
+      "type": "object",
+      "required": ["tool", "tool_version"],
+      "properties": {
+        "tool": { "type": "string" },
+        "tool_version": { "type": "string" },
+        "configuration": { "type": "string" },
+        "performed": { "$ref": "common.schema.json#/$defs/timestamp" },
+        "reviewer": { "type": "string" }
+      },
+      "patternProperties": { "^x-": { "$ref": "common.schema.json#/$defs/strictValue" } }
+    },
+    "quality": {
+      "type": "object",
+      "required": ["kind"],
+      "properties": { "kind": { "type": "string" }, "score_permille": { "type": "integer", "minimum": 0, "maximum": 1000 }, "note": { "type": "string" } },
+      "patternProperties": { "^x-": { "$ref": "common.schema.json#/$defs/strictValue" } }
+    },
+    "pages": { "type": "integer", "minimum": 1 },
+    "text_access": { "enum": ["text", "image-only", "ocr-uncertain"] },
+    "included": { "type": "boolean", "description": "Whether the exact bytes are included in this bundle." }
+  },
+  "patternProperties": { "^x-": { "$ref": "common.schema.json#/$defs/strictValue" } }
+}

@@ -1,0 +1,23 @@
+[package]
+name = "four_eve_intelligence"
+description = "4Eve Library optional intelligence: passages, a local hashing embedder, hybrid retrieval and an extractive, permission-checked research assistant. Nothing else depends on it."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+four_eve_core.workspace = true
+four_eve_policy.workspace = true
+four_eve_catalog.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+hex.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

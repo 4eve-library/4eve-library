@@ -1,0 +1,62 @@
+# 4Eve Library node as a systemd service (Linux appliance or server).
+#
+# Install (as root):
+#   install -m 0755 4eve /usr/local/bin/4eve
+#   useradd --system --home-dir /var/lib/4eve --shell /usr/sbin/nologin library
+#   install -d -o library -g library -m 0750 /var/lib/4eve
+#   install -m 0644 deploy/systemd/4eve-node.service /etc/systemd/system/
+#   install -m 0640 deploy/systemd/4eve-node.env.example /etc/4eve/node.env   # then edit
+#   sudo -u library 4eve init --root /var/lib/4eve/workspace                   # once
+#   systemctl daemon-reload && systemctl enable --now 4eve-node
+#
+# The node needs no network access beyond its own listener; it writes only under
+# /var/lib/4eve. Check it with: 4eve probe --url http://127.0.0.1:8080
+[Unit]
+Description=4Eve Library node
+Documentation=file:///usr/local/share/doc/4eve/OPERATOR.md
+After=network.target
+Wants=network.target
+
+[Service]
+Type=simple
+User=library
+Group=library
+EnvironmentFile=/etc/4eve/node.env
+ExecStart=/usr/local/bin/4eve serve --root ${FOUR_EVE_WORKSPACE} --listen ${FOUR_EVE_LISTEN} $FOUR_EVE_SERVE_OPTIONS
+Restart=on-failure
+RestartSec=5s
+TimeoutStopSec=30s
+# A full disk or an interrupted write never corrupts published releases (atomic renames);
+# give the node time to finish a write before it is stopped.
+KillSignal=SIGINT
+
+# Least privilege: no new privileges, a read-only system, writes only to the library.
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/4eve
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RemoveIPC=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target

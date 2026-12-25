@@ -1,0 +1,5 @@
+{
+  "code": "",
+  "description": "Release 1 was signed by a key now revoked; release 2, signed by a trusted key, names release 1's exact digest as its predecessor, so the history authenticates through the chain.",
+  "outcome": "valid"
+}

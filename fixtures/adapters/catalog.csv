@@ -1,0 +1,4 @@
+key,work,title,language,original_language,author,translator,date,publisher,place,subjects,isbn,description,files
+harbor-ro,harbor,Portul în zori,ro,en,Ioana Testwriter,Mihai Translator,1923-05,Editura Fixture (fictivă),București,Porturi,,Traducerea textului de test despre port.,harbor-ro.txt
+harbor-en,harbor,The Harbor at Dawn,en,en,Ioana Testwriter,,1921,Fixture Press (fictional),Constanța,Harbors;Mornings,,An original fixture text about a harbor at dawn.,harbor.txt
+orchard,,"Orchard Notes, Volume 1",en,,Ana Gardener;Dan Pruner,,1930-04-12,,,Orchards;Fruit trees,978-0-306-40615-7,"A catalog record without files: ""metadata only"".",

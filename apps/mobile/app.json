@@ -1,0 +1,24 @@
+{
+  "expo": {
+    "name": "4Eve Library",
+    "slug": "foureve-library",
+    "version": "1.0.0",
+    "orientation": "default",
+    "userInterfaceStyle": "automatic",
+    "icon": "./assets/icon.png",
+    "android": {
+      "package": "io.github.dragoscv.foureve",
+      "versionCode": 10000,
+      "allowBackup": false,
+      "permissions": ["android.permission.INTERNET"],
+      "blockedPermissions": [
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.VIBRATE"
+      ],
+      "adaptiveIcon": { "foregroundImage": "./assets/icon.png", "backgroundColor": "#F8F4EC" }
+    },
+    "plugins": ["./plugins/network-security.js", "./plugins/native-build.js", "./plugins/release-signing.js"]
+  }
+}

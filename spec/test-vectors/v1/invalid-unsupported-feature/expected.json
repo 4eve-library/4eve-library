@@ -1,0 +1,5 @@
+{
+  "code": "FORMAT_UNSUPPORTED_FEATURE",
+  "description": "format.json requires an unknown mandatory feature.",
+  "outcome": "invalid"
+}

@@ -1,0 +1,10 @@
+{
+  "schema": "4eve.workspace/1",
+  "workspace_id": "wks_created-by-4eve-init",
+  "created": "2026-01-01T00:00:00Z",
+  "deployment": "production",
+  "network": "offline",
+  "territory": null,
+  "purpose": "reading",
+  "operator": null
+}

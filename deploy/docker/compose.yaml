@@ -1,0 +1,26 @@
+# One 4Eve Library node with Docker Compose. From the repository root:
+#   docker compose -f deploy/docker/compose.yaml build
+#   docker compose -f deploy/docker/compose.yaml run --rm node init --root /library/workspace
+#   docker compose -f deploy/docker/compose.yaml up -d
+# The port is published on this machine only; add HTTPS in front for readers elsewhere.
+name: 4eve-library
+services:
+  node:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile
+    image: 4eve-library:dev
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - library:/library
+volumes:
+  library:

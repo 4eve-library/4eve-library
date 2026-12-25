@@ -1,0 +1,53 @@
+name: pages
+
+# The documentation site and download page, https://dragoscv.github.io/4eve-library/ (ADR-0022), built
+# by site/build.mjs from the repository's Markdown and the latest release. The release workflow starts
+# it after publishing, so the download page follows each new version.
+on:
+  push:
+    branches: [main]
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          package-manager-cache: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - name: MkDocs (site/requirements.txt)
+        run: python -m pip install -r site/requirements.txt
+      - name: Build the site
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node site/build.mjs
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: target/site/html
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

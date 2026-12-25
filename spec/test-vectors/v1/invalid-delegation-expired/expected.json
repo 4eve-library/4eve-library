@@ -1,0 +1,5 @@
+{
+  "code": "DELEGATION_EXPIRED",
+  "description": "The delegate signed a release created after the delegation's validity period ended.",
+  "outcome": "invalid"
+}

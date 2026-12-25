@@ -1,0 +1,5 @@
+{
+  "code": "OBJECT_NOT_AUTHORIZED",
+  "description": "An object is included although its rights grant no offline_export.",
+  "outcome": "invalid"
+}

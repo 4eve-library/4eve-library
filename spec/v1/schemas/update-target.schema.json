@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Update target metadata (TUF targets custom \"x-4eve\")",
+  "description": "4Eve metadata of one application artifact in a TUF 1.0 update repository (ADR-0013), stored in the target's `custom` object under `x-4eve` and signed with the targets metadata. Clients install the recommended version of their channel and platform, subject to the staged rollout; a version older than the installed one is accepted only while it is recommended (the trusted rollback procedure) or by explicit operator choice. The artifact's length and hashes are the standard TUF target fields.",
+  "type": "object",
+  "required": ["version", "channel", "platform", "rollout_percent", "recommended", "file_name"],
+  "properties": {
+    "version": {
+      "description": "Semantic version MAJOR.MINOR.PATCH, optionally with pre-release and build parts. Immutable per channel and platform.",
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?(\\+[0-9A-Za-z.-]+)?$"
+    },
+    "channel": { "type": "string", "pattern": "^[a-z0-9_-]{1,64}$" },
+    "platform": { "description": "Operating system and architecture, for example windows-x86_64.", "type": "string", "pattern": "^[a-z0-9_-]{1,64}$" },
+    "rollout_percent": {
+      "description": "Share of installations offered the version while it is recommended. Each installation decides privately from a random identifier it keeps; nothing is reported to the publisher.",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "recommended": { "description": "At most one version per channel and platform is recommended.", "type": "boolean" },
+    "file_name": { "description": "The artifact's file name when it was published.", "type": "string", "minLength": 1, "maxLength": 255 }
+  },
+  "patternProperties": { "^x-": { "$ref": "common.schema.json#/$defs/strictValue" } }
+}

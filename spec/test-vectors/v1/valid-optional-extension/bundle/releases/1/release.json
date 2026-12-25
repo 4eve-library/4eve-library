@@ -1,0 +1,78 @@
+{
+  "audience": "public",
+  "collection": {
+    "curators": [
+      {
+        "key_id": "ed25519:a996235ae68926038e5227ca404b42e8",
+        "name": "vector-curator-1",
+        "role": "curator"
+      }
+    ],
+    "description": "Public conformance vectors. TEST ONLY.",
+    "id": "col_bmgzdoiubpurm5xpvutnlxpkxe",
+    "languages": [
+      "en"
+    ],
+    "title": "4Eve test vectors"
+  },
+  "created": "2026-01-01T00:00:00Z",
+  "files": [
+    {
+      "bytes": 126,
+      "path": "README.txt",
+      "role": "readme",
+      "sha256": "c2a4d1a83a819f9a0fcfec09a9cd738cc5ae268197eba4585580ab787839f863"
+    }
+  ],
+  "kind": "complete",
+  "objects": {
+    "bytes": 31,
+    "count": 1
+  },
+  "predecessor": null,
+  "schema": "4eve.release/1",
+  "segments": [
+    {
+      "bytes": 240,
+      "kind": "works",
+      "path": "releases/1/segments/756f9ef8ff37ded7566bd59bdaaa4f2c3e491781dd0f0339f9fe936da932b357.ndjson",
+      "records": 1,
+      "schema": "4eve.records/1",
+      "sha256": "756f9ef8ff37ded7566bd59bdaaa4f2c3e491781dd0f0339f9fe936da932b357"
+    },
+    {
+      "bytes": 315,
+      "kind": "editions",
+      "path": "releases/1/segments/bcd7329869a1da67a0f299588f96daed9794c4079e6cdb222d7f652bad29cdfd.ndjson",
+      "records": 1,
+      "schema": "4eve.records/1",
+      "sha256": "bcd7329869a1da67a0f299588f96daed9794c4079e6cdb222d7f652bad29cdfd"
+    },
+    {
+      "bytes": 307,
+      "kind": "artifacts",
+      "path": "releases/1/segments/3b419f46291c2f4c2ff434253e65e026f9f396fd75fc6a590029b1ef03d15cd8.ndjson",
+      "records": 1,
+      "schema": "4eve.records/1",
+      "sha256": "3b419f46291c2f4c2ff434253e65e026f9f396fd75fc6a590029b1ef03d15cd8"
+    },
+    {
+      "bytes": 508,
+      "kind": "rights",
+      "path": "releases/1/segments/6f4a4a7e3694c1b667854091c2f0bc02fc06310920148a787d561ac709705fbc.ndjson",
+      "records": 1,
+      "schema": "4eve.records/1",
+      "sha256": "6f4a4a7e3694c1b667854091c2f0bc02fc06310920148a787d561ac709705fbc"
+    },
+    {
+      "bytes": 67,
+      "kind": "extensions",
+      "path": "releases/1/segments/efc7a90bd3b2bb25571d0ad9ffb0ba6efacdc178c30dc03975951beb66ce47df.ndjson",
+      "records": 1,
+      "schema": "4eve.records/1",
+      "sha256": "efc7a90bd3b2bb25571d0ad9ffb0ba6efacdc178c30dc03975951beb66ce47df"
+    }
+  ],
+  "sequence": 1,
+  "withdrawn": []
+}

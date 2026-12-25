@@ -1,0 +1,5 @@
+{
+  "code": "RELEASE_ROLLBACK",
+  "description": "The trust reference requires sequence 2 or later.",
+  "outcome": "invalid"
+}

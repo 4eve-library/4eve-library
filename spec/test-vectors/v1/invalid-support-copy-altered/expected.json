@@ -1,0 +1,5 @@
+{
+  "code": "SUPPORT_COPY_MISMATCH",
+  "description": "The top-level README.txt differs from its authenticated copy.",
+  "outcome": "invalid"
+}

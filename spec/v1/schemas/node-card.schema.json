@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Node card (4eve node card)",
+  "description": "A node's key, operator and declared failure domains, signed by the node's own key with the context 4eve-node-card-v1 over the strict-JSON bytes of `card`. The signature proves possession of the key, not trustworthiness: pin a card only when it reaches you through a channel you trust. Undeclared domains are unknown and never count as independent.",
+  "type": "object",
+  "required": [
+    "card",
+    "signature"
+  ],
+  "properties": {
+    "card": {
+      "type": "object",
+      "required": [
+        "schema",
+        "node_id",
+        "public_key",
+        "operator",
+        "domains",
+        "created"
+      ],
+      "properties": {
+        "schema": {
+          "const": "4eve.node-card/1"
+        },
+        "node_id": {
+          "$ref": "common.schema.json#/$defs/keyId"
+        },
+        "public_key": {
+          "$ref": "common.schema.json#/$defs/publicKey"
+        },
+        "operator": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "domains": {
+          "type": "object",
+          "propertyNames": {
+            "enum": [
+              "administration",
+              "identity",
+              "billing",
+              "provider",
+              "site",
+              "power",
+              "network",
+              "update_channel",
+              "subcontractor"
+            ]
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          }
+        },
+        "url": {
+          "type": "string",
+          "description": "The node's bundle view (https://host/bundle/v1)."
+        },
+        "created": {
+          "$ref": "common.schema.json#/$defs/timestamp"
+        }
+      }
+    },
+    "signature": {
+      "$ref": "common.schema.json#/$defs/signatureValue"
+    }
+  }
+}

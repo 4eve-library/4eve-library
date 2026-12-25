@@ -1,0 +1,22 @@
+{
+  "@context": "http://iiif.io/api/presentation/2/context.json",
+  "@id": "https://images.example/iiif/fx-psalter/manifest.json",
+  "@type": "sc:Manifest",
+  "label": [{ "@value": "Psalter fragment", "@language": "en" }, { "@value": "Fragmentum psalterii", "@language": "la" }],
+  "description": "A fictional single-leaf fragment described for the adapter tests.",
+  "metadata": [
+    { "label": "Date", "value": "[12th century?]" },
+    { "label": "Language", "value": "Latin" }
+  ],
+  "license": "https://repository.example/terms",
+  "attribution": "Fixture Manuscripts (fictional)",
+  "sequences": [
+    {
+      "@type": "sc:Sequence",
+      "canvases": [
+        { "@id": "https://images.example/iiif/fx-psalter/canvas/r", "@type": "sc:Canvas", "label": "fol. 1r", "height": 40, "width": 30, "images": [] },
+        { "@id": "https://images.example/iiif/fx-psalter/canvas/v", "@type": "sc:Canvas", "label": "fol. 1v", "height": 40, "width": 30, "images": [] }
+      ]
+    }
+  ]
+}

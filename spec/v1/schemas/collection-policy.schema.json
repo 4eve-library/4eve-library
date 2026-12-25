@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Collection policy (policies/public/collection-policy.json)",
+  "description": "The editorial rule and preservation targets a collection published with a release (docs/CURATOR.md §2, PR-01). It is listed in the signed manifest like every support file, so it is authenticated by the release's signatures. Curators change it through a draft that takes effect only when a release signed under the collection's own rule publishes it. Preservation targets are configurable pilot policies, not a statement that they are met.",
+  "type": "object",
+  "required": ["schema", "collection_id", "version", "separation_of_duties", "preservation", "note"],
+  "properties": {
+    "schema": { "const": "4eve.collection-policy/1" },
+    "collection_id": { "$ref": "common.schema.json#/$defs/collectionId" },
+    "version": { "description": "Increases by one with every published change.", "type": "integer", "minimum": 1 },
+    "separation_of_duties": { "description": "An item is approved by someone other than its importer.", "type": "boolean" },
+    "preservation": {
+      "type": "object",
+      "required": ["class", "copies", "operators", "offline_copies", "verify_online_days", "verify_offline_days"],
+      "properties": {
+        "class": { "enum": ["standard", "priority"] },
+        "copies": { "description": "Complete copies to keep.", "type": "integer", "minimum": 1, "maximum": 100 },
+        "operators": { "description": "Independent operators holding them.", "type": "integer", "minimum": 1 },
+        "sites": { "description": "Distinct sites, when required.", "type": "integer", "minimum": 1 },
+        "max_copies_per_operator": { "description": "At most this many copies with one operator, when limited.", "type": "integer", "minimum": 1 },
+        "offline_copies": { "description": "Copies kept offline, at least.", "type": "integer", "minimum": 0 },
+        "online_copies": { "description": "Copies normally available online, when a target is set.", "type": "integer", "minimum": 0 },
+        "verify_online_days": { "description": "Every online copy is read in full within this many days.", "type": "integer", "minimum": 1, "maximum": 3650 },
+        "verify_offline_days": { "description": "Every offline copy is read in full within this many days.", "type": "integer", "minimum": 1, "maximum": 3650 }
+      },
+      "patternProperties": { "^x-": { "$ref": "common.schema.json#/$defs/strictValue" } }
+    },
+    "note": { "type": "string" }
+  },
+  "patternProperties": { "^x-": { "$ref": "common.schema.json#/$defs/strictValue" } }
+}

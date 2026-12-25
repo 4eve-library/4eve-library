@@ -1,0 +1,36 @@
+{
+  "@context": "http://iiif.io/api/presentation/3/context.json",
+  "id": "https://images.example/iiif/fx-map/manifest",
+  "type": "Manifest",
+  "label": { "ro": ["Harta morilor de pe râu"], "en": ["Map of the River Mills"] },
+  "summary": { "en": ["<p>A fictional hand-drawn map, digitized in <b>two</b> sheets &amp; written for the adapter tests.</p>"] },
+  "metadata": [
+    { "label": { "en": ["Creator"] }, "value": { "none": ["Vasilescu, Teodor"] } },
+    { "label": { "en": ["Date"] }, "value": { "en": ["circa 1880"] } },
+    { "label": { "en": ["Language"] }, "value": { "en": ["Romanian"] } },
+    { "label": { "en": ["Subject"] }, "value": { "en": ["Mills; Rivers"] } },
+    { "label": { "en": ["Shelfmark"] }, "value": { "none": ["FX Map 17"] } }
+  ],
+  "rights": "http://creativecommons.org/publicdomain/mark/1.0/",
+  "requiredStatement": { "label": { "en": ["Attribution"] }, "value": { "en": ["Fixture Map Room (fictional)"] } },
+  "provider": [{ "id": "https://images.example/about", "type": "Agent", "label": { "en": ["Fixture Map Room (fictional)"] } }],
+  "homepage": [{ "id": "https://images.example/maps/fx-17", "type": "Text", "label": { "en": ["Catalog page"] }, "format": "text/html" }],
+  "items": [
+    {
+      "id": "https://images.example/iiif/fx-map/canvas/1",
+      "type": "Canvas",
+      "label": { "en": ["Sheet 1 (north)"] },
+      "height": 40,
+      "width": 60,
+      "items": [{ "id": "https://images.example/iiif/fx-map/page/1", "type": "AnnotationPage", "items": [] }]
+    },
+    {
+      "id": "https://images.example/iiif/fx-map/canvas/2",
+      "type": "Canvas",
+      "label": { "en": ["Sheet 2 (south)"] },
+      "height": 40,
+      "width": 60,
+      "items": [{ "id": "https://images.example/iiif/fx-map/page/2", "type": "AnnotationPage", "items": [] }]
+    }
+  ]
+}

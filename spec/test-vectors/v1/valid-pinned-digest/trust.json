@@ -1,0 +1,17 @@
+{
+  "anchors": [
+    {
+      "collection_id": "col_bmgzdoiubpurm5xpvutnlxpkxe",
+      "collection_title": "4eve test vectors",
+      "keys": [],
+      "pinned_release": {
+        "sequence": 1,
+        "sha256": "e030143aec3311cd271146c3368104394caa4c31cdaafc73064307cad59ea108"
+      },
+      "threshold": 1
+    }
+  ],
+  "created": "2026-01-01T00:00:00Z",
+  "label": "4Eve public test vector trust reference (TEST ONLY)",
+  "schema": "4eve.trust/1"
+}

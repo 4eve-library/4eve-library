@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Rights record",
+  "description": "Structured permissions for one target (artifact, edition or work; the most specific scope wins). Ambiguity resolves to denial.",
+  "type": "object",
+  "required": ["type", "id", "target", "basis", "statement", "review", "policy_version"],
+  "properties": {
+    "type": { "const": "rights" },
+    "id": { "$ref": "common.schema.json#/$defs/rightsId" },
+    "target": { "$ref": "common.schema.json#/$defs/localId" },
+    "basis": { "enum": ["public-domain", "licensed", "permission", "test-only", "institution-agreement", "unknown"] },
+    "statement": { "type": "string", "minLength": 1 },
+    "license": { "type": "string" },
+    "attribution": { "type": "string" },
+    "grants": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["actions", "audience"],
+        "properties": {
+          "actions": {
+            "type": "array",
+            "items": {
+              "enum": ["hold", "copy", "preserve", "index", "display_metadata", "read", "lend", "download", "peer_distribute", "offline_export", "transform", "ocr", "translate", "machine_process", "train"]
+            }
+          },
+          "audience": { "type": "string", "minLength": 1 },
+          "territories": { "type": "array", "items": { "type": "string", "minLength": 1 }, "description": "Default [\"*\"] (worldwide)." },
+          "purposes": { "type": "array", "items": { "type": "string" }, "description": "Empty means any purpose." },
+          "valid_from": { "$ref": "common.schema.json#/$defs/timestamp" },
+          "valid_until": { "$ref": "common.schema.json#/$defs/timestamp" },
+          "conditions": { "type": "array", "items": { "type": "string" } }
+        },
+        "patternProperties": { "^x-": { "$ref": "common.schema.json#/$defs/strictValue" } }
+      }
+    },
+    "review": {
+      "type": "object",
+      "required": ["status"],
+      "properties": {
+        "status": { "enum": ["approved", "pending", "rejected", "disputed"] },
+        "reviewer": { "type": "string" },
+        "decided": { "$ref": "common.schema.json#/$defs/timestamp" },
+        "reason_code": { "type": "string" }
+      },
+      "patternProperties": { "^x-": { "$ref": "common.schema.json#/$defs/strictValue" } }
+    },
+    "policy_version": { "type": "string", "minLength": 1 }
+  },
+  "patternProperties": { "^x-": { "$ref": "common.schema.json#/$defs/strictValue" } }
+}

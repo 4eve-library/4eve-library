@@ -1,0 +1,54 @@
+name: Bug report
+description: Something does not work as documented.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting. Security problems must not be reported here: use
+        [private vulnerability reporting](https://github.com/dragoscv/4eve-library/security/advisories/new).
+        Do not include real personal data or real collection material.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Output of `4eve --version`, or the release or commit you used.
+      placeholder: 4eve 1.0.0
+    validations:
+      required: true
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - CLI or node (4eve)
+        - Web reader
+        - Curator workspace
+        - Desktop app
+        - Android app
+        - Recovery tools (Python verifier, reader.html)
+        - Specification or documentation
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Platform
+      placeholder: Windows 11 x64, Ubuntu 24.04 ARM64, macOS 15, Android 15, ...
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Commands or clicks, starting from a fresh `4eve demo` if possible.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected and what happened
+      description: Include stable error codes (for example `OBJECT_DIGEST_MISMATCH`) and exit codes.
+    validations:
+      required: true

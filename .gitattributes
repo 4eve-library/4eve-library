@@ -1,0 +1,9 @@
+# Normalize text to LF everywhere; fixtures and vectors are byte-exact and never converted.
+* text=auto eol=lf
+*.ps1 text eol=crlf
+fixtures/** -text
+spec/test-vectors/** -text
+*.png binary
+*.epub binary
+*.pdf binary
+*.sqlite binary

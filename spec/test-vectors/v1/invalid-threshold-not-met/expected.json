@@ -1,0 +1,5 @@
+{
+  "code": "SIGNATURE_THRESHOLD_NOT_MET",
+  "description": "The trust reference requires 2 of 3 custodian keys; only one signed.",
+  "outcome": "invalid"
+}

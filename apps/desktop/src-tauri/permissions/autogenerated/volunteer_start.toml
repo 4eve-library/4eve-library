@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-volunteer-start"
+description = "Enables the volunteer_start command without any pre-configured scope."
+commands.allow = ["volunteer_start"]
+
+[[permission]]
+identifier = "deny-volunteer-start"
+description = "Denies the volunteer_start command without any pre-configured scope."
+commands.deny = ["volunteer_start"]
