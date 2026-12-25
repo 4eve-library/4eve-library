@@ -1514,6 +1514,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#release-100-2026-12-25" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Release 1.0.0 (2026-12-25)
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2910,6 +2921,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#release-100-2026-12-25" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Release 1.0.0 (2026-12-25)
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2981,7 +3003,9 @@
 (24 cores / 32 threads), 192 GB RAM, NVMe. Rust 1.100.1 (MSVC), Node 26.12.1, pnpm 12.3.4,
 Python 3.14.11 with <code>cryptography</code> 48.0.0, Microsoft Edge (Chromium) for browser tests.
 Version control: Git, hosted at <a href="https://github.com/dragoscv/4eve-library">https://github.com/dragoscv/4eve-library</a> (ADR-0022). Licenses:
-Apache-2.0 for code, CC BY 4.0 for documentation, CC0 for test data (ADR-0021).</p>
+Apache-2.0 for code, CC BY 4.0 for documentation, CC0 for test data (ADR-0021).
+Release: 1.0.0 (2026-12-25), built by the maintainer because GitHub Actions started no job for the
+account (a billing lock); see "Release 1.0.0" below. No workflow has run yet.</p>
 <h2 id="milestones">Milestones<a class="headerlink" href="#milestones" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -3030,7 +3054,7 @@ Apache-2.0 for code, CC BY 4.0 for documentation, CC0 for test data (ADR-0021).<
 <tr>
 <td>M7 Operational readiness</td>
 <td>in progress (owner decisions outstanding)</td>
-<td>capacity calculator, SBOM and license inventory with drift check, release script and checklist, reproducible builds (identical Linux builds), compatibility and deprecation proposal, governance and succession proposals, pilot benchmarks on a declared machine (docs/BENCHMARKS.md: 1,000 records with files and 100,000 metadata records, synthetic). Open: licensing, hosting, legal review, contacts and project keys (owner), a signed project release, a physical-scale restoration, Raspberry Pi hardware</td>
+<td>capacity calculator, SBOM and license inventory with drift check, licenses decided and REUSE 3.3 compliant (ADR-0021), public repository and documentation site with download pages (ADR-0022), release 1.0.0 with checksums and an Android package signed with the project's key, version, release-notes and release scripts with a checklist, workflows for verification on four platforms and for releases built from tags, reproducible builds (identical Linux builds), compatibility policy in force, governance and succession proposals, pilot benchmarks on a declared machine (docs/BENCHMARKS.md: 1,000 records with files and 100,000 metadata records, synthetic). Open: GitHub Actions for the account (billing lock: no workflow has run), so CI on four platforms, releases built by CI with attestations, and macOS builds; legal review and update root keys (owner); code-signing certificates; a physical-scale restoration; Raspberry Pi hardware</td>
 </tr>
 </tbody>
 </table>
@@ -3039,9 +3063,11 @@ exist and pass (<code>crates/cli/tests/stewardship.rs</code>), and every M3 view
 evidence. Copy targets across operators are measured since M4 (<code>4eve placement</code>, PR-01).</p>
 <h2 id="how-to-verify">How to verify<a class="headerlink" href="#how-to-verify" title="Permanent link">&para;</a></h2>
 <p><code>node scripts/verify.mjs</code> runs every check below and prints a summary that also lists steps
-it did not run and why; <code>--fast</code> runs the quick subset (about 20 s). Last full run (Windows 11, with
-the desktop WebDriver tools, the Android SDK and an emulator available): all 28 steps passed in
-about 10 minutes; the interoperability step ran 7 of its 9 checks (2 need Linux or macOS).</p>
+it did not run and why; <code>--fast</code> runs the quick subset (about 20 s). Last full run (2026-12-25,
+Windows 11): 25 of 29 steps passed in about 10 minutes; the desktop WebDriver journeys and the three
+Android steps did not run because their tools were not on that session's PATH (the run before,
+with them, passed every one of the 28 steps then present); the interoperability step ran 7 of its
+9 checks (2 need Linux or macOS).</p>
 <table>
 <thead>
 <tr>
@@ -3553,6 +3579,69 @@ record keys, and XML that declares a DTD refused.</p>
 </tr>
 </tbody>
 </table>
+<h3 id="release-100-2026-12-25">Release 1.0.0 (2026-12-25)<a class="headerlink" href="#release-100-2026-12-25" title="Permanent link">&para;</a></h3>
+<p>Built by the maintainer from the tagged source, because GitHub Actions started no job for the
+account (a billing lock): every file is listed in <code>SHA256SUMS</code>, none has a build-provenance
+attestation, and there are no macOS builds. Each file below was checked as published.</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Built</th>
+<th>Checked</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>4eve-1.0.0-windows-x86_64.zip</code></td>
+<td>Windows 11, <code>scripts/release.mjs</code> (reproducible profile, SBOM check)</td>
+<td>unpacked; <code>--version</code>; <code>demo</code>; <code>restore</code> from the damaged copies; the independent Python verifier on the result; <code>serve</code> with <code>probe --ready</code> and the home page</td>
+<td>1.0.0; restore complete; verifier VALID (3/3 objects); node ready; home page served</td>
+</tr>
+<tr>
+<td><code>4eve-1.0.0-linux-x86_64.tar.gz</code></td>
+<td>binary in a <code>rust:1.100.1-bookworm</code> container (Debian 12), archive by <code>release.mjs</code> on Ubuntu 24.04 (WSL2)</td>
+<td>newest glibc symbol <code>GLIBC_2.34</code>; the same checks in a clean <code>python:3.12-slim</code> container (Debian 12); <code>demo</code> also in <code>debian:12-slim</code> and <code>ubuntu:22.04</code></td>
+<td>all passed</td>
+</tr>
+<tr>
+<td><code>4eve-1.0.0-linux-aarch64.tar.gz</code></td>
+<td>cross-compiled in the same container (<code>gcc-aarch64-linux-gnu</code>)</td>
+<td>newest glibc symbol <code>GLIBC_2.34</code>; the same checks in <code>python:3.12-slim</code> for arm64 under QEMU emulation (<code>uname -m</code> aarch64)</td>
+<td>all passed (emulated, not real hardware)</td>
+</tr>
+<tr>
+<td><code>4eve-desktop-1.0.0-windows-x86_64-setup.exe</code></td>
+<td>Windows 11, Tauri CLI 2.13.1 (NSIS)</td>
+<td>contents (app, <code>4eve.exe</code> 1.0.0 sidecar, web interface, recovery tools); publisher "4Eve Library", version 1.0.0; the 40 launcher journeys against the app unpacked from it (tauri-driver 2.2.0, Edge WebDriver 159.0.4402.78 for WebView2 159)</td>
+<td>40/40; not installed on the build machine</td>
+</tr>
+<tr>
+<td><code>4eve-desktop-1.0.0-linux-x86_64.deb</code>, <code>.AppImage</code></td>
+<td>Ubuntu 24.04 (WSL2), Tauri CLI 2.13.1, the Linux x86-64 CLI as sidecar</td>
+<td><code>dpkg-deb --info</code> (package <code>4eve-library</code> 1.0.0, depends on <code>libwebkit2gtk-4.1-0</code> and <code>libgtk-3-0</code>); newest glibc symbol <code>GLIBC_2.39</code>; the 40 launcher journeys against the app extracted from the <code>.deb</code> (WebKitGTK 2.52.6 under Xvfb); the AppImage started and kept running under Xvfb</td>
+<td>40/40; AppImage started (its window was not driven)</td>
+</tr>
+<tr>
+<td><code>4eve-android-1.0.0.apk</code></td>
+<td>Windows 11, Gradle with the release key (<code>plugins/release-signing.js</code>), arm64-v8a, armeabi-v7a, x86_64</td>
+<td><code>apksigner verify</code>: APK Signature Scheme v2, certificate SHA-256 as in <code>apps/mobile/release-certificate.txt</code>; <code>aapt2</code>: <code>io.github.dragoscv.foureve</code>, versionCode 10000, minSdk 24, targetSdk 36; the 20 journeys with this file on the Android 15 emulator</td>
+<td>20/20</td>
+</tr>
+<tr>
+<td><code>4eve-library.cdx.json</code>, <code>4eve-desktop.cdx.json</code>, <code>4eve-mobile.cdx.json</code>, <code>SHA256SUMS</code></td>
+<td><code>sbom/</code> at the tag; <code>SHA256SUMS</code> over every file</td>
+<td><code>sha256sum --check SHA256SUMS</code></td>
+<td>all OK</td>
+</tr>
+</tbody>
+</table>
+<p>The release text says the same (<code>scripts/release-notes.mjs --built-locally</code>); the documentation site
+is published from the <code>gh-pages</code> branch until the <code>pages</code> workflow can run. Reproducibility: the
+Linux x86-64 binary, rebuilt from a fresh clone of the tagged source in a new container, is
+bit-for-bit identical to the published one (SHA-256
+<code>69efaa8d5978f308a0de807c233f6621bdee2ed822a453e5810e0cf8b24d5508</code>).</p>
 <h2 id="required-scenarios">Required scenarios<a class="headerlink" href="#required-scenarios" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -3706,8 +3795,12 @@ record keys, and XML that declares a DTD refused.</p>
 </ul>
 <h2 id="next-executable-steps">Next executable steps<a class="headerlink" href="#next-executable-steps" title="Permanent link">&para;</a></h2>
 <ol>
-<li>M5: iOS and the desktop app on macOS need a Mac; physical phones and real ARM64 hardware need
-   devices. The same journeys apply (<code>apps/mobile/tests/mobile.e2e.mjs</code> drives emulators only by design).</li>
+<li>Once GitHub Actions runs for the account: let <code>verify</code> run on its four platforms and record the
+   results here; switch Pages back to the <code>pages</code> workflow (<code>build_type=workflow</code>); publish 1.0.1
+   through the <code>release</code> workflow (macOS builds, attestations, desktop packages built on Ubuntu 22.04).</li>
+<li>M5: iOS and the desktop app on macOS need a Mac (or the CI runners above); physical phones and
+   real ARM64 hardware need devices. The same journeys apply (<code>apps/mobile/tests/mobile.e2e.mjs</code>
+   drives emulators only by design).</li>
 <li>M7: the open owner decisions below; then signed application updates (ADR-0013) and code-signed
    installers.</li>
 <li>Scale: write release segments as they are made (a release now holds one copy of its records:
@@ -3722,6 +3815,8 @@ record keys, and XML that declares a DTD refused.</p>
 CI, the apps' identifier <code>io.github.dragoscv.foureve</code>, the Android release key and the contacts
 (ADR-0022). Still open:</p>
 <ol>
+<li>The GitHub account's billing lock: until it is resolved (GitHub → Settings → Billing), GitHub
+   starts no workflow job, so nothing is verified or built by CI.</li>
 <li>Legal review before any real (non-demo) collection is published, per jurisdiction.</li>
 <li>Who may declare succession for collections the project curates (<code>docs/GOVERNANCE.md</code>).</li>
 <li>Who holds the project's update root keys (k of n, offline, different people) and which host

@@ -1700,6 +1700,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#when-github-actions-is-unavailable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When GitHub Actions is unavailable
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#not-available-yet" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2739,6 +2750,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#when-github-actions-is-unavailable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When GitHub Actions is unavailable
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#not-available-yet" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2844,6 +2866,34 @@ not published if a step fails; write down any exception in the release notes.</p
 <li><strong>After.</strong> Renew the update timestamp on schedule (<code>4eve dist refresh</code>) once the update
     repository exists; open the next <code>Unreleased</code> section; archive the verification logs with the
     release.</li>
+</ol>
+<h2 id="when-github-actions-is-unavailable">When GitHub Actions is unavailable<a class="headerlink" href="#when-github-actions-is-unavailable" title="Permanent link">&para;</a></h2>
+<p>What 1.0.0 needed (GitHub started no job for the account). The same files are built by hand from the
+tag's commit; they have no attestations, and the release text says so (<code>--built-locally</code>).</p>
+<ol>
+<li><strong>Windows</strong>: <code>node scripts/release.mjs --version X.Y.Z --output dist --platform windows-x86_64</code>;
+   the installer with the steps of 9a (<code>cargo build --release -p four_eve_cli</code>,
+   <code>pnpm --filter @4eve/web build</code>, <code>prepare.mjs</code>, <code>npx @tauri-apps/cli@2.13.1 build</code>), renamed
+   <code>4eve-desktop-X.Y.Z-windows-x86_64-setup.exe</code>.</li>
+<li><strong>Linux command-line tools</strong> in a <code>rust:&lt;toolchain&gt;-bookworm</code> container (glibc 2.36): the
+   reproducible build for <code>x86_64-unknown-linux-gnu</code> and, with <code>gcc-aarch64-linux-gnu</code>, for
+   <code>aarch64-unknown-linux-gnu</code>, with the settings of <code>deploy/docker/Dockerfile</code>; then, on Linux,
+   <code>node scripts/release.mjs --version X.Y.Z --output dist --bin &lt;binary&gt; --platform linux-x86_64</code>
+   (and <code>linux-aarch64</code>).</li>
+<li><strong>Linux desktop packages</strong>: on Linux with WebKitGTK 4.1, the steps of 9a with the Linux CLI as the
+   sidecar (<code>APPIMAGE_EXTRACT_AND_RUN=1</code> where FUSE is missing), renamed
+   <code>4eve-desktop-X.Y.Z-linux-x86_64.AppImage</code> and <code>.deb</code>.</li>
+<li><strong>Android</strong>: 9b with <code>FOUR_EVE_ANDROID_KEYSTORE</code>, <code>FOUR_EVE_ANDROID_KEYSTORE_PASSWORD</code> and
+   <code>FOUR_EVE_ANDROID_KEY_ALIAS</code> set (<code>plugins/release-signing.js</code>) and
+   <code>-PreactNativeArchitectures=arm64-v8a,armeabi-v7a,x86_64</code>; <code>apksigner verify --print-certs</code> must
+   show the digest in <code>apps/mobile/release-certificate.txt</code>. Renamed <code>4eve-android-X.Y.Z.apk</code>.</li>
+<li><strong>Publish</strong>: smoke-test every file as in 9; copy <code>sbom/*.cdx.json</code> next to them; <code>sha256sum *</code>
+   into <code>SHA256SUMS</code>;
+   <code>node scripts/release-notes.mjs --version X.Y.Z --dist dist --built-locally "on …" &gt; notes.md</code>;
+   push the tag, then <code>gh release create vX.Y.Z dist/* --verify-tag --title "4Eve Library X.Y.Z"
+   --notes-file notes.md</code>.</li>
+<li><strong>Site</strong>: <code>node site/build.mjs</code>, then publish <code>target/site/html</code> (with an empty <code>.nojekyll</code>) to
+   the <code>gh-pages</code> branch, with Pages building from that branch.</li>
 </ol>
 <h2 id="not-available-yet">Not available yet<a class="headerlink" href="#not-available-yet" title="Permanent link">&para;</a></h2>
 <ul>

@@ -3203,10 +3203,16 @@ only as <code>docs/COMPATIBILITY.md</code> allows.</p>
 <ul>
 <li>Licenses: Apache-2.0 for code, CC BY 4.0 for documentation and the specification's prose, CC0 1.0
   for test vectors and fixtures, declared per path in <code>REUSE.toml</code> (ADR-0021).</li>
-<li>Hosted at <code>github.com/dragoscv/4eve-library</code>, verified on every change on Linux (x86-64 and
-  ARM64), Windows and macOS. Releases are built by CI from the tag, with <code>SHA256SUMS</code> and
-  build-provenance attestations; the documentation site has a download page in English and
-  Romanian (ADR-0022).</li>
+<li>Hosted at <code>github.com/dragoscv/4eve-library</code>, with workflows that verify every change on Linux
+  (x86-64 and ARM64), Windows and macOS, build each release from its tag with <code>SHA256SUMS</code> and
+  build-provenance attestations, and publish the documentation site with its download page in
+  English and Romanian (ADR-0022).</li>
+<li>GitHub Actions was not available to the project's account when 1.0.0 was published (a billing
+  lock), so the maintainer built 1.0.0's files from the tag: on Windows 11 (the Windows
+  command-line archive and installer, the Android package), in a Debian 12 container (the Linux
+  command-line archives, x86-64 and ARM64) and on Ubuntu 24.04 under WSL2 (the Linux desktop
+  packages). They are listed in <code>SHA256SUMS</code> and have no attestations, and there are no macOS
+  builds of 1.0.0; the documentation site is published from the <code>gh-pages</code> branch meanwhile.</li>
 <li>The desktop and mobile apps' identifier is <code>io.github.dragoscv.foureve</code>; settings saved by
   earlier desktop builds (<code>invalid.foureve.library</code>) are not carried over. The Android package is
   signed with the project's release key; desktop installers are not code-signed yet.</li>
@@ -3214,7 +3220,8 @@ only as <code>docs/COMPATIBILITY.md</code> allows.</p>
   <code>4eve-1.0.0-windows-x86_64.zip</code>, <code>4eve-1.0.0-linux-aarch64.tar.gz</code>) and carry <code>LICENSE</code>,
   <code>LICENSES/</code> and <code>REUSE.toml</code>.</li>
 <li><code>scripts/set-version.mjs</code> sets the version in every manifest; the release workflow uses it to
-  check the tag.</li>
+  check the tag. <code>scripts/release-notes.mjs</code> writes a release's text from this changelog and its
+  files; <code>site/build.mjs</code> builds the documentation site and its download pages.</li>
 <li>The dependency inventory check no longer depends on the platform it runs on: platform-specific
   optional packages keep the license recorded where they were installed.</li>
 </ul>

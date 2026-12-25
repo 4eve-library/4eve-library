@@ -2987,14 +2987,17 @@ format specification.</p>
 <p><strong>Status: 1.0.0, the first stable release.</strong> Milestones M0 (foundation), M1 (recovery first),
 M2 (public library), M3 (stewardship), M4 (federation) and M6 (optional intelligence: OCR and
 corrections, page comparison, knowledge graph, research assistant) are complete with test
-evidence. M5 (portability) and M7 (operational readiness) continue: iOS, physical phones and
-ARM64 boards are not tested yet, installers are not code-signed, and the project's update keys
-are not provisioned. <a href="../docs/STATUS/">docs/STATUS.md</a> says what was verified, how, and what is
-missing.</p>
+evidence. M5 (portability) and M7 (operational readiness) continue: macOS, iOS, physical phones
+and ARM64 boards are not tested yet, installers are not code-signed, and the project's update
+keys are not provisioned. <a href="../docs/STATUS/">docs/STATUS.md</a> says what was verified, how, and what
+is missing.</p>
 </blockquote>
 <h2 id="download">Download<a class="headerlink" href="#download" title="Permanent link">&para;</a></h2>
-<p>Every file is built by GitHub Actions from the tagged source, listed in <code>SHA256SUMS</code> and covered
-by a build-provenance attestation (<code>gh attestation verify &lt;file&gt; --repo dragoscv/4eve-library</code>).</p>
+<p>Release files are built from the tagged source and listed in <code>SHA256SUMS</code>; releases built by GitHub
+Actions also carry build-provenance attestations (<code>gh attestation verify &lt;file&gt; --repo
+dragoscv/4eve-library</code>). Version 1.0.0 was built by the maintainer while Actions was unavailable to
+the project: it has no attestations and no macOS builds yet (on a Mac, build from source,
+<a href="../docs/BUILD/">docs/BUILD.md</a>).</p>
 <table>
 <thead>
 <tr>
@@ -3005,7 +3008,7 @@ by a build-provenance attestation (<code>gh attestation verify &lt;file&gt; --re
 <tbody>
 <tr>
 <td>read and keep libraries on a computer</td>
-<td>the <strong>desktop app</strong>: Windows installer (<code>.exe</code>), macOS for Apple silicon (<code>.dmg</code>), Linux (<code>.AppImage</code>, <code>.deb</code>)</td>
+<td>the <strong>desktop app</strong>: Windows installer (<code>.exe</code>), Linux (<code>.AppImage</code>, <code>.deb</code>)</td>
 </tr>
 <tr>
 <td>read on a phone or tablet</td>
@@ -3013,14 +3016,14 @@ by a build-provenance attestation (<code>gh attestation verify &lt;file&gt; --re
 </tr>
 <tr>
 <td>run a library node, curate, verify or restore</td>
-<td>the <strong><code>4eve</code> command-line tool and node</strong> for Windows, macOS and Linux (x86-64 and ARM64), with the web app, the recovery tools and the guides</td>
+<td>the <strong><code>4eve</code> command-line tool and node</strong> for Windows and Linux (x86-64 and ARM64), with the web app, the recovery tools and the guides</td>
 </tr>
 </tbody>
 </table>
 <p><strong><a href="https://dragoscv.github.io/4eve-library/download/">Download page</a></strong> (direct links, checksums,
 first-start help; also <a href="https://dragoscv.github.io/4eve-library/ro/download/">in Romanian</a>) ·
 <a href="https://github.com/dragoscv/4eve-library/releases">all releases</a>. Installers are not code-signed
-yet, so Windows SmartScreen and macOS Gatekeeper ask before the first start.</p>
+yet, so Windows SmartScreen asks before the first start.</p>
 <p>From a downloaded archive, the demo library is two commands away:</p>
 <div class="highlight"><pre><span></span><code>./4eve<span class="w"> </span>demo<span class="w"> </span>--workdir<span class="w"> </span>demo<span class="w">                              </span><span class="c1"># .\4eve.exe on Windows</span>
 ./4eve<span class="w"> </span>serve<span class="w"> </span>--root<span class="w"> </span>demo/library<span class="w"> </span>--web<span class="w"> </span>web<span class="w">              </span><span class="c1"># then open http://127.0.0.1:8080/</span>
@@ -3219,27 +3222,27 @@ journeys use the installed Microsoft Edge; set <code>PW_CHANNEL=chromium</code> 
 <tbody>
 <tr>
 <td>Windows 11 x64</td>
-<td>built and tested (all evidence in <code>docs/STATUS.md</code>)</td>
+<td>built and tested (all evidence in <code>docs/STATUS.md</code>); the 1.0.0 archive and installer were smoke-tested</td>
 </tr>
 <tr>
 <td>Linux x86-64</td>
-<td>built and tested on Ubuntu 24.04 (WSL2): Rust test suite, README shell exercises, restore exercise; container image and systemd unit in <a href="../deploy/"><code>deploy/</code></a></td>
+<td>built and tested on Ubuntu 24.04 (WSL2): Rust test suite, README shell exercises, restore exercise; the 1.0.0 archive, built on Debian 12, needs glibc 2.34 and ran its demo on Debian 12 and Ubuntu 22.04; container image and systemd unit in <a href="../deploy/"><code>deploy/</code></a></td>
 </tr>
 <tr>
 <td>Linux ARM64 (for example Raspberry Pi 4B)</td>
-<td>container image cross-compiled and run under emulation only; real hardware not yet exercised</td>
+<td>the 1.0.0 archive and the container image are cross-compiled and were run under emulation only; real hardware not yet exercised</td>
 </tr>
 <tr>
 <td>macOS</td>
-<td>expected to work (no platform-specific code); not executed</td>
+<td>expected to work (no platform-specific code); not built or executed yet (the <code>verify</code> workflow covers it once GitHub Actions runs for the project)</td>
 </tr>
 <tr>
 <td>Desktop app (Tauri 2, <a href="../apps/desktop/"><code>apps/desktop</code></a>)</td>
-<td>built and tested through its real window on Windows 11 and on Ubuntu 24.04 (WSL2, Xvfb); NSIS installer for Windows (unsigned); macOS not built</td>
+<td>built and tested through its real window on Windows 11 and on Ubuntu 24.04 (WSL2, Xvfb); 1.0.0 ships a Windows installer and a Linux AppImage and <code>.deb</code> (glibc 2.39: Ubuntu 24.04, Debian 13 or later), not code-signed; macOS not built</td>
 </tr>
 <tr>
 <td>Mobile app (Expo, <a href="../apps/mobile/"><code>apps/mobile</code></a>)</td>
-<td>Android: built and tested through the real app on an Android 15 emulator; iOS not built; no physical device used</td>
+<td>Android: built and tested through the real app on an Android 15 emulator; the 1.0.0 APK (arm64-v8a, armeabi-v7a, x86_64) is signed with the project's key; iOS not built; no physical device used</td>
 </tr>
 </tbody>
 </table>
