@@ -231,12 +231,12 @@ journeys use the installed Microsoft Edge; set `PW_CHANNEL=chromium` after
 
 | Platform | State |
 | --- | --- |
-| Windows 11 x64 | built and tested (all evidence in `docs/STATUS.md`) |
-| Linux x86-64 | built and tested on Ubuntu 24.04 (WSL2): Rust test suite, README shell exercises, restore exercise; container image and systemd unit in [`deploy/`](deploy/README.md) |
-| Linux ARM64 (for example Raspberry Pi 4B) | container image cross-compiled and run under emulation only; real hardware not yet exercised |
-| macOS | expected to work (no platform-specific code); not executed |
-| Desktop app (Tauri 2, [`apps/desktop`](apps/desktop/README.md)) | built and tested through its real window on Windows 11 and on Ubuntu 24.04 (WSL2, Xvfb); NSIS installer for Windows (unsigned); macOS not built |
-| Mobile app (Expo, [`apps/mobile`](apps/mobile/README.md)) | Android: built and tested through the real app on an Android 15 emulator; iOS not built; no physical device used |
+| Windows 11 x64 | built and tested (all evidence in `docs/STATUS.md`); the 1.0.0 archive and installer were smoke-tested |
+| Linux x86-64 | built and tested on Ubuntu 24.04 (WSL2): Rust test suite, README shell exercises, restore exercise; the 1.0.0 archive, built on Debian 12, needs glibc 2.34 and ran its demo on Debian 12 and Ubuntu 22.04; container image and systemd unit in [`deploy/`](deploy/README.md) |
+| Linux ARM64 (for example Raspberry Pi 4B) | the 1.0.0 archive and the container image are cross-compiled and were run under emulation only; real hardware not yet exercised |
+| macOS | expected to work (no platform-specific code); not built or executed yet (the `verify` workflow covers it once GitHub Actions runs for the project) |
+| Desktop app (Tauri 2, [`apps/desktop`](apps/desktop/README.md)) | built and tested through its real window on Windows 11 and on Ubuntu 24.04 (WSL2, Xvfb); 1.0.0 ships a Windows installer and a Linux AppImage and `.deb` (glibc 2.39: Ubuntu 24.04, Debian 13 or later), not code-signed; macOS not built |
+| Mobile app (Expo, [`apps/mobile`](apps/mobile/README.md)) | Android: built and tested through the real app on an Android 15 emulator; the 1.0.0 APK (arm64-v8a, armeabi-v7a, x86_64) is signed with the project's key; iOS not built; no physical device used |
 
 ## Offline behavior and its limits
 

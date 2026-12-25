@@ -48,8 +48,8 @@ const V = String.raw`\d+\.\d+\.\d+`;
 export const KINDS = [
   { id: "desktop-windows", group: "desktop", os: "windows", re: new RegExp(`^4eve-desktop-${V}-windows-x86_64-setup\\.exe$`), label: { en: "Windows 10 and 11 (x64): installer", ro: "Windows 10 și 11 (x64): program de instalare" } },
   { id: "desktop-macos", group: "desktop", os: "macos", re: new RegExp(`^4eve-desktop-${V}-macos-aarch64\\.dmg$`), label: { en: "macOS 11 or later, Apple silicon: disk image", ro: "macOS 11 sau mai nou, Apple silicon: imagine de disc" } },
-  { id: "desktop-appimage", group: "desktop", os: "linux", re: new RegExp(`^4eve-desktop-${V}-linux-x86_64\\.AppImage$`), label: { en: "Linux x86-64: AppImage (most distributions)", ro: "Linux x86-64: AppImage (majoritatea distribuțiilor)" } },
-  { id: "desktop-deb", group: "desktop", os: "linux", re: new RegExp(`^4eve-desktop-${V}-linux-x86_64\\.deb$`), label: { en: "Debian 12, Ubuntu 22.04 or later (x86-64): package", ro: "Debian 12, Ubuntu 22.04 sau mai nou (x86-64): pachet" } },
+  { id: "desktop-appimage", group: "desktop", os: "linux", re: new RegExp(`^4eve-desktop-${V}-linux-x86_64\\.AppImage$`), label: { en: "Linux x86-64 with glibc 2.39 or later (such as Ubuntu 24.04 or Fedora 40): AppImage", ro: "Linux x86-64 cu glibc 2.39 sau mai nou (de exemplu Ubuntu 24.04 sau Fedora 40): AppImage" } },
+  { id: "desktop-deb", group: "desktop", os: "linux", re: new RegExp(`^4eve-desktop-${V}-linux-x86_64\\.deb$`), label: { en: "Ubuntu 24.04, Debian 13 or later (x86-64): package", ro: "Ubuntu 24.04, Debian 13 sau mai nou (x86-64): pachet" } },
   { id: "android", group: "android", os: "android", re: new RegExp(`^4eve-android-${V}\\.apk$`), label: { en: "Android 7.0 or later: APK", ro: "Android 7.0 sau mai nou: APK" } },
   { id: "cli-windows", group: "cli", os: "windows", re: new RegExp(`^4eve-${V}-windows-x86_64\\.zip$`), label: { en: "Windows x64", ro: "Windows x64" } },
   { id: "cli-macos-arm", group: "cli", os: "macos", re: new RegExp(`^4eve-${V}-macos-aarch64\\.tar\\.gz$`), label: { en: "macOS, Apple silicon", ro: "macOS, Apple silicon" } },
