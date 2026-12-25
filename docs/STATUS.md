@@ -186,6 +186,28 @@ Real hardware: one x86-64 machine (above). Linux runs in WSL2 on that machine; c
 | Mobile app, Android 15 (API 35, x86_64 image with 16 KB pages; emulator 37.2 with WHPX on the same machine) | `npm run typecheck` and `npm test` of `apps/mobile`; `expo prebuild` and a release APK for x86_64 (Gradle 9.4.1, Android Gradle plugin 9.2.1, NDK 27.1, CMake 3.31.6); the journeys through the real app (`tests/mobile.e2e.mjs`, adb and UI Automator) | clean; 8/8 tests; 20/20 checks |
 | Mobile app, iOS; physical phones and tablets | not built or tested (no Mac; no device was used) | — |
 
+### Release 1.0.0 (2026-12-25)
+
+Built by the maintainer from the tagged source, because GitHub Actions started no job for the
+account (a billing lock): every file is listed in `SHA256SUMS`, none has a build-provenance
+attestation, and there are no macOS builds. Each file below was checked as published.
+
+| File | Built | Checked | Result |
+| --- | --- | --- | --- |
+| `4eve-1.0.0-windows-x86_64.zip` | Windows 11, `scripts/release.mjs` (reproducible profile, SBOM check) | unpacked; `--version`; `demo`; `restore` from the damaged copies; the independent Python verifier on the result; `serve` with `probe --ready` and the home page | 1.0.0; restore complete; verifier VALID (3/3 objects); node ready; home page served |
+| `4eve-1.0.0-linux-x86_64.tar.gz` | binary in a `rust:1.100.1-bookworm` container (Debian 12), archive by `release.mjs` on Ubuntu 24.04 (WSL2) | newest glibc symbol `GLIBC_2.34`; the same checks in a clean `python:3.12-slim` container (Debian 12); `demo` also in `debian:12-slim` and `ubuntu:22.04` | all passed |
+| `4eve-1.0.0-linux-aarch64.tar.gz` | cross-compiled in the same container (`gcc-aarch64-linux-gnu`) | newest glibc symbol `GLIBC_2.34`; the same checks in `python:3.12-slim` for arm64 under QEMU emulation (`uname -m` aarch64) | all passed (emulated, not real hardware) |
+| `4eve-desktop-1.0.0-windows-x86_64-setup.exe` | Windows 11, Tauri CLI 2.13.1 (NSIS) | contents (app, `4eve.exe` 1.0.0 sidecar, web interface, recovery tools); publisher "4Eve Library", version 1.0.0; the 40 launcher journeys against the app unpacked from it (tauri-driver 2.2.0, Edge WebDriver 159.0.4402.78 for WebView2 159) | 40/40; not installed on the build machine |
+| `4eve-desktop-1.0.0-linux-x86_64.deb`, `.AppImage` | Ubuntu 24.04 (WSL2), Tauri CLI 2.13.1, the Linux x86-64 CLI as sidecar | `dpkg-deb --info` (package `4eve-library` 1.0.0, depends on `libwebkit2gtk-4.1-0` and `libgtk-3-0`); newest glibc symbol `GLIBC_2.39`; the 40 launcher journeys against the app extracted from the `.deb` (WebKitGTK 2.52.6 under Xvfb); the AppImage started and kept running under Xvfb | 40/40; AppImage started (its window was not driven) |
+| `4eve-android-1.0.0.apk` | Windows 11, Gradle with the release key (`plugins/release-signing.js`), arm64-v8a, armeabi-v7a, x86_64 | `apksigner verify`: APK Signature Scheme v2, certificate SHA-256 as in `apps/mobile/release-certificate.txt`; `aapt2`: `io.github.dragoscv.foureve`, versionCode 10000, minSdk 24, targetSdk 36; the 20 journeys with this file on the Android 15 emulator | 20/20 |
+| `4eve-library.cdx.json`, `4eve-desktop.cdx.json`, `4eve-mobile.cdx.json`, `SHA256SUMS` | `sbom/` at the tag; `SHA256SUMS` over every file | `sha256sum --check SHA256SUMS` | all OK |
+
+The release text says the same (`scripts/release-notes.mjs --built-locally`); the documentation site
+is published from the `gh-pages` branch until the `pages` workflow can run. Reproducibility: the
+Linux x86-64 binary, rebuilt from a fresh clone of the tagged source in a new container, is
+bit-for-bit identical to the published one (SHA-256
+`69efaa8d5978f308a0de807c233f6621bdee2ed822a453e5810e0cf8b24d5508`).
+
 ## Required scenarios
 
 | ID | State | Evidence or gap |

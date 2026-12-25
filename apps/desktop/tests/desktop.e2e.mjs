@@ -20,7 +20,8 @@ const desktop = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const repo = path.resolve(desktop, "..", "..");
 const exe = process.platform === "win32" ? ".exe" : "";
 const app = process.env.FOUR_EVE_DESKTOP_APP ?? path.join(desktop, "src-tauri", "target", "debug", `4eve-desktop${exe}`);
-const cli = path.join(desktop, "src-tauri", "target", "debug", `4eve${exe}`);
+// The app runs the CLI placed next to it (the sidecar), in a development build and in an installed one.
+const cli = path.join(path.dirname(app), `4eve${exe}`);
 const driver = process.env.TAURI_DRIVER ?? `tauri-driver${exe}`;
 const native = process.platform === "win32" ? process.env.MSEDGEDRIVER ?? "msedgedriver.exe" : process.env.WEBKIT_WEBDRIVER ?? "WebKitWebDriver";
 for (const [what, file] of [["the app", app], ["the CLI next to it", cli]]) {
