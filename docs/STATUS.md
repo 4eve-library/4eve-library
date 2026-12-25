@@ -3,7 +3,7 @@
 Updated: 2026-12-25. Environment: Windows 11 Pro 10.0.26300 x64, Intel Core i9-14900K
 (24 cores / 32 threads), 192 GB RAM, NVMe. Rust 1.100.1 (MSVC), Node 26.12.1, pnpm 12.3.4,
 Python 3.14.11 with `cryptography` 48.0.0, Microsoft Edge (Chromium) for browser tests.
-Version control: Git, hosted at <https://github.com/dragoscv/4eve-library> (ADR-0022). Licenses:
+Version control: Git, hosted at <https://github.com/4eve-library/4eve-library> (ADR-0022). Licenses:
 Apache-2.0 for code, CC BY 4.0 for documentation, CC0 for test data (ADR-0021).
 Release: 1.0.0 (2026-12-25), built by the maintainer because GitHub Actions started no job for the
 account (a billing lock); see "Release 1.0.0" below. No workflow has run yet.

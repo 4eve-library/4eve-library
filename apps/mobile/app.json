@@ -6,6 +6,16 @@
     "orientation": "default",
     "userInterfaceStyle": "automatic",
     "icon": "./assets/icon.png",
+    "ios": {
+      "bundleIdentifier": "io.github.dragoscv.foureve",
+      "buildNumber": "10000",
+      "supportsTablet": true,
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSAppTransportSecurity": { "NSAllowsLocalNetworking": true },
+        "NSLocalNetworkUsageDescription": "4Eve Library connects to the library address you enter, which may be on your local network."
+      }
+    },
     "android": {
       "package": "io.github.dragoscv.foureve",
       "versionCode": 10000,

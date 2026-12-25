@@ -61,7 +61,7 @@ they must never touch a real collection.
 
 ## Documentation site
 
-The site at <https://dragoscv.github.io/4eve-library/> is built from the repository's Markdown:
+The site at <https://4eve-library.github.io/4eve-library/> is built from the repository's Markdown:
 pages keep their paths, and `site/mkdocs.yml` lists them. A new guide needs a line in its `nav`.
 To build and check it locally (`scripts/verify.mjs` does the same when MkDocs is installed):
 

@@ -1585,6 +1585,8 @@
   "mobile.settings.title": "Settings",
   "mobile.settings.language": "Language",
   "mobile.settings.privacy": "This app keeps the library address, your language and the editions you save on this device only. It sends no analytics and has no account.",
+  "mobile.settings.privacyPolicy": "Privacy policy",
+  "mobile.settings.opensBrowser": "Opens in your browser.",
   "mobile.settings.recovery": "Without this app: every copy of a library contains a plain-text recovery guide and an independent verifier.",
   "graph.title": "Connections",
   "graph.intro": "How the works, editions, people, institutions, subjects and quoted statements of this catalog connect, and how each connection was made. Connections the software inferred are leads to check, not facts.",

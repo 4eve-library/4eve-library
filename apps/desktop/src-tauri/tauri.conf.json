@@ -37,7 +37,7 @@
     },
     "category": "Education",
     "publisher": "4Eve Library",
-    "homepage": "https://dragoscv.github.io/4eve-library/",
+    "homepage": "https://4eve-library.github.io/4eve-library/",
     "shortDescription": "Read and preserve a 4Eve library from folders and removable media.",
     "longDescription": "Opens 4Eve libraries kept in folders on this computer or on removable media, checks copies against a trusted reference obtained separately, and reads them offline through the local library node.",
     "copyright": "Copyright 2026 Dragos Catalin and the 4Eve Library contributors. Apache License 2.0."

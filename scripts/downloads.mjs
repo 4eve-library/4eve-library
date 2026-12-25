@@ -5,7 +5,7 @@
 // Names are made by .github/workflows/release.yml (desktop and Android) and scripts/release.mjs
 // (command-line archives, named after the update client's platforms).
 
-export const REPOSITORY = "dragoscv/4eve-library";
+export const REPOSITORY = "4eve-library/4eve-library";
 
 /** Groups in the order they are shown. */
 export const GROUPS = [
@@ -48,14 +48,15 @@ const V = String.raw`\d+\.\d+\.\d+`;
 export const KINDS = [
   { id: "desktop-windows", group: "desktop", os: "windows", re: new RegExp(`^4eve-desktop-${V}-windows-x86_64-setup\\.exe$`), label: { en: "Windows 10 and 11 (x64): installer", ro: "Windows 10 și 11 (x64): program de instalare" } },
   { id: "desktop-macos", group: "desktop", os: "macos", re: new RegExp(`^4eve-desktop-${V}-macos-aarch64\\.dmg$`), label: { en: "macOS 11 or later, Apple silicon: disk image", ro: "macOS 11 sau mai nou, Apple silicon: imagine de disc" } },
-  { id: "desktop-appimage", group: "desktop", os: "linux", re: new RegExp(`^4eve-desktop-${V}-linux-x86_64\\.AppImage$`), label: { en: "Linux x86-64 with glibc 2.39 or later (such as Ubuntu 24.04 or Fedora 40): AppImage", ro: "Linux x86-64 cu glibc 2.39 sau mai nou (de exemplu Ubuntu 24.04 sau Fedora 40): AppImage" } },
-  { id: "desktop-deb", group: "desktop", os: "linux", re: new RegExp(`^4eve-desktop-${V}-linux-x86_64\\.deb$`), label: { en: "Ubuntu 24.04, Debian 13 or later (x86-64): package", ro: "Ubuntu 24.04, Debian 13 sau mai nou (x86-64): pachet" } },
+  { id: "desktop-appimage", group: "desktop", os: "linux", re: new RegExp(`^4eve-desktop-${V}-linux-x86_64\\.AppImage$`), label: { en: "Linux x86-64 with glibc 2.35 or later (such as Ubuntu 22.04, Debian 12 or Fedora 36): AppImage", ro: "Linux x86-64 cu glibc 2.35 sau mai nou (de exemplu Ubuntu 22.04, Debian 12 sau Fedora 36): AppImage" } },
+  { id: "desktop-deb", group: "desktop", os: "linux", re: new RegExp(`^4eve-desktop-${V}-linux-x86_64\\.deb$`), label: { en: "Ubuntu 22.04, Debian 12 or later (x86-64): package", ro: "Ubuntu 22.04, Debian 12 sau mai nou (x86-64): pachet" } },
   { id: "android", group: "android", os: "android", re: new RegExp(`^4eve-android-${V}\\.apk$`), label: { en: "Android 7.0 or later: APK", ro: "Android 7.0 sau mai nou: APK" } },
+  { id: "android-bundle", group: "android", os: "android", re: new RegExp(`^4eve-android-${V}\\.aab$`), label: { en: "Android App Bundle: for app stores, not installed directly", ro: "Android App Bundle: pentru magazinele de aplicații, nu se instalează direct" } },
   { id: "cli-windows", group: "cli", os: "windows", re: new RegExp(`^4eve-${V}-windows-x86_64\\.zip$`), label: { en: "Windows x64", ro: "Windows x64" } },
   { id: "cli-macos-arm", group: "cli", os: "macos", re: new RegExp(`^4eve-${V}-macos-aarch64\\.tar\\.gz$`), label: { en: "macOS, Apple silicon", ro: "macOS, Apple silicon" } },
   { id: "cli-macos-intel", group: "cli", os: "macos", re: new RegExp(`^4eve-${V}-macos-x86_64\\.tar\\.gz$`), label: { en: "macOS, Intel", ro: "macOS, Intel" } },
-  { id: "cli-linux-x64", group: "cli", os: "linux", re: new RegExp(`^4eve-${V}-linux-x86_64\\.tar\\.gz$`), label: { en: "Linux x86-64 (glibc 2.34 or later, such as Ubuntu 22.04 or Debian 12)", ro: "Linux x86-64 (glibc 2.34 sau mai nou, de exemplu Ubuntu 22.04 sau Debian 12)" } },
-  { id: "cli-linux-arm", group: "cli", os: "linux", re: new RegExp(`^4eve-${V}-linux-aarch64\\.tar\\.gz$`), label: { en: "Linux ARM64 (glibc 2.34 or later, such as a 64-bit Raspberry Pi OS)", ro: "Linux ARM64 (glibc 2.34 sau mai nou, de exemplu Raspberry Pi OS pe 64 de biți)" } },
+  { id: "cli-linux-x64", group: "cli", os: "linux", re: new RegExp(`^4eve-${V}-linux-x86_64\\.tar\\.gz$`), label: { en: "Linux x86-64 (glibc 2.35 or later, such as Ubuntu 22.04 or Debian 12)", ro: "Linux x86-64 (glibc 2.35 sau mai nou, de exemplu Ubuntu 22.04 sau Debian 12)" } },
+  { id: "cli-linux-arm", group: "cli", os: "linux", re: new RegExp(`^4eve-${V}-linux-aarch64\\.tar\\.gz$`), label: { en: "Linux ARM64 (glibc 2.35 or later, such as a 64-bit Raspberry Pi OS 12)", ro: "Linux ARM64 (glibc 2.35 sau mai nou, de exemplu Raspberry Pi OS 12 pe 64 de biți)" } },
   { id: "sums", group: "verify", re: /^SHA256SUMS$/, label: { en: "SHA-256 of every file", ro: "SHA-256 pentru fiecare fișier" } },
   { id: "sbom", group: "verify", re: /^4eve-[a-z]+\.cdx\.json$/, label: { en: "bill of materials (CycloneDX)", ro: "listă de componente (CycloneDX)" } },
 ];

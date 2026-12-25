@@ -1,0 +1,68 @@
+name: ios
+
+# The mobile app on iOS (apps/mobile): builds it for the simulator with Xcode 26 (what the App Store
+# requires), starts it and checks that it keeps running, and keeps a screenshot of its first screen.
+# Publishing needs an Apple developer account (docs/STORES.md). No secrets are used.
+on:
+  push:
+    branches: [main]
+    paths: ["apps/mobile/**", "packages/i18n/**", "packages/contracts/**", ".github/workflows/ios.yml"]
+  pull_request:
+    paths: ["apps/mobile/**", "packages/i18n/**", "packages/contracts/**", ".github/workflows/ios.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  simulator:
+    runs-on: macos-26
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+        working-directory: apps/mobile
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          package-manager-cache: false
+      - name: Dependencies (the app's own npm lockfile)
+        run: npm ci
+      - name: Native project (expo prebuild, CocoaPods)
+        run: npx expo prebuild --platform ios --clean
+      - name: Build for the simulator (Release, unsigned)
+        run: |
+          xcodebuild -version
+          WORKSPACE="$(ls -d ios/*.xcworkspace)"
+          SCHEME="$(basename "$WORKSPACE" .xcworkspace)"
+          xcodebuild -quiet -workspace "$WORKSPACE" -scheme "$SCHEME" -configuration Release -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/build" CODE_SIGNING_ALLOWED=NO build
+          APP="$(ls -d "$RUNNER_TEMP"/build/Build/Products/Release-iphonesimulator/*.app)"
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' -c 'Print :CFBundleShortVersionString' -c 'Print :CFBundleVersion' "$APP/Info.plist"
+          echo "APP=$APP" >> "$GITHUB_ENV"
+      - name: Start in the simulator
+        run: |
+          DEVICE="$(xcrun simctl list devices available -j | node -e '
+            const runtimes = JSON.parse(require("fs").readFileSync(0, "utf8")).devices;
+            const phones = Object.keys(runtimes).filter((r) => /iOS/.test(r)).sort((a, b) => b.localeCompare(a, undefined, { numeric: true }))
+              .flatMap((r) => runtimes[r]).filter((d) => /^iPhone/.test(d.name));
+            console.log(phones[0].udid);')"
+          xcrun simctl boot "$DEVICE"
+          xcrun simctl bootstatus "$DEVICE" -b
+          xcrun simctl install "$DEVICE" "$APP"
+          xcrun simctl launch "$DEVICE" io.github.dragoscv.foureve
+          sleep 20
+          xcrun simctl spawn "$DEVICE" launchctl list | grep 'UIKitApplication:io.github.dragoscv.foureve' || { echo "::error::the app is not running 20 s after it started"; exit 1; }
+          xcrun simctl io "$DEVICE" screenshot "$RUNNER_TEMP/ios-first-screen.png"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: ios-simulator
+          path: ${{ runner.temp }}/ios-first-screen.png
+          if-no-files-found: ignore

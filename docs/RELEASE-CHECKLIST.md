@@ -43,7 +43,7 @@ not published if a step fails; write down any exception in the release notes.
    and compare the binaries' SHA-256. Record the result per platform; investigate any difference
    before publishing.
 9. **Smoke test each archive** on a clean machine or container: check it
-   (`gh attestation verify <file> --repo dragoscv/4eve-library` and `sha256sum -c SHA256SUMS`),
+   (`gh attestation verify <file> --repo 4eve-library/4eve-library` and `sha256sum -c SHA256SUMS`),
    unpack, `4eve --version`,
    `4eve demo --workdir <new dir>`, `python recovery/four_eve_recovery.py vectors <vectors>`
    (or `verify` of the demo's restored copy), `4eve serve` and `4eve probe`. The container image:

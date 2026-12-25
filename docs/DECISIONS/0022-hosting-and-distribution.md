@@ -11,9 +11,11 @@ recovery tools work without it.
 
 **Decision.**
 
-1. **Repository and history.** Git, hosted at `github.com/dragoscv/4eve-library` (public), default
-   branch `main`. Releases are annotated tags `vX.Y.Z` following Semantic Versioning; `1.0.0` is
-   the first stable release (`docs/COMPATIBILITY.md`).
+1. **Repository and history.** Git, hosted at `github.com/4eve-library/4eve-library` (public; the
+   project's organization since 2026-12-25, first under the maintainer's account at
+   `github.com/dragoscv/4eve-library`, whose addresses redirect), default branch `main`. Releases
+   are annotated tags `vX.Y.Z` following Semantic Versioning; `1.0.0` is the first stable release
+   (`docs/COMPATIBILITY.md`).
 2. **Continuous verification.** `.github/workflows/verify.yml` runs `node scripts/verify.mjs` on
    Linux x86-64, Linux ARM64, Windows and macOS for every push and pull request; what a runner
    cannot run is reported as not run, never as passed.
@@ -24,8 +26,10 @@ recovery tools work without it.
    (Sigstore, verifiable with `gh attestation verify`). A dry run builds everything without
    publishing (`workflow_dispatch`).
 4. **Identifier.** The desktop and mobile apps use `io.github.dragoscv.foureve`, derived from the
-   project's GitHub Pages domain `dragoscv.github.io`. It is a name, not an address: it stays the
-   same if the project moves.
+   project's first GitHub Pages domain `dragoscv.github.io`. It is a name, not an address: it stays the
+   same if the project moves, and it did not change when the repository moved to the organization
+   (`4eve-library.github.io` gives no valid identifier: a segment may not start with a digit). App
+   stores make it permanent from the first upload.
 5. **Signing.** The Android package is signed with a release key held by the owner (a copy is a
    repository secret used only by the release workflow); losing it means users must reinstall.
    Windows and macOS installers are not code-signed (no certificates; macOS builds are ad-hoc
@@ -33,7 +37,7 @@ recovery tools work without it.
    provisioned until its root key holders are chosen; releases are verified by checksum and
    provenance meanwhile.
 6. **Documentation site.** `.github/workflows/pages.yml` publishes the guides, the specification and
-   a download page (English and Romanian) at `https://dragoscv.github.io/4eve-library/`, built
+   a download page (English and Romanian) at `https://4eve-library.github.io/4eve-library/`, built
    from the repository's Markdown, with no third-party requests (fonts and scripts are served by
    the site itself).
 7. **Contacts.** Security reports go through GitHub's private vulnerability reporting; conduct
@@ -53,3 +57,10 @@ archives; Ubuntu 24.04 under WSL2 for the Linux desktop packages); they are list
 without attestations or macOS builds, and the site is published from the `gh-pages` branch, whose
 Pages builds still ran. Once Actions runs, the workflows apply unchanged: Pages returns to the
 `pages` workflow (`build_type=workflow`) and the next release is built by CI.
+
+**Update (2026-12-25, organization).** The repository moved to the `4eve-library` organization,
+where GitHub Actions runs (the billing lock was on the maintainer's personal account). Repository
+and release addresses redirect from the old location; the site moved to
+`https://4eve-library.github.io/4eve-library/` (GitHub does not redirect Pages addresses, so the
+old site address no longer answers). Secrets, private vulnerability reporting and topics moved
+with the repository.

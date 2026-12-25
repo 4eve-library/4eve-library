@@ -1,6 +1,6 @@
 name: pages
 
-# The documentation site and download page, https://dragoscv.github.io/4eve-library/ (ADR-0022), built
+# The documentation site and download page, https://4eve-library.github.io/4eve-library/ (ADR-0022), built
 # by site/build.mjs from the repository's Markdown and the latest release. The release workflow starts
 # it after publishing, so the download page follows each new version.
 on:

@@ -39,7 +39,11 @@ const write = (sitePath, text) => {
 // --- Pages from the repository ----------------------------------------------------------------
 const config = readFileSync(path.join(root, "site", "mkdocs.yml"), "utf8").replace(/\r\n/g, "\n");
 const nav = config.slice(config.indexOf("\nnav:\n"));
-const generated = new Set(["index.md", "download.md", "ro/index.md", "ro/download.md"]);
+const listPages = (dir, prefix = "") =>
+  readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? listPages(path.join(dir, e.name), `${prefix}${e.name}/`) : e.name.endsWith(".md") ? [`${prefix}${e.name}`] : []));
+/** Pages written for the site itself (site/pages): the home pages and the apps' privacy policy. */
+const ownPages = listPages(path.join(root, "site", "pages"));
+const generated = new Set(["download.md", "ro/download.md", ...ownPages]);
 const sitePaths = [...nav.matchAll(/^\s*-\s+(?:[^:\n]+:\s+)?([\w./-]+\.md)\s*$/gm)].map((m) => m[1]);
 /** Repository path → site path of every page copied from the repository. */
 const pages = new Map(sitePaths.filter((p) => !generated.has(p)).map((p) => [p === "get-started.md" ? "README.md" : p, p]));
@@ -333,7 +337,7 @@ for (const [lang, sitePath] of [
 ]) {
   write(sitePath, downloadPage(lang));
 }
-for (const sitePath of ["index.md", "ro/index.md"]) {
+for (const sitePath of ownPages) {
   write(sitePath, readFileSync(path.join(root, "site", "pages", sitePath), "utf8").replace(/\r\n/g, "\n").replaceAll("{{version}}", version ?? ""));
 }
 

@@ -3,7 +3,7 @@
 import type { ArtifactView, CatalogInfo, EditionHit, EditionResponse } from "@4eve/contracts";
 import { StatusBar } from "expo-status-bar";
 import { type ReactNode, useCallback, useEffect, useMemo, useState } from "react";
-import { ActivityIndicator, BackHandler, FlatList, Pressable, ScrollView, StyleSheet, Text, TextInput, View, useColorScheme } from "react-native";
+import { ActivityIndicator, BackHandler, FlatList, Linking, Pressable, ScrollView, StyleSheet, Text, TextInput, View, useColorScheme } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import en from "../../packages/i18n/messages/en.json";
 import ro from "../../packages/i18n/messages/ro.json";
@@ -19,6 +19,11 @@ const shelf = new Shelf(disk, sha256Hex);
 const MESSAGES: Record<Language, Messages> = { en: en as Messages, ro: ro as Messages };
 const PREFS = "prefs.json";
 const TEXT_TYPES = /^text\/(plain|markdown)\b/;
+// The apps' privacy policy (site/pages/privacy.md), which app stores ask the app to link to.
+const PRIVACY_POLICY: Record<Language, string> = {
+  en: "https://4eve-library.github.io/4eve-library/privacy/",
+  ro: "https://4eve-library.github.io/4eve-library/ro/privacy/",
+};
 
 type Screen =
   | { name: "connect" }
@@ -559,6 +564,16 @@ function SettingsScreen({ t, language, styles, onLanguage }: Common & { onLangua
         <Button styles={styles} label="Română" onPress={() => onLanguage("ro")} testID="language-ro" selected={language === "ro"} />
       </View>
       <Text style={styles.help}>{t("mobile.settings.privacy")}</Text>
+      <Pressable
+        accessibilityRole="link"
+        accessibilityLabel={t("mobile.settings.privacyPolicy")}
+        accessibilityHint={t("mobile.settings.opensBrowser")}
+        onPress={() => void Linking.openURL(PRIVACY_POLICY[language])}
+        testID="privacy-policy"
+        style={({ pressed }) => [styles.link, pressed && styles.dim]}
+      >
+        <Text style={styles.linkText}>{t("mobile.settings.privacyPolicy")}</Text>
+      </Pressable>
       <Text style={styles.help}>{t("mobile.settings.recovery")}</Text>
     </ScrollView>
   );
@@ -585,6 +600,8 @@ function makeStyles(c: Theme) {
     selected: { borderWidth: 3 },
     dim: { opacity: 0.6 },
     buttonText: { color: c.accent, fontSize: 16, fontWeight: "600", textAlign: "center" },
+    link: { minHeight: 48, justifyContent: "center", alignSelf: "flex-start" },
+    linkText: { color: c.accent, fontSize: 16, fontWeight: "600", textDecorationLine: "underline" },
     primaryText: { color: c.accentInk },
     actions: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
     card: { padding: 12, gap: 6, borderRadius: 10, borderWidth: 1, borderColor: c.line, backgroundColor: c.surface, marginBottom: 8 },

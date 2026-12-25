@@ -3,7 +3,7 @@
 ## Reporting a vulnerability
 
 Report vulnerabilities privately through GitHub's private vulnerability reporting:
-<https://github.com/dragoscv/4eve-library/security/advisories/new>. Do not open a public issue.
+<https://github.com/4eve-library/4eve-library/security/advisories/new>. Do not open a public issue.
 Include the affected version or commit, steps to reproduce, and the impact. Do not include real
 personal data or real collection material.
 
@@ -54,9 +54,9 @@ keys separate from collection keys: a k-of-n root held offline, rotation that in
 follow, rollback and freeze protection, staged rollout, trusted rollback and retraction
 (`docs/OPERATOR.md`, application updates). The project's own update root keys are not
 provisioned yet (owner decision), so there is no automatic update channel. Releases are published
-on GitHub (<https://github.com/dragoscv/4eve-library/releases>), built by the release workflow
+on GitHub (<https://github.com/4eve-library/4eve-library/releases>), built by the release workflow
 from the tagged source, with `SHA256SUMS` and build-provenance attestations: check a download
-with `gh attestation verify <file> --repo dragoscv/4eve-library` and its checksum before
+with `gh attestation verify <file> --repo 4eve-library/4eve-library` and its checksum before
 deploying, or build from a verified source checkout and run `node scripts/verify.mjs`.
 
 ## Dependencies

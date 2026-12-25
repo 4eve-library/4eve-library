@@ -1664,6 +1664,8 @@
   "mobile.settings.title": "Setări",
   "mobile.settings.language": "Limba",
   "mobile.settings.privacy": "Aplicația păstrează adresa bibliotecii, limba aleasă și edițiile pe care le salvezi doar pe acest dispozitiv. Nu trimite date de analiză și nu are conturi.",
+  "mobile.settings.privacyPolicy": "Politica de confidențialitate",
+  "mobile.settings.opensBrowser": "Se deschide în browser.",
   "mobile.settings.recovery": "Fără această aplicație: fiecare copie a unei biblioteci conține un ghid de recuperare în text simplu și un verificator independent.",
   "graph.title": "Legături",
   "graph.intro": "Cum se leagă operele, edițiile, persoanele, instituțiile, subiectele și afirmațiile citate din acest catalog și cum a fost stabilită fiecare legătură. Legăturile deduse de program sunt piste de verificat, nu fapte.",

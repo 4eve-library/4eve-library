@@ -4,7 +4,8 @@
 //   node scripts/set-version.mjs 1.2.3           set it everywhere and refresh both Cargo.lock files
 //   node scripts/set-version.mjs --check 1.2.3   exit 1, listing each file that differs (release workflow)
 //
-// The Android versionCode is MAJOR*10000 + MINOR*100 + PATCH, so MINOR and PATCH stay below 100.
+// The Android versionCode (and the iOS buildNumber, the same number) is MAJOR*10000 + MINOR*100 + PATCH,
+// so MINOR and PATCH stay below 100.
 import { spawnSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -92,9 +93,12 @@ const files = [
   [
     "apps/mobile/app.json",
     json(
-      (d) => (d.expo.android.versionCode === versionCode ? d.expo.version : `${d.expo.version} (versionCode ${d.expo.android.versionCode})`),
-      (d) => ((d.expo.version = version), (d.expo.android.versionCode = versionCode)),
-      (text) => member("versionCode", versionCode)(member("version", version)(text)),
+      (d) =>
+        d.expo.android.versionCode === versionCode && d.expo.ios.buildNumber === String(versionCode)
+          ? d.expo.version
+          : `${d.expo.version} (versionCode ${d.expo.android.versionCode}, buildNumber ${d.expo.ios.buildNumber})`,
+      (d) => ((d.expo.version = version), (d.expo.android.versionCode = versionCode), (d.expo.ios.buildNumber = String(versionCode))),
+      (text) => member("buildNumber", String(versionCode))(member("versionCode", versionCode)(member("version", version)(text))),
     ),
   ],
   [

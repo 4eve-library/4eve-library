@@ -7,7 +7,7 @@ edition = "2024"
 rust-version = "1.85"
 # Apache-2.0, like the rest of the code (REUSE.toml, docs/LICENSING.md).
 license = "Apache-2.0"
-repository = "https://github.com/dragoscv/4eve-library"
+repository = "https://github.com/4eve-library/4eve-library"
 publish = false
 
 # A workspace of its own: the desktop shell needs the platform's web view (WebView2, WebKitGTK),

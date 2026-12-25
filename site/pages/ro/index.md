@@ -113,5 +113,5 @@ alege *Română* din antet, iar alegerea este reținută pe acel dispozitiv.
 Aceasta este versiunea {{version}}. Ce a fost verificat, pe ce platforme și cum, precum și ce lipsește
 încă, se află în [Stadiu și dovezi](../docs/STATUS.md) (în engleză). Documentația completă este în
 engleză. Întrebările și problemele se raportează pe
-[GitHub](https://github.com/dragoscv/4eve-library/issues); problemele de securitate,
+[GitHub](https://github.com/4eve-library/4eve-library/issues); problemele de securitate,
 [în privat](../SECURITY.md).

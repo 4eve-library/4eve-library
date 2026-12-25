@@ -10,7 +10,7 @@
 // ANDROID_HOME, JAVA_HOME and ANDROID_SERIAL (an emulator) enable the mobile app's build and journeys;
 // on Windows, FOUR_EVE_ANDROID_CMAKE_DIR names a CMake whose Ninja handles long paths (apps/mobile/README.md).
 import { spawnSync } from "node:child_process";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -22,7 +22,20 @@ const web = path.join(root, "apps", "web");
 const onPath = (file) => (process.env.PATH ?? "").split(path.delimiter).some((dir) => dir && existsSync(path.join(dir, file)));
 // On Windows pnpm is an npm shim (pnpm.cmd) or, installed on its own, a native pnpm.exe.
 const pnpm = process.platform === "win32" ? (onPath("pnpm.cmd") ? "pnpm.cmd" : "pnpm.exe") : "pnpm";
-const npx = process.platform === "win32" ? "npx.cmd" : "npx";
+/**
+ * A command-line tool of the web app, run by Node itself rather than through npx: npm 11.21 runs a
+ * binary hoisted to the workspace root from the wrong folder (it looked for apps/typescript/bin/tsc).
+ */
+function webTool(pkg, name) {
+  for (let dir = web; ; dir = path.dirname(dir)) {
+    const manifest = path.join(dir, "node_modules", pkg, "package.json");
+    if (existsSync(manifest)) {
+      const { bin } = JSON.parse(readFileSync(manifest, "utf8"));
+      return path.join(path.dirname(manifest), typeof bin === "string" ? bin : bin[name]);
+    }
+    if (path.dirname(dir) === dir) return `${pkg} is not installed (run pnpm install)`;
+  }
+}
 // Independent validators for BagIt, OCFL and PREMIS live in their own environment:
 //   python -m venv target/interop/venv && target/interop/venv/<bin>/pip install -r tools/interop/requirements.txt
 const interopPython = process.env.INTEROP_PYTHON ?? path.join(root, "target", "interop", "venv", process.platform === "win32" ? "Scripts/python.exe" : "bin/python");
@@ -67,13 +80,13 @@ const steps = [
   { name: "rust: integration tests (recovery fixture, stewardship, cases, signing, updates, conformance, node API, search, curation, import adapters, policy, curator workspace, federation drills, archival packages, research assistant)", cmd: [cargo, "test", "--workspace", "--tests"], fast: false },
   { name: "AI-free installation: CLI built and tested without the optional intelligence feature (mandatory release test)", cmd: ["node", "scripts/ai-free.mjs"], fast: false },
   { name: "independent verifier: public test vectors", cmd: [python, "tools/recovery/four_eve_recovery.py", "vectors", "spec/test-vectors/v1"], fast: true },
-  { name: "web: types", cmd: [npx, "tsc", "--noEmit", "-p", "."], cwd: web, fast: true },
-  { name: "web: lint", cmd: [npx, "eslint", "."], cwd: web, fast: true },
-  { name: "web: unit tests", cmd: [npx, "vitest", "run"], cwd: web, fast: true },
+  { name: "web: types", cmd: ["node", webTool("typescript", "tsc"), "--noEmit", "-p", "."], cwd: web, fast: true },
+  { name: "web: lint", cmd: ["node", webTool("eslint", "eslint"), "."], cwd: web, fast: true },
+  { name: "web: unit tests", cmd: ["node", webTool("vitest", "vitest"), "run"], cwd: web, fast: true },
   { name: "web: static build and precache manifest", cmd: [pnpm, "build"], cwd: web, fast: false },
   { name: "rust: build the CLI used by browser journeys", cmd: [cargo, "build", "-p", "four_eve_cli"], fast: false },
   { name: "contracts: documents emitted by the CLI (public identity, proposals, offline signatures, delegated bundle, update keys and targets, node cards, contact lists, inventories)", cmd: ["node", "packages/contracts/scripts/emitted.mjs"], fast: false },
-  { name: "web: browser journeys (Playwright, real browser)", cmd: [npx, "playwright", "test", "--reporter=line"], cwd: web, fast: false },
+  { name: "web: browser journeys (Playwright, real browser)", cmd: ["node", webTool("@playwright/test", "playwright"), "test", "--reporter=line"], cwd: web, fast: false },
   { name: "desktop: formatting", cmd: [cargo, "fmt", "--manifest-path", desktopManifest, "--all", "--", "--check"], fast: true },
   { name: "desktop: put the CLI sidecar and the web interface in place", cmd: ["node", "apps/desktop/scripts/prepare.mjs", "--cli", cli], fast: false, unavailable: webview },
   { name: "desktop: clippy (warnings are errors)", cmd: [cargo, "clippy", "--manifest-path", desktopManifest, "--all-targets", "--", "-D", "warnings"], fast: false, unavailable: webview },

@@ -8,18 +8,18 @@
 <p align="center"><em>Read today. Preserve for tomorrow.</em></p>
 
 <p align="center">
-  <a href="https://github.com/dragoscv/4eve-library/releases/latest"><img alt="latest release" src="https://img.shields.io/github/v/release/dragoscv/4eve-library?color=0b5a5b&amp;label=release"></a>
+  <a href="https://github.com/4eve-library/4eve-library/releases/latest"><img alt="latest release" src="https://img.shields.io/github/v/release/4eve-library/4eve-library?color=0b5a5b&amp;label=release"></a>
   <a href="LICENSE"><img alt="code license: Apache-2.0" src="https://img.shields.io/badge/code-Apache--2.0-0b5a5b"></a>
   <a href="docs/LICENSING.md"><img alt="docs license: CC BY 4.0" src="https://img.shields.io/badge/docs-CC%20BY%204.0-b7791f"></a>
 </p>
 
 <p align="center">
-  <a href="https://dragoscv.github.io/4eve-library/download/"><strong>Download</strong></a> ·
-  <a href="https://dragoscv.github.io/4eve-library/">Documentation site</a> ·
+  <a href="https://4eve-library.github.io/4eve-library/download/"><strong>Download</strong></a> ·
+  <a href="https://4eve-library.github.io/4eve-library/">Documentation site</a> ·
   <a href="docs/READER.md">Reader guide</a> ·
   <a href="docs/RECOVERY.md">Recovery</a> ·
   <a href="spec/README.md">Specification</a> ·
-  <a href="https://dragoscv.github.io/4eve-library/ro/">Română</a>
+  <a href="https://4eve-library.github.io/4eve-library/ro/">Română</a>
 </p>
 <!-- /site:skip -->
 
@@ -46,7 +46,7 @@ format specification.
 
 Release files are built from the tagged source and listed in `SHA256SUMS`; releases built by GitHub
 Actions also carry build-provenance attestations (`gh attestation verify <file> --repo
-dragoscv/4eve-library`). Version 1.0.0 was built by the maintainer while Actions was unavailable to
+4eve-library/4eve-library`). Version 1.0.0 was built by the maintainer while Actions was unavailable to
 the project: it has no attestations and no macOS builds yet (on a Mac, build from source,
 [docs/BUILD.md](docs/BUILD.md)).
 
@@ -56,9 +56,9 @@ the project: it has no attestations and no macOS builds yet (on a Mac, build fro
 | read on a phone or tablet | the **Android app** (`.apk`, signed with the project's key) |
 | run a library node, curate, verify or restore | the **`4eve` command-line tool and node** for Windows and Linux (x86-64 and ARM64), with the web app, the recovery tools and the guides |
 
-**[Download page](https://dragoscv.github.io/4eve-library/download/)** (direct links, checksums,
-first-start help; also [in Romanian](https://dragoscv.github.io/4eve-library/ro/download/)) ·
-[all releases](https://github.com/dragoscv/4eve-library/releases). Installers are not code-signed
+**[Download page](https://4eve-library.github.io/4eve-library/download/)** (direct links, checksums,
+first-start help; also [in Romanian](https://4eve-library.github.io/4eve-library/ro/download/)) ·
+[all releases](https://github.com/4eve-library/4eve-library/releases). Installers are not code-signed
 yet, so Windows SmartScreen asks before the first start.
 
 From a downloaded archive, the demo library is two commands away:
@@ -286,7 +286,7 @@ journeys use the installed Microsoft Edge; set `PW_CHANNEL=chromium` after
 * [Contributing](CONTRIBUTING.md), [code of conduct](CODE_OF_CONDUCT.md), [changelog](CHANGELOG.md),
   [release checklist](docs/RELEASE-CHECKLIST.md), [compatibility](docs/COMPATIBILITY.md)
 * Specification: [spec/README.md](spec/README.md)
-* Everything above, searchable: <https://dragoscv.github.io/4eve-library/>
+* Everything above, searchable: <https://4eve-library.github.io/4eve-library/>
 
 ## License
 

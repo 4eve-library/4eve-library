@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
   - name: Report a security vulnerability
-    url: https://github.com/dragoscv/4eve-library/security/advisories/new
+    url: https://github.com/4eve-library/4eve-library/security/advisories/new
     about: Private report to the maintainers. Never open a public issue for a vulnerability.
   - name: Documentation and downloads
-    url: https://dragoscv.github.io/4eve-library/
+    url: https://4eve-library.github.io/4eve-library/
     about: Guides for readers, curators and operators, the specification, and the latest release.

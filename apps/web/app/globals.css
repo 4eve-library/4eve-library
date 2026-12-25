@@ -266,6 +266,8 @@
   .field {
     min-height: 2.75rem;
     width: 100%;
+    /* A field sized to its content (w-auto, a select's longest option) never widens the page. */
+    max-width: 100%;
     border-radius: 0.5rem;
     border: 1px solid var(--line-strong);
     background: var(--surface);

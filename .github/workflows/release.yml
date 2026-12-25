@@ -91,12 +91,19 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: Build the archive (scripts/release.mjs)
         run: node scripts/release.mjs --version "$VERSION" --output dist --platform "$PLATFORM" ${{ matrix.target && format('--target {0}', matrix.target) || '' }}
+      - name: Linux binaries need no newer C library than Ubuntu 22.04's (glibc 2.35)
+        if: runner.os == 'Linux'
+        run: |
+          tar -xzf "dist/4eve-$VERSION-$PLATFORM.tar.gz" -C "$RUNNER_TEMP" "4eve-$VERSION-$PLATFORM/4eve"
+          NEWEST="$(objdump -T "$RUNNER_TEMP/4eve-$VERSION-$PLATFORM/4eve" | grep -o 'GLIBC_[0-9.]*' | sort -uV | tail -1)"
+          echo "newest glibc symbol: $NEWEST"
+          [ "$(printf '%s\n' "$NEWEST" GLIBC_2.35 | sort -V | tail -1)" = GLIBC_2.35 ]
       - name: Smoke test (README's quick start, a restore and the independent verifier)
         if: ${{ !matrix.target }}
         run: |
           python -m pip install cryptography
           S="$RUNNER_TEMP/smoke"; mkdir -p "$S"
-          if [ "$RUNNER_OS" = "Windows" ]; then unzip -q "dist/4eve-$VERSION-$PLATFORM.zip" -d "$S"; EXE=./4eve.exe; else tar -xzf "dist/4eve-$VERSION-$PLATFORM.tar.gz" -C "$S"; EXE=./4eve; fi
+          if [ "$RUNNER_OS" = "Windows" ]; then python -m zipfile -e "dist/4eve-$VERSION-$PLATFORM.zip" "$S"; EXE=./4eve.exe; else tar -xzf "dist/4eve-$VERSION-$PLATFORM.tar.gz" -C "$S"; EXE=./4eve; fi
           cd "$S/4eve-$VERSION-$PLATFORM"
           ls
           $EXE --version | tee version.txt
@@ -113,7 +120,7 @@ jobs:
           kill $NODE
       - uses: actions/upload-artifact@v7
         with:
-          name: cli-${{ matrix.platform }}
+          name: release-cli-${{ matrix.platform }}
           path: |
             dist/*.zip
             dist/*.tar.gz
@@ -169,6 +176,9 @@ jobs:
           node apps/desktop/scripts/prepare.mjs --cli "$CLI"
       - name: Installer (Tauri)
         working-directory: apps/desktop
+        env:
+          # linuxdeploy, which makes the AppImage, is itself an AppImage: run it without FUSE.
+          APPIMAGE_EXTRACT_AND_RUN: "1"
         run: npx --yes @tauri-apps/cli@2.13.1 build
       - name: Name the files
         run: |
@@ -181,13 +191,16 @@ jobs:
               cp "$B"/dmg/*.dmg "dist/4eve-desktop-$VERSION-macos-aarch64.dmg" ;;
             Linux)
               dpkg-deb --info "$B"/deb/*.deb
+              NEWEST="$(objdump -T apps/desktop/src-tauri/target/release/4eve-desktop | grep -o 'GLIBC_[0-9.]*' | sort -uV | tail -1)"
+              echo "desktop app, newest glibc symbol: $NEWEST"
+              [ "$(printf '%s\n' "$NEWEST" GLIBC_2.35 | sort -V | tail -1)" = GLIBC_2.35 ]
               cp "$B"/appimage/*.AppImage "dist/4eve-desktop-$VERSION-linux-x86_64.AppImage"
               cp "$B"/deb/*.deb "dist/4eve-desktop-$VERSION-linux-x86_64.deb" ;;
           esac
           ls -l dist
       - uses: actions/upload-artifact@v7
         with:
-          name: desktop-${{ matrix.platform }}
+          name: release-desktop-${{ matrix.platform }}
           path: dist/*
           if-no-files-found: error
 
@@ -232,25 +245,33 @@ jobs:
         run: |
           npx expo prebuild --platform android --no-install --clean
           cd android
-          ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a,armeabi-v7a,x86_64 --console=plain
-      - name: Check the signature against apps/mobile/release-certificate.txt
+          # The APK people install, and the App Bundle app stores take (docs/STORES.md).
+          ./gradlew assembleRelease bundleRelease -PreactNativeArchitectures=arm64-v8a,armeabi-v7a,x86_64 --console=plain
+      - name: Check the signatures against apps/mobile/release-certificate.txt
         run: |
           APK=apps/mobile/android/app/build/outputs/apk/release/app-release.apk
+          AAB=apps/mobile/android/app/build/outputs/bundle/release/app-release.aab
           APKSIGNER="$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)apksigner"
           "$APKSIGNER" verify --verbose --print-certs "$APK" | tee "$RUNNER_TEMP/signature.txt"
+          keytool -printcert -jarfile "$AAB" | tee "$RUNNER_TEMP/bundle-signature.txt"
           if [ -n "$FOUR_EVE_ANDROID_KEYSTORE" ]; then
-            EXPECTED="$(grep -E '^([0-9A-F]{2}:){31}[0-9A-F]{2}$' apps/mobile/release-certificate.txt | tr -d ':' | tr 'A-F' 'a-f')"
+            FINGERPRINT="$(grep -E '^([0-9A-F]{2}:){31}[0-9A-F]{2}$' apps/mobile/release-certificate.txt)"
+            EXPECTED="$(echo "$FINGERPRINT" | tr -d ':' | tr 'A-F' 'a-f')"
             grep -q "certificate SHA-256 digest: $EXPECTED" "$RUNNER_TEMP/signature.txt" || { echo "::error::the APK is not signed with the published release key"; exit 1; }
+            grep -q "SHA256: $FINGERPRINT" "$RUNNER_TEMP/bundle-signature.txt" || { echo "::error::the App Bundle is not signed with the published release key"; exit 1; }
           fi
           mkdir -p dist
           cp "$APK" "dist/4eve-android-$VERSION.apk"
+          cp "$AAB" "dist/4eve-android-$VERSION.aab"
       - name: Remove the key
         if: always()
         run: rm -f "$RUNNER_TEMP/release.p12"
       - uses: actions/upload-artifact@v7
         with:
-          name: android
-          path: dist/*.apk
+          name: release-android
+          path: |
+            dist/*.apk
+            dist/*.aab
           if-no-files-found: error
 
   publish:
@@ -273,6 +294,7 @@ jobs:
       - uses: actions/download-artifact@v8
         with:
           path: dist
+          pattern: release-*
           merge-multiple: true
       - name: Bills of materials and checksums
         run: |
@@ -289,7 +311,7 @@ jobs:
         if: needs.prepare.outputs.publish != 'true'
         uses: actions/upload-artifact@v7
         with:
-          name: release-dry-run-${{ env.VERSION }}
+          name: dry-run-${{ env.VERSION }}
           path: dist/*
       - name: Attest build provenance
         if: needs.prepare.outputs.publish == 'true'

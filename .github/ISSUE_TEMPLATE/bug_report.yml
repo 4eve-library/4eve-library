@@ -6,7 +6,7 @@ body:
     attributes:
       value: |
         Thank you for reporting. Security problems must not be reported here: use
-        [private vulnerability reporting](https://github.com/dragoscv/4eve-library/security/advisories/new).
+        [private vulnerability reporting](https://github.com/4eve-library/4eve-library/security/advisories/new).
         Do not include real personal data or real collection material.
   - type: input
     id: version

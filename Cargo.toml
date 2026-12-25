@@ -17,8 +17,8 @@ rust-version = "1.85"
 # Code is Apache-2.0; documentation, specifications and test data have their own licenses
 # (REUSE.toml, docs/LICENSING.md).
 license = "Apache-2.0"
-repository = "https://github.com/dragoscv/4eve-library"
-homepage = "https://dragoscv.github.io/4eve-library/"
+repository = "https://github.com/4eve-library/4eve-library"
+homepage = "https://4eve-library.github.io/4eve-library/"
 publish = false
 
 [workspace.dependencies]

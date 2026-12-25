@@ -121,5 +121,5 @@ computer, unpack it and, in its folder:
 This is version {{version}}. What was verified, on which platforms and how, and what is still
 missing, is in [Status and evidence](docs/STATUS.md); what each version may change is in
 [Compatibility](docs/COMPATIBILITY.md). Questions and bug reports go to
-[GitHub issues](https://github.com/dragoscv/4eve-library/issues); security problems to
+[GitHub issues](https://github.com/4eve-library/4eve-library/issues); security problems to
 [a private report](SECURITY.md).
