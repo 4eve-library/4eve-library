@@ -1,0 +1,3895 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A public digital library that people other than its founders can verify, recover, rebuild and read offline.">
+      
+      
+        <meta name="author" content="Dragos Catalin and the 4Eve Library contributors">
+      
+      
+        <link rel="canonical" href="https://dragoscv.github.io/4eve-library/docs/OPERATOR/">
+      
+      
+        <link rel="prev" href="../CURATOR/">
+      
+      
+        <link rel="next" href="../../deploy/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/logo.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Operator - 4Eve Library</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/site.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#operating-a-4eve-node" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="4Eve Library" class="md-header__button md-logo" aria-label="4Eve Library" data-md-component="logo">
+      
+  <img src="../../assets/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            4Eve Library
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Operator
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../download/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Download
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../get-started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Get started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../READER/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Guides
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../spec/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Specification
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../PRODUCT/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Project
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../ro/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Română
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="https://github.com/dragoscv/4eve-library" class="md-tabs__link">
+        
+  
+  
+    
+  
+  GitHub
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="4Eve Library" class="md-nav__button md-logo" aria-label="4Eve Library" data-md-component="logo">
+      
+  <img src="../../assets/logo.svg" alt="logo">
+
+    </a>
+    4Eve Library
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../download/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Download
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../get-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Get started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../apps/desktop/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../READER/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reader
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../apps/mobile/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Android app
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CURATOR/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Curator
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operator
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operator
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#prerequisites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prerequisites
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#start-check-stop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Start, check, stop
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-node-enforces" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the node enforces
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#local-network-access-and-https" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Local network access and HTTPS
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-curator-workspace---admin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The curator workspace (--admin)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#browser-limitations-documented-not-hidden" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Browser limitations (documented, not hidden)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recovery-from-failures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recovery from failures
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#health-readiness-and-alerts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Health, readiness and alerts
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scheduled-scrubbing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scheduled scrubbing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#offline-copies-on-removable-media" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Offline copies on removable media
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sharing-with-and-following-other-nodes-federation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sharing with and following other nodes (federation)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#node-identity-peers-and-placement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Node identity, peers and placement
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#archival-packages-bagit-ocfl-premis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Archival packages (BagIt, OCFL, PREMIS)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#research-assistant-optional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Research assistant (optional)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#knowledge-graph-optional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Knowledge graph (optional)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuration
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#signing-keys-and-custodians" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Signing keys and custodians
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#application-updates-signed-with-tuf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Application updates (signed with TUF)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#capacity-model-formulas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Capacity model (formulas)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deploy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../RECOVERY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recovery
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SUCCESSION/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Succession
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../RIGHTS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rights
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../INTELLIGENCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OCR, knowledge graph and assistant
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PRIVACY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Privacy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ACCESSIBILITY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accessibility
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../I18N/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Languages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BUILD/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Building from source
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../spec/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Specification
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Specification
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/v1/INTERCHANGE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interchange format
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/v1/TRUST/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Trust model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/v1/SYNC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Synchronization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/v1/ARCHIVAL/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Archival packages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/v1/DATA-DICTIONARY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data dictionary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/v1/IMPLEMENTATION-GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Implementation guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Project
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PRODUCT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Product
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../STATUS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Status and evidence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../REQUIREMENTS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Requirements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BENCHMARKS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Benchmarks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../COMPATIBILITY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Compatibility
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../THREAT-MODEL/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Threat model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SECURITY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security policy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GOVERNANCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Governance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../LICENSING/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Licensing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DEPENDENCIES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dependencies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../RELEASE-CHECKLIST/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Release checklist
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CHANGELOG/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CONTRIBUTING/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CODE_OF_CONDUCT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Code of conduct
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_16" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../DECISIONS/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decisions
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6_16" id="__nav_6_16_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_16_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_16">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Decisions
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DECISIONS/0001-repository-layout-and-toolchain/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0001: Repository layout and pinned toolchain
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DECISIONS/0002-directory-bundle-format/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0002: A plain directory bundle with content-addressed objects and signed manifests
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DECISIONS/0003-strict-json/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0003: Strict JSON and deterministic generation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DECISIONS/0004-signatures-and-trust/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0004: Ed25519 detached signatures with a context prefix; trust from separate references
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DECISIONS/0005-custody-publication-search-personal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0005: Separate custody, publication, search and personal data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DECISIONS/0006-restore-staging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0006: Restore through journaled staging with verify-after-write
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DECISIONS/0007-rights-evaluation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0007: Rights evaluation is conservative, scoped and clock-aware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DECISIONS/0008-search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0008: Lexical search with SQLite FTS5 and an explicit folding normalizer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DECISIONS/0009-independent-verifier/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0009: An independent verifier in Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DECISIONS/0010-web-delivery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0010: Web delivery as a static PWA served by the node
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DECISIONS/0011-contracts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0011: Published contracts with closed validation and generated types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DECISIONS/0012-multi-party-approval-and-delegation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0012: Multi-party approval through proposals; in-band delegations authenticated by custodians
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DECISIONS/0013-application-updates-tuf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0013: Application updates through TUF with the tough library
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DECISIONS/0014-curator-workspace-authentication/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0014: A loopback-only web curator workspace with one-time codes from the CLI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DECISIONS/0015-federation-by-pull/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0015: Federation by pull: feeds, a read-only bundle view and signed node inventories
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DECISIONS/0016-archival-adapters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0016: Archival adapters around the bundle, validated by independent tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DECISIONS/0017-optional-intelligence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0017: Optional intelligence: extractive, permission-checked, removable
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DECISIONS/0018-ocr-corrections-and-graph/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0018: OCR as attributed derivatives, corrections as new files, an advisory knowledge graph
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DECISIONS/0019-desktop-app/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0019: A desktop app around the same node: launcher, one window per library, opt-in preservation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DECISIONS/0020-mobile-app/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0020: A mobile app as a client of a node, with a verified shelf of saved editions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DECISIONS/0021-licenses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0021: Apache-2.0 for code, CC BY 4.0 for documentation, CC0 for test data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DECISIONS/0022-hosting-and-distribution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0022: Hosting, continuous verification and distribution on GitHub
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../ro/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Română
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Română
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ro/download/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Descărcare
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://github.com/dragoscv/4eve-library" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitHub
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#prerequisites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prerequisites
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#start-check-stop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Start, check, stop
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-node-enforces" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the node enforces
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#local-network-access-and-https" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Local network access and HTTPS
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-curator-workspace---admin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The curator workspace (--admin)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#browser-limitations-documented-not-hidden" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Browser limitations (documented, not hidden)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recovery-from-failures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recovery from failures
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#health-readiness-and-alerts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Health, readiness and alerts
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scheduled-scrubbing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scheduled scrubbing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#offline-copies-on-removable-media" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Offline copies on removable media
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sharing-with-and-following-other-nodes-federation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sharing with and following other nodes (federation)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#node-identity-peers-and-placement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Node identity, peers and placement
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#archival-packages-bagit-ocfl-premis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Archival packages (BagIt, OCFL, PREMIS)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#research-assistant-optional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Research assistant (optional)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#knowledge-graph-optional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Knowledge graph (optional)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuration
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#signing-keys-and-custodians" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Signing keys and custodians
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#application-updates-signed-with-tuf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Application updates (signed with TUF)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#capacity-model-formulas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Capacity model (formulas)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="operating-a-4eve-node">Operating a 4Eve node<a class="headerlink" href="#operating-a-4eve-node" title="Permanent link">&para;</a></h1>
+<p>Audience: someone serving a library to readers on one computer or a local network.</p>
+<h2 id="prerequisites">Prerequisites<a class="headerlink" href="#prerequisites" title="Permanent link">&para;</a></h2>
+<ul>
+<li>A built <code>4eve</code> binary (<code>cargo build -p four_eve_cli --release</code> puts it in
+  <code>target/release/</code>) and a built web app (<code>pnpm --filter @4eve/web build</code> → <code>apps/web/out</code>).</li>
+<li>A workspace with at least one published release (<code>4eve release create</code>), or a verified
+  bundle copy plus its trusted reference.</li>
+</ul>
+<h2 id="start-check-stop">Start, check, stop<a class="headerlink" href="#start-check-stop" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>4eve<span class="w"> </span>serve<span class="w"> </span>--root<span class="w"> </span>/path/to/library<span class="w"> </span>--web<span class="w"> </span>apps/web/out<span class="w">                 </span><span class="c1"># http://127.0.0.1:8080/</span>
+4eve<span class="w"> </span>serve<span class="w"> </span>--root<span class="w"> </span>/path/to/library<span class="w"> </span>--web<span class="w"> </span>apps/web/out<span class="w"> </span>--listen<span class="w"> </span><span class="m">127</span>.0.0.1:0<span class="w"> </span>--json<span class="w">   </span><span class="c1"># random port, JSON line with "listening"</span>
+curl<span class="w"> </span>http://127.0.0.1:8080/api/v1/health<span class="w">                               </span><span class="c1"># {"status":"ok",...}</span>
+4eve<span class="w"> </span>probe<span class="w"> </span>--url<span class="w"> </span>http://127.0.0.1:8080<span class="w"> </span><span class="o">[</span>--ready<span class="o">]</span><span class="w">                       </span><span class="c1"># the same without curl: exit 0, or 10 when unreachable</span>
+</code></pre></div>
+<p>Containers, a Compose file and a sandboxed systemd unit with a configuration template are in
+<a href="../../deploy/"><code>deploy/</code></a>, with what was exercised on which platform.</p>
+<p>Stop with Ctrl+C. At startup the node authenticates every catalog's release against its
+trust reference, checks object sizes, and builds a missing or stale search index. Every
+file is checked against its SHA-256 before it is served; a mismatch is refused, never
+served. To serve one bundle copy instead of a workspace, pass the bundle directory as
+<code>--root</code> and its separately obtained reference with <code>--trust</code>.</p>
+<p>Options: <code>--collection</code> serves one collection, <code>--purpose</code> and <code>--territory</code> set the
+policy context (for example <code>--purpose test</code> to read the test-only recovery fixture),
+<code>FOUR_EVE_SIMULATED_TIME</code> (RFC 3339 or <code>unknown</code>) sets the clock for exercises,
+<code>FOUR_EVE_LOG=info</code> logs one line per request with the route template and status only.</p>
+<h2 id="what-the-node-enforces">What the node enforces<a class="headerlink" href="#what-the-node-enforces" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Policy at every data-serving endpoint: catalog listings, search, edition details,
+  artifact content and raw objects (which must name the authorizing artifact).</li>
+<li>Host allow-list (<code>421</code> for other host names, protecting against DNS rebinding; add names with
+  <code>--host-name</code>) and same-origin writes (<code>403</code> for a POST from any origin other than <code>http</code> or
+  <code>https</code> with one of the node's host names).</li>
+<li>Headers: per-page Content-Security-Policy with hashes of inline scripts, no referrer,
+  <code>nosniff</code>, same-origin opener/resource policies, no camera/microphone/geolocation.</li>
+<li>Errors as RFC 9457 problem documents with a stable <code>code</code> and a <code>correlation_id</code>.</li>
+<li>No logging of queries, identifiers being read, or client addresses.</li>
+</ul>
+<h2 id="local-network-access-and-https">Local network access and HTTPS<a class="headerlink" href="#local-network-access-and-https" title="Permanent link">&para;</a></h2>
+<p>The node binds to loopback unless <code>--allow-remote</code> is given, for example
+<code>--listen 192.168.1.20:8080 --allow-remote</code>. Readers on other devices can then browse,
+search and read, but <strong>browsers only enable the service worker, offline start, WebCrypto
+verification and persistent storage in a secure context</strong>. Plain HTTP on a LAN address is not
+a secure context, so the reader cannot verify checksums there and refuses to show files.</p>
+<p>Provide HTTPS with a reverse proxy that you control, for example Caddy with an internal CA:</p>
+<div class="highlight"><pre><span></span><code>library.lan {
+    tls internal
+    reverse_proxy 127.0.0.1:8080 {
+        header_up Host 127.0.0.1:8080
+    }
+}
+</code></pre></div>
+<p>Install the proxy's root certificate on the reading devices. Keep the node on loopback
+behind the proxy. The node answers only to its own host names (a guard against DNS
+rebinding), so either rewrite <code>Host</code> as above or keep the browser's host name and declare it:
+<code>4eve serve ... --host-name library.lan</code> (repeatable; exact match, port included when the
+browser sends one). The same option admits a published container port, for example
+<code>--host-name 127.0.0.1:8081</code>. Writes from a browser (search requests, case status) are accepted
+only from the node's own origins, <code>http</code> or <code>https</code> with one of these names.</p>
+<h2 id="the-curator-workspace---admin">The curator workspace (<code>--admin</code>)<a class="headerlink" href="#the-curator-workspace---admin" title="Permanent link">&para;</a></h2>
+<p><code>4eve serve --root &lt;workspace&gt; --admin</code> adds the web curator workspace (<code>/en/curate/</code>,
+<code>docs/CURATOR.md</code> §9) to a node that serves a workspace. It is off by default and never
+reachable from another computer:</p>
+<ul>
+<li>It answers only connections from this machine, <strong>also when the node serves readers on the
+  network with <code>--allow-remote</code></strong>, and refuses any request that carries proxy headers
+  (<code>Forwarded</code>, <code>X-Forwarded-For</code>, <code>X-Forwarded-Host</code>, <code>X-Real-IP</code>), so the reverse proxy above
+  cannot expose it. Do not try to work around this; curators elsewhere use the CLI.</li>
+<li>Sign-in needs a one-time code from <code>4eve admin code --as &lt;identity&gt; --root &lt;workspace&gt;</code> on
+  this machine; there are no passwords. Anyone who can run that command can already act as
+  the identity, so protect the operating-system account and the workspace folder as you
+  protect <code>keys/</code> (ADR-0014).</li>
+<li>Critical actions (publishing, signing or discarding proposals, deciding cases,
+  withdrawals, custodian changes, handoffs, key revocations, delegations, recording an
+  offline copy as lost) ask for another code unless one was entered within the confirmation
+  window: <code>--admin-confirm-window 300</code> (seconds, the default) or <code>0</code> to ask for every
+  critical action.</li>
+<li><code>4eve admin sessions</code> lists open sessions (identity, start, last activity, expiry);
+  <code>4eve admin end --session &lt;id&gt; | --identity &lt;name&gt; | --all</code> ends them, and ending by
+  identity or all also withdraws unused codes. Sessions also end after 30 minutes without
+  activity, after 8 hours, and when the identity loses its roles.</li>
+<li>Every request made through the workspace is in the audit log (<code>4eve events</code>) as
+  <code>admin.request</code> with its route, session and outcome; issued and refused codes appear as
+  <code>admin.code.issued</code> and <code>admin.code.refused</code>. Codes and session tokens are stored only as
+  SHA-256 digests.</li>
+<li>A release published through the workspace is authenticated and served at once. If it
+  cannot be (for example a <code>--trust</code> reference that does not cover a new signer), the
+  response reports why and the node keeps serving the previous release until it is restarted
+  with a suitable reference.</li>
+</ul>
+<h2 id="browser-limitations-documented-not-hidden">Browser limitations (documented, not hidden)<a class="headerlink" href="#browser-limitations-documented-not-hidden" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Storage eviction.</strong> Browsers may delete offline copies under storage pressure unless
+  persistent storage is granted (<em>My Library → Ask the browser to keep offline copies</em>).
+  Safari may evict script-written storage after weeks without use.</li>
+<li><strong>Browser copies are not preservation copies.</strong> They never count toward replication
+  targets. Use <code>4eve export</code> to removable media for that.</li>
+<li><strong>File access.</strong> Browsers cannot read or write arbitrary folders; offline copies live
+  inside the browser profile. Recovery from removable media uses the CLI, the Python
+  verifier or <code>recovery/reader.html</code>.</li>
+<li><strong>Mobile background limits.</strong> Mobile browsers suspend pages in the background; saving a
+  large edition offline should be done with the page in the foreground.</li>
+<li><strong>Service worker updates.</strong> A new build installs a new shell version on the next visit;
+  the previous version is removed when the new one activates.</li>
+</ul>
+<h2 id="recovery-from-failures">Recovery from failures<a class="headerlink" href="#recovery-from-failures" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Safe action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Node refuses to start: verification failed</td>
+<td>Run <code>4eve audit &lt;bundle&gt; --trust &lt;trust.json&gt;</code>; restore from other copies with <code>4eve restore</code>. Never edit release files by hand.</td>
+</tr>
+<tr>
+<td><code>INDEX_STALE</code> or <code>INDEX_MISSING</code></td>
+<td>The node rebuilds the index at startup; or run <code>4eve catalog build --root &lt;bundle&gt;</code>. The index is disposable.</td>
+</tr>
+<tr>
+<td>A file is refused as corrupt</td>
+<td>Audit and restore; the node never serves bytes that fail their checksum.</td>
+</tr>
+<tr>
+<td>Port in use</td>
+<td>Choose another <code>--listen</code> port or <code>127.0.0.1:0</code>.</td>
+</tr>
+<tr>
+<td>Custody copy damaged or missing</td>
+<td><code>4eve repair plan</code> then <code>4eve repair run --as &lt;operator&gt;</code> (<code>docs/RECOVERY.md</code> §1).</td>
+</tr>
+<tr>
+<td><code>WORKSPACE_BUSY</code></td>
+<td>Another writer holds the workspace lease; wait and retry. A crashed process releases it automatically.</td>
+</tr>
+<tr>
+<td>Curator workspace: <code>ADMIN_DISABLED</code></td>
+<td>Restart the node with <code>--admin</code> and <code>--root</code> naming the workspace (not a bundle copy).</td>
+</tr>
+<tr>
+<td>Curator workspace: <code>ADMIN_LOOPBACK_ONLY</code></td>
+<td>Open it in a browser on the node's computer, without a proxy in between.</td>
+</tr>
+<tr>
+<td>Curator workspace: <code>ADMIN_CODE_INVALID</code> or <code>ADMIN_RATE_LIMITED</code></td>
+<td>Issue a new code for your own identity (<code>4eve admin code --as &lt;you&gt;</code>); after 10 wrong codes in a minute, wait a minute. Review <code>admin.code.refused</code> events if you did not cause them.</td>
+</tr>
+<tr>
+<td>A curator's computer was left signed in, or a code was disclosed</td>
+<td><code>4eve admin end --identity &lt;name&gt;</code> ends that identity's sessions and withdraws its unused codes. Review <code>admin.request</code> events for those sessions.</td>
+</tr>
+<tr>
+<td>An offline copy is unknown (not reachable at its check)</td>
+<td>Find and mount it, then <code>4eve custody media verify &lt;label&gt;</code> (<code>--path</code> if it is mounted elsewhere). Unknown is not lost: record a loss only after a documented search, with <code>custody media lost --reason-code MEDIA_MISSING_AFTER_SEARCH --as &lt;you&gt;</code>.</td>
+</tr>
+<tr>
+<td>An offline copy is damaged or lost</td>
+<td>Write a fresh copy with <code>4eve export --collection &lt;c&gt; --output &lt;new folder&gt; --label &lt;label&gt;</code>; keep a damaged medium as evidence until the new copy verifies.</td>
+</tr>
+<tr>
+<td>The workspace is lost, copies remain</td>
+<td><code>4eve restore</code> from the copies with an independently obtained reference (<code>docs/RECOVERY.md</code> §3). With a node still running <code>--admin</code>, the curator workspace's Restore section runs the same steps.</td>
+</tr>
+<tr>
+<td>A followed collection is <code>frozen</code></td>
+<td>Review the evidence and resolve it (<code>4eve follow resolve</code>, above); never by counting sources. Other feeds continue meanwhile.</td>
+</tr>
+<tr>
+<td>A followed collection <code>needs_trust</code></td>
+<td>Obtain the collection's new reference independently (a handoff or revocation happened), compare its fingerprint, then <code>4eve follow trust &lt;name&gt; --trust &lt;reference&gt; --as &lt;you&gt;</code>.</td>
+</tr>
+<tr>
+<td><code>follow sync</code> exits 10 for weeks</td>
+<td>The sources are unreachable: the copy you hold stays in use and verifiable. Add another source (a partner's view or media) with a new <code>follow add</code> after <code>follow remove --keep-copy</code>, or wait; on reconnection the newest release's restrictions apply first (<code>docs/RECOVERY.md</code> §9).</td>
+</tr>
+<tr>
+<td>A peer is <code>inaccessible</code> or <code>corrupt</code> in <code>placement status</code></td>
+<td>Unknown is not lost: contact its operator. For a corrupt copy, the operator runs <code>4eve audit --collection &lt;name&gt;</code> then <code>4eve follow sync</code>. Check <code>placement loss</code> to see what you depend on meanwhile.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="health-readiness-and-alerts">Health, readiness and alerts<a class="headerlink" href="#health-readiness-and-alerts" title="Permanent link">&para;</a></h2>
+<p><code>GET /api/v1/health</code> returns aggregate metrics only (no paths, identities or infrastructure
+details): per-catalog verification outcome, <code>ready</code>, and for a workspace the custody vault's
+<code>objects</code>, <code>due</code>, <code>damaged</code>, <code>never_verified</code>, <code>oldest_verified</code>, <code>quarantined</code>,
+<code>last_scrub</code> and <code>last_repair</code>, and <code>custody.offline</code>: how many copies are registered on
+removable media, how many are <code>current</code>, <code>overdue</code>, <code>unknown</code>, <code>damaged</code> and <code>lost</code>, and the
+next due date (never labels or paths); <code>placement</code>: how many of the node's collections are
+healthy, below target, critical, at their last verified copy or unknown, and how many peers it
+checks; and <code>sync</code>, when it follows collections: how many are following, frozen or waiting for a
+trusted reference, the largest lag and the oldest successful sync. <code>storage.available_bytes</code> is
+reported only while the node is loopback-only. <code>GET /api/v1/ready</code> answers 200 when every catalog authenticated, else
+503 (<code>NOT_READY</code>) for process supervisors. The same custody figures are available offline
+with <code>4eve custody status</code> and <code>4eve custody media list</code>. <code>GET /api/v1/catalogs/{c}/trust</code>
+publishes each catalog's trust settings (authentication, keys, threshold, reference
+fingerprint, succession, published policy) for the public <em>Catalogs and trust</em> page; for a
+followed copy it adds its state (following, paused, frozen or waiting for a trusted reference),
+the release served and the newest authenticated, so readers learn when a copy is held back.</p>
+<p>Proposed alert thresholds (adjust per collection policy):</p>
+<table>
+<thead>
+<tr>
+<th>Signal</th>
+<th>Threshold</th>
+<th>Escalation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ready</code> false / <code>/ready</code> 503</td>
+<td>any</td>
+<td>Immediately: <code>4eve audit --collection &lt;c&gt; --full</code>, then <code>docs/RECOVERY.md</code> §1</td>
+</tr>
+<tr>
+<td><code>custody.damaged</code></td>
+<td>&gt; 0</td>
+<td>Same day: <code>4eve repair plan</code>, then <code>repair run</code> (supply <code>--source</code> if unrepairable)</td>
+</tr>
+<tr>
+<td><code>custody.due</code></td>
+<td>&gt; 0 for more than 7 days</td>
+<td>Schedule or enlarge the scrub budget</td>
+</tr>
+<tr>
+<td><code>custody.oldest_verified</code></td>
+<td>older than the policy window (90 days online, 180 offline)</td>
+<td>Run <code>4eve custody scrub --all</code> and review I/O budget</td>
+</tr>
+<tr>
+<td><code>custody.last_scrub</code></td>
+<td>older than 7 days</td>
+<td>The scheduled scrub is not running; check the scheduler</td>
+</tr>
+<tr>
+<td><code>custody.offline.overdue</code></td>
+<td>&gt; 0</td>
+<td>Within a week: mount those media and verify them (next section)</td>
+</tr>
+<tr>
+<td><code>custody.offline.unknown</code></td>
+<td>&gt; 0</td>
+<td>Find the medium; verify it where it is mounted. Do not record it as lost before a documented search</td>
+</tr>
+<tr>
+<td><code>custody.offline.damaged</code> or <code>lost</code></td>
+<td>&gt; 0</td>
+<td>Write a fresh copy to new media; keep a damaged medium as evidence</td>
+</tr>
+<tr>
+<td><code>custody.offline.copies</code> minus <code>lost</code></td>
+<td>below the policy's offline target (1 in both pilot classes)</td>
+<td>Export a copy to removable media and store it away from the node</td>
+</tr>
+<tr>
+<td><code>placement.critical</code>, <code>last_verified_copy</code> or <code>unknown</code></td>
+<td>&gt; 0</td>
+<td>Within a week: <code>4eve placement status</code>; ask partners to follow the collection, run <code>placement check</code>, export to media</td>
+</tr>
+<tr>
+<td><code>sync.frozen</code></td>
+<td>&gt; 0</td>
+<td>Same day: review the evidence and resolve (above)</td>
+</tr>
+<tr>
+<td><code>sync.needs_trust</code></td>
+<td>&gt; 0</td>
+<td>Obtain the new reference independently, then <code>4eve follow trust</code></td>
+</tr>
+<tr>
+<td><code>sync.oldest_success</code></td>
+<td>older than 7 days</td>
+<td>Sources unreachable or the schedule stopped: <code>4eve follow list</code>, check the scheduler</td>
+</tr>
+<tr>
+<td><code>storage.available_bytes</code></td>
+<td>below 20% of the volume</td>
+<td>Add capacity before imports, releases or repairs (they refuse to write without headroom)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="scheduled-scrubbing">Scheduled scrubbing<a class="headerlink" href="#scheduled-scrubbing" title="Permanent link">&para;</a></h2>
+<p>Read every custody copy within the policy window: by default the strictest online
+verification window among the collections' published policies (90 days for the standard and
+priority pilot classes; <code>4eve collection policy &lt;c&gt;</code> shows it). With a budget per run:</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># POSIX cron: every night at 02:30, at most 50 GB per run</span>
+<span class="m">30</span><span class="w"> </span><span class="m">2</span><span class="w"> </span>*<span class="w"> </span>*<span class="w"> </span>*<span class="w"> </span>/usr/local/bin/4eve<span class="w"> </span>custody<span class="w"> </span>scrub<span class="w"> </span>--max-bytes<span class="w"> </span><span class="m">50000000000</span><span class="w"> </span>--root<span class="w"> </span>/srv/library<span class="w"> </span>&gt;&gt;<span class="w"> </span>/var/log/4eve-scrub.log<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="c"># Windows Task Scheduler (run as the operator account)</span>
+<span class="nv">$action</span> <span class="p">=</span> <span class="nb">New-ScheduledTaskAction</span> <span class="n">-Execute</span> <span class="s2">"C:\4eve\4eve.exe"</span> <span class="n">-Argument</span> <span class="s2">"custody scrub --max-bytes 50000000000 --root D:\library"</span>
+<span class="nb">Register-ScheduledTask</span> <span class="n">-TaskName</span> <span class="s2">"4Eve custody scrub"</span> <span class="n">-Action</span> <span class="nv">$action</span> <span class="n">-Trigger</span> <span class="p">(</span><span class="nb">New-ScheduledTaskTrigger</span> <span class="n">-Daily</span> <span class="n">-At</span> <span class="n">2</span><span class="p">:</span><span class="n">30am</span><span class="p">)</span>
+</code></pre></div>
+<p>A scrub exits 3 when it finds damage and names the affected collections; a concurrent
+release or repair makes it exit 6 (<code>WORKSPACE_BUSY</code>) without reading anything — it simply
+runs again next time.</p>
+<h2 id="offline-copies-on-removable-media">Offline copies on removable media<a class="headerlink" href="#offline-copies-on-removable-media" title="Permanent link">&para;</a></h2>
+<p>Offline copies count toward preservation but add nothing to online availability; keep them
+disconnected and away from the node between checks. Every complete <code>4eve export</code> registers
+one (<code>docs/CURATOR.md</code> §5), due for a full read within the collection's offline window (180
+days in both pilot classes):</p>
+<div class="highlight"><pre><span></span><code><span class="n">4eve</span> <span class="n">export</span> <span class="p">-</span><span class="n">-collection</span> <span class="n">demo</span> <span class="p">-</span><span class="n">-output</span> <span class="n">E</span><span class="p">:\</span><span class="n">4eve-demo</span> <span class="p">-</span><span class="n">-label</span> <span class="s2">"USB stick A"</span> <span class="p">-</span><span class="n">-root</span> <span class="n">D</span><span class="p">:\</span><span class="n">library</span>
+<span class="n">4eve</span> <span class="n">custody</span> <span class="n">media</span> <span class="n">list</span> <span class="p">-</span><span class="n">-root</span> <span class="n">D</span><span class="p">:\</span><span class="n">library</span>             <span class="c"># state and next due date of every medium</span>
+<span class="n">4eve</span> <span class="n">custody</span> <span class="n">media</span> <span class="n">verify</span> <span class="s2">"USB stick A"</span> <span class="p">-</span><span class="n">-path</span> <span class="n">F</span><span class="p">:\</span><span class="n">4eve-demo</span> <span class="p">-</span><span class="n">-root</span> <span class="n">D</span><span class="p">:\</span><span class="n">library</span>
+</code></pre></div>
+<p>A check needs the medium mounted, so it cannot run unattended: put the due dates from
+<code>custody media list</code> (or the Custody section of the curator workspace) in the operators'
+calendar, and watch <code>custody.offline</code> in the health answer. When a newer release exists,
+write a fresh copy rather than refreshing an old medium by hand. A medium that is not mounted
+at its check is recorded as unknown, never as lost; recording a loss is a separate,
+documented determination (<code>custody media lost --reason-code ... --as &lt;you&gt;</code>) that a later
+successful read reverses.</p>
+<h2 id="sharing-with-and-following-other-nodes-federation">Sharing with and following other nodes (federation)<a class="headerlink" href="#sharing-with-and-following-other-nodes-federation" title="Permanent link">&para;</a></h2>
+<p>Nodes keep verified copies of each other's collections by <strong>pulling</strong> (<code>spec/v1/SYNC.md</code>,
+ADR-0015). Nothing is pushed, no directory or tracker exists, and every byte is checked against
+the follower's own trusted reference.</p>
+<p>Volunteers who do not run a node can keep verified copies with the desktop app (<em>Help preserve
+collections</em>, <code>apps/desktop/README.md</code>). It uses the same commands on a workspace of its own (an
+operator identity named <code>volunteer</code>): <code>follow add</code> with a storage limit, <code>follow sync</code> with a
+data limit per update, on a schedule only while the app is open and outside quiet hours, and
+<code>audit</code>. Such a workspace can later be served by a node like any other (<code>4eve serve --root
+&lt;folder&gt; --share</code>) if its owner decides to share it.</p>
+<div class="highlight"><pre><span></span><code><span class="c"># On the publishing node: share published and followed collections (read-only, opt-in).</span>
+<span class="n">4eve</span> <span class="n">serve</span> <span class="p">-</span><span class="n">-root</span> <span class="n">D</span><span class="p">:\</span><span class="n">library</span> <span class="p">-</span><span class="n">-share</span>
+<span class="c"># On another operator's node (a workspace with an operator identity):</span>
+<span class="n">4eve</span> <span class="n">follow</span> <span class="n">add</span> <span class="p">-</span><span class="n">-trust</span> <span class="n">E</span><span class="p">:\</span><span class="n">reference-demo</span> <span class="p">-</span><span class="n">-source</span> <span class="n">https</span><span class="p">://</span><span class="n">library-a</span><span class="p">.</span><span class="n">example</span><span class="p">/</span><span class="n">bundle</span><span class="p">/</span><span class="n">v1</span><span class="p">/</span><span class="n">demo</span> <span class="p">-</span><span class="n">-source</span> <span class="n">F</span><span class="p">:\</span><span class="n">demo-copy</span> <span class="p">-</span><span class="n">-name</span> <span class="n">demo</span> <span class="p">-</span><span class="o">-as</span> <span class="n">olga</span> <span class="p">-</span><span class="n">-sync</span>
+<span class="n">4eve</span> <span class="n">follow</span> <span class="n">list</span>
+<span class="n">4eve</span> <span class="n">sync</span> <span class="p">-</span><span class="n">-collection</span> <span class="n">demo</span> <span class="p">-</span><span class="n">-dry-run</span> <span class="c"># what a sync would remove and fetch; changes nothing</span>
+<span class="n">4eve</span> <span class="n">sync</span> <span class="p">-</span><span class="n">-peer</span> <span class="s2">"Archive B"</span> <span class="p">-</span><span class="n">-collection</span> <span class="n">demo</span>   <span class="c"># only from one pinned peer</span>
+<span class="n">4eve</span> <span class="n">follow</span> <span class="n">sync</span>                      <span class="c"># all feeds; schedule it, or let the node do it:</span>
+<span class="n">4eve</span> <span class="n">serve</span> <span class="p">-</span><span class="n">-root</span> <span class="n">D</span><span class="p">:\</span><span class="n">mirror</span> <span class="p">-</span><span class="n">-share</span> <span class="p">-</span><span class="n">-follow-interval</span> <span class="n">3600</span>
+</code></pre></div>
+<ul>
+<li><strong>Sources.</strong> <code>https://</code> bundle views of other nodes, or bundle directories (removable media,
+  another local copy). Plain <code>http://</code> is refused except on this machine; <code>--allow-http</code> accepts
+  it on a network you trust. Put HTTPS in front with the same reverse proxy as for readers (the
+  <code>/bundle/v1</code> routes need no special handling).</li>
+<li><strong>What is shared.</strong> Exactly what an export of the release in use contains: never custody-only
+  material, never bytes that fail their checksum, never items withdrawn or disputed since the
+  release. The bundle view has no rate limiting yet: restrict it at the reverse proxy (for
+  example to your partners' addresses or with client certificates) if bandwidth matters.</li>
+<li><strong>Order of work in a sync.</strong> The newest release is authenticated first; its withdrawals are in
+  force (the node hides those items) and their bytes removed before anything new is fetched;
+  the new release is switched in only when complete and verified. <code>--max-bytes</code> caps one run;
+  <code>--quota-bytes</code> on <code>follow add</code> caps what you agree to hold for a collection; <code>follow pause</code>
+  and <code>follow resume</code> stop and restart a feed without losing its copy. Schedule syncs outside
+  your quiet hours with the operating system's scheduler or <code>--follow-interval</code>.</li>
+<li><strong>Outcomes and exit codes.</strong> <code>updated</code>/<code>repaired</code>/<code>up_to_date</code> (0), <code>incomplete</code> (4: a file
+  was unavailable everywhere, the space or quota check refused, or the run budget ended — the
+  next run continues), <code>needs_trust</code> (3: newer releases are signed by keys your reference does
+  not list, for example after a handoff), <code>frozen</code> (6: conflicting releases), <code>unreachable</code>
+  (10: no source answered; the copies there are unknown, not lost).</li>
+<li><strong>A frozen feed</strong> keeps serving its last release and waits for you. Read
+  <code>state/feeds/&lt;id&gt;/evidence/&lt;release&gt;/conflict.json</code> and the versions beside it, confirm the
+  right version with the collection's curators through another channel, then
+  <code>4eve follow resolve demo --accept &lt;sha256&gt; --reason-code CONFIRMED_WITH_CURATORS --as olga</code>
+  (or <code>--trust &lt;new reference&gt;</code> when a key was compromised). Never resolve by counting sources.</li>
+<li><strong>Damaged mirror files.</strong> <code>4eve audit --collection &lt;name&gt;</code> reads the mirror in full and moves
+  damaged files to <code>state/feeds/&lt;id&gt;/quarantine/</code>; the next <code>follow sync</code> fetches verified
+  copies (<code>repaired</code>).</li>
+</ul>
+<h2 id="node-identity-peers-and-placement">Node identity, peers and placement<a class="headerlink" href="#node-identity-peers-and-placement" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="n">4eve</span> <span class="n">node</span> <span class="n">init</span> <span class="p">-</span><span class="n">-operator</span> <span class="s2">"Archive B"</span> <span class="p">-</span><span class="n">-domain</span> <span class="n">provider</span><span class="p">=</span><span class="n">cloudco</span> <span class="p">-</span><span class="n">-domain</span> <span class="n">site</span><span class="p">=</span><span class="n">fra</span><span class="p">-</span><span class="n">1</span> <span class="p">-</span><span class="n">-url</span> <span class="n">https</span><span class="p">://</span><span class="n">archive-b</span><span class="p">.</span><span class="n">example</span><span class="p">/</span><span class="n">bundle</span><span class="p">/</span><span class="n">v1</span> <span class="p">-</span><span class="o">-as</span> <span class="n">olga</span>
+<span class="n">4eve</span> <span class="n">node</span> <span class="n">card</span> <span class="p">-</span><span class="n">-output</span> <span class="n">archive-b-card</span><span class="p">.</span><span class="n">json</span>      <span class="c"># hand it to partners through a channel they trust</span>
+<span class="n">4eve</span> <span class="n">peer</span> <span class="n">add</span> <span class="n">archive-a-card</span><span class="p">.</span><span class="n">json</span> <span class="p">-</span><span class="o">-as</span> <span class="n">olga</span>      <span class="c"># pin a partner from its card (or a contact list)</span>
+<span class="n">4eve</span> <span class="n">placement</span> <span class="n">check</span> <span class="p">-</span><span class="n">-sample</span> <span class="n">4</span>                  <span class="c"># daily: signed inventories plus sampled reads</span>
+<span class="n">4eve</span> <span class="n">placement</span> <span class="n">check</span> <span class="p">-</span><span class="n">-full</span>                      <span class="c"># periodically: every object (witnessed copies)</span>
+<span class="n">4eve</span> <span class="n">placement</span> <span class="n">status</span>
+<span class="n">4eve</span> <span class="n">placement</span> <span class="n">loss</span> <span class="p">-</span><span class="n">-domain</span> <span class="n">provider</span>
+<span class="n">4eve</span> <span class="n">placement</span> <span class="n">plan</span>                              <span class="c"># what to repair or add first, and how</span>
+</code></pre></div>
+<ul>
+<li><strong>Declare failure domains honestly and coarsely</strong>: administration, identity, billing,
+  provider, site, power, network, update_channel, subcontractor. Use labels, not addresses
+  (<code>site=fra-1</code>, not a street). Undeclared domains are reported as unknown and never count as
+  independent; the software cannot verify a declaration.</li>
+<li><strong>Case acknowledgments.</strong> Curators who notify a pinned peer by its node id
+  (<code>4eve case notify &lt;case&gt; --partner ed25519:… --as ana</code>) need no reply from its operator:
+  <code>placement check</code> enters the acknowledgment in the case once the peer's signed inventory
+  shows the release that carries the case's outcome (<code>docs/RIGHTS.md</code> §4). Run the check
+  after partners had time to sync.</li>
+<li><strong>Cards</strong> carry the node key and declarations, signed by the node. Pin a card only when it
+  reached you through a channel you trust (in person, a signed letter, a call where you compare
+  the node id). <code>4eve node card --contacts</code> writes a contact list of your card and your pinned
+  peers' cards; importing one trusts whoever handed it over.</li>
+<li><strong>States.</strong> A copy counts toward targets only when read in full by its holder
+  (<code>fully_verified</code>) or sampled/read in full by another node (<code>sampled</code>, <code>witnessed</code>) within the
+  collection's online window. <code>reported</code>, <code>expired</code>, <code>stale</code>, <code>corrupt</code> and <code>inaccessible</code>
+  (unknown, not lost) copies do not count. Collections are <code>healthy</code>, <code>below_target</code>,
+  <code>critical</code> (every counting copy under one administration or sharing one declared domain),
+  <code>last_verified_copy</code> or <code>unknown</code>.</li>
+<li><strong>Correlated loss</strong> (<code>placement loss</code>) answers "what if this operator, provider or site
+  disappeared?" with the copies, objects, bytes and works that would remain recoverable here.</li>
+<li><strong>Repair priorities</strong> (<code>placement plan</code>) list every collection this node holds in the order
+  to act on: first those with no verified copy, then those with one; then those that losing
+  one declared operator, provider, site or other domain would hurt most (fewest works, then
+  objects, then copies left); then those missing more copies, operators, sites or offline
+  copies against their targets; then the oldest verification, the most works and bytes no
+  other collection here holds, and the fewest copies to repair from. How often a collection is
+  read is never an input, so popular items cannot push rare ones down. Each collection comes
+  with its next steps: <code>verify</code> (copies not read within the window), <code>repair</code>, <code>reach</code>
+  (inaccessible: unknown, not lost), <code>update</code> (an older release), <code>add_copy</code>,
+  <code>add_independent_copy</code> and <code>add_offline_copy</code>. Undeclared domains do not count as one shared
+  domain here; <code>placement loss</code> still shows them grouped.</li>
+<li><strong>In the curator workspace</strong> (<code>serve --admin</code>), the <em>Copies</em> section shows the same status
+  and order of repairs, with each reason and next step in the reader's language, and checks the
+  pinned peers on request (four files of each collection, or every file). Declaring this node
+  and pinning peers stay on the command line. The JSON of <code>placement status</code> and <code>placement
+  plan</code> carries each reason and step as a code with its values (<code>findings</code>; <code>step</code>, <code>values</code>
+  and <code>command</code>) besides the English sentence.</li>
+</ul>
+<h2 id="archival-packages-bagit-ocfl-premis">Archival packages (BagIt, OCFL, PREMIS)<a class="headerlink" href="#archival-packages-bagit-ocfl-premis" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>4eve<span class="w"> </span>package<span class="w"> </span>bagit<span class="w"> </span>&lt;bundle&gt;<span class="w"> </span>--trust<span class="w"> </span>&lt;reference&gt;<span class="w"> </span>--output<span class="w"> </span>&lt;new<span class="w"> </span>dir&gt;<span class="w">             </span><span class="c1"># transfer: BagIt 1.0, PREMIS inside</span>
+4eve<span class="w"> </span>package<span class="w"> </span>ocfl<span class="w"> </span>&lt;bundle&gt;<span class="w"> </span>--trust<span class="w"> </span>&lt;reference&gt;<span class="w"> </span>--storage-root<span class="w"> </span>&lt;ocfl<span class="w"> </span>root&gt;<span class="w">      </span><span class="c1"># custody: one OCFL version per release</span>
+4eve<span class="w"> </span>package<span class="w"> </span>premis<span class="w"> </span>&lt;bundle&gt;<span class="w"> </span>--trust<span class="w"> </span>&lt;reference&gt;<span class="w"> </span>--output<span class="w"> </span>&lt;new<span class="w"> </span>file.xml&gt;<span class="w">       </span><span class="c1"># preservation description</span>
+4eve<span class="w"> </span>package<span class="w"> </span>checkout<span class="w"> </span>--storage-root<span class="w"> </span>&lt;ocfl<span class="w"> </span>root&gt;<span class="w"> </span>--object-id<span class="w"> </span>&lt;id&gt;<span class="w"> </span><span class="o">[</span>--object-version<span class="w"> </span>v1<span class="o">]</span><span class="w"> </span>--output<span class="w"> </span>&lt;new<span class="w"> </span>dir&gt;
+</code></pre></div>
+<p>Only a bundle that verifies in full is packaged. Run <code>package ocfl</code> after each release (for
+example after <code>follow sync</code> or <code>release create</code>) to keep a versioned repository copy; an
+unchanged release adds nothing. An OCFL storage root keeps withdrawn content in earlier
+versions, so keep it with the custody vault, never on a public share. Check packages with
+independent tools before handing them to another system: <code>python tools/interop/check.py bag|ocfl|premis &lt;path&gt;</code>
+(setup and results: <code>spec/v1/ARCHIVAL.md</code>, <code>docs/STATUS.md</code>).</p>
+<h2 id="research-assistant-optional">Research assistant (optional)<a class="headerlink" href="#research-assistant-optional" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>4eve<span class="w"> </span>serve<span class="w"> </span>--assistant<span class="w">                    </span><span class="c1"># builds the public passage index if missing or stale</span>
+4eve<span class="w"> </span>semantic<span class="w"> </span>build<span class="w"> </span>--collection<span class="w"> </span>&lt;slug&gt;<span class="w">   </span><span class="c1"># or build it beforehand (and after each release)</span>
+4eve<span class="w"> </span>semantic<span class="w"> </span>status<span class="w"> </span>--collection<span class="w"> </span>&lt;slug&gt;
+4eve<span class="w"> </span>semantic<span class="w"> </span>evaluate<span class="w"> </span>cases.json<span class="w"> </span>--collection<span class="w"> </span>&lt;slug&gt;
+</code></pre></div>
+<p>The assistant is off unless the node starts with <code>--assistant</code>; the web app shows <strong>Ask</strong> only
+then. It quotes permitted passages verbatim with exact citations or abstains, never logs
+questions and never sends anything elsewhere (details, guarantees and limits:
+<code>docs/INTELLIGENCE.md</code>, ADR-0017). Building the index reads every permitted text once; it
+lives in <code>local/semantic/</code> next to the search index and can be deleted at any time. A 4eve
+built without the <code>intelligence</code> feature refuses <code>--assistant</code> with <code>FEATURE_UNAVAILABLE</code>.
+Run the evaluator with your own cases before offering the assistant to readers, and treat any
+forbidden or invalid citation as a blocker.</p>
+<h2 id="knowledge-graph-optional">Knowledge graph (optional)<a class="headerlink" href="#knowledge-graph-optional" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>4eve<span class="w"> </span>serve<span class="w"> </span>--graph<span class="w">                                     </span><span class="c1"># offer each catalog's public graph</span>
+4eve<span class="w"> </span>graph<span class="w"> </span>pending<span class="w"> </span>--collection<span class="w"> </span>&lt;slug&gt;<span class="w">                 </span><span class="c1"># inferred edges awaiting review</span>
+4eve<span class="w"> </span>graph<span class="w"> </span>review<span class="w"> </span>&lt;edge&gt;<span class="w"> </span>--confirm<span class="p">|</span>--reject<span class="w"> </span>--reason<span class="w"> </span><span class="s2">"..."</span><span class="w"> </span>--as<span class="w"> </span>&lt;reviewer&gt;<span class="w"> </span>--collection<span class="w"> </span>&lt;slug&gt;
+</code></pre></div>
+<p>The graph is off unless the node starts with <code>--graph</code>; the web app shows <strong>Connections</strong> only
+then. The node builds each catalog's graph for the public audience, in memory and off its
+request threads, rebuilds it when the release, the restrictions or a review decision changes
+(and every ten minutes), and checks every node and edge again before answering, so withdrawals
+and open cases apply at once (details: <code>docs/INTELLIGENCE.md</code>, ADR-0018). Building reads every
+permitted text once; nothing is written to disk. A 4eve built without the <code>intelligence</code>
+feature refuses <code>--graph</code> with <code>FEATURE_UNAVAILABLE</code>. Review inferred edges before offering the
+graph to readers: unreviewed inferences are shown, labeled as leads to check.</p>
+<h2 id="configuration">Configuration<a class="headerlink" href="#configuration" title="Permanent link">&para;</a></h2>
+<p><code>4eve-workspace.json</code> at the workspace root (created by <code>4eve init</code>; see
+<code>docs/examples/4eve-workspace.sample.json</code>). Safe defaults:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>deployment</code></td>
+<td><code>production</code> (<code>demo</code> with <code>--demo</code>)</td>
+<td>Demo workspaces allow test identities and test-only material and are labeled everywhere</td>
+</tr>
+<tr>
+<td><code>network</code></td>
+<td><code>offline</code></td>
+<td>Networking is always opt-in</td>
+</tr>
+<tr>
+<td><code>purpose</code></td>
+<td><code>reading</code> (<code>demo</code> for demos)</td>
+<td>Default purpose for permission checks</td>
+</tr>
+<tr>
+<td><code>territory</code></td>
+<td><code>null</code></td>
+<td>ISO 3166-1 code; territorial grants deny until it is set</td>
+</tr>
+<tr>
+<td><code>operator</code></td>
+<td><code>null</code></td>
+<td>Operator identifier used by operator-scoped grants</td>
+</tr>
+</tbody>
+</table>
+<p>Edit the file only while no command is running. Secrets never belong in it; keys live in
+<code>keys/</code> (see <code>SECURITY.md</code>).</p>
+<h2 id="signing-keys-and-custodians">Signing keys and custodians<a class="headerlink" href="#signing-keys-and-custodians" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Each identity created with <code>4eve identity create</code> keeps its secret key in
+  <code>keys/&lt;name&gt;.json</code> of the workspace where it was created. For collections with a threshold
+  above 1, create each custodian's identity <strong>in that custodian's own workspace on their own
+  device</strong>, export only the public part (<code>4eve identity export</code>), and register it in the
+  library workspace with <code>4eve identity import --role curator</code> after comparing the key id by
+  an independent channel (phone, paper, video call). Their approvals then arrive as detached
+  signatures (<code>4eve proposal export</code> → <code>4eve sign</code> → <code>4eve proposal attach</code>).</li>
+<li>A delegate (<code>publisher</code>) key signs routine releases without the custodians, so keep it on
+  the publishing host only, back it up separately from custodian keys, and keep delegation
+  periods short. On suspicion run <code>4eve collection undelegate</code> and distribute the new trust
+  reference.</li>
+<li>Back up <code>keys/</code> offline and encrypted; losing more than n − k custodian keys freezes a
+  collection until a successor continues it (<code>docs/SUCCESSION.md</code>).</li>
+<li>Open proposals live in the workspace database with review copies under
+  <code>state/proposals/</code>; they never contain secret keys.</li>
+</ul>
+<h2 id="application-updates-signed-with-tuf">Application updates (signed with TUF)<a class="headerlink" href="#application-updates-signed-with-tuf" title="Permanent link">&para;</a></h2>
+<p>Updates of the 4Eve program are protected separately from collection publication
+(<code>docs/DECISIONS/0013-application-updates-tuf.md</code>): a standard TUF 1.0 repository, signed
+with <strong>update keys</strong> that are never collection keys. The repository is a plain directory
+(<code>metadata/</code>, <code>targets/</code>); copying it to a mirror or to removable media is the distribution
+and the independent offline installation path. Project root keys and their holders are an
+owner decision; until they exist only test and demo repositories do.</p>
+<p><strong>Keys.</strong> Each holder generates their own key on their own device and shares only the public
+file, after confirming its <code>key_id</code> with whoever builds root metadata by an independent
+channel:</p>
+<div class="highlight"><pre><span></span><code>4eve dist keygen --output root-a.pk8      # writes root-a.pk8 (secret, stays here) and root-a.pub.json
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Signs</th>
+<th>Held</th>
+<th>Default expiry</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>root (k of n)</td>
+<td>which keys hold every role</td>
+<td>offline, by different people</td>
+<td>365 days</td>
+</tr>
+<tr>
+<td>targets</td>
+<td>the list of artifacts: versions, channels, platforms, hashes, rollout</td>
+<td>offline, release manager</td>
+<td>180 days</td>
+</tr>
+<tr>
+<td>snapshot</td>
+<td>the consistent set of metadata</td>
+<td>release host</td>
+<td>90 days</td>
+</tr>
+<tr>
+<td>timestamp</td>
+<td>freshness; clients refuse an expired one (freeze protection)</td>
+<td>release host or a scheduled job</td>
+<td>30 days</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Initial ceremony.</strong> Signing is sequential: the repository holds no secrets, so pass it (on
+removable media) from holder to holder; each signs with their own key.</p>
+<div class="highlight"><pre><span></span><code>4eve dist init updates --root-key root-a.pk8 --root-key root-b.pub.json --root-key root-c.pub.json --root-threshold 2 \
+  --targets-key targets.pub.json --snapshot-key snapshot.pub.json --timestamp-key timestamp.pub.json
+4eve dist sign-root updates --key root-b.pk8   # holder B, on their device
+4eve dist status updates                       # 2 of 2 root signatures: complete
+</code></pre></div>
+<p>Ship <code>updates/metadata/1.root.json</code> with every installation (installer or package) as its
+trusted root, and publish its SHA-256 where readers can compare it independently.</p>
+<p><strong>Publishing.</strong> Versions are immutable per channel and platform; <code>--recommend</code> makes a
+version the one installations should run, optionally for a share of installations first.</p>
+<div class="highlight"><pre><span></span><code>4eve dist publish updates --artifact 4eve-1.4.0-windows-x86_64.zip --version 1.4.0 --platform windows-x86_64 \
+  --recommend --rollout-percent 10 --key targets.pk8 --key snapshot.pk8 --key timestamp.pk8
+4eve dist promote updates --version 1.4.0 --platform windows-x86_64 --rollout-percent 100 --key ...   # widen
+</code></pre></div>
+<p>Each installation decides privately whether it falls within the percentage, from a random
+identifier it keeps in its update state; nothing is reported to the publisher. Writes are
+ordered so an interrupted publication never damages what clients use: the artifact first
+(verified while copying), new versioned metadata next, <code>timestamp.json</code> last and atomically.
+Rerun an interrupted command; partial files are replaced.</p>
+<p><strong>Routine renewal.</strong> Renew the timestamp well before it expires (weekly, like scrubbing):
+<code>4eve dist refresh updates --key timestamp.pk8</code>. Before the snapshot or targets metadata
+expire, re-sign every role (<code>refresh</code> with the targets, snapshot and timestamp keys, or any
+publication). <code>4eve dist status</code> shows each expiry and the date to refresh before.</p>
+<p><strong>Installing an update</strong> (on each installation; <code>--state</code> defaults to
+<code>&lt;workspace&gt;/state/updates</code> when <code>--root</code> names a workspace):</p>
+<div class="highlight"><pre><span></span><code>4eve update check --repo E:\4eve-updates --trusted-root C:\4eve\trusted-root.json --root C:\4eve\library
+4eve update fetch --repo E:\4eve-updates --trusted-root C:\4eve\trusted-root.json --root C:\4eve\library \
+  --output C:\4eve\incoming\4eve-1.4.0.zip
+</code></pre></div>
+<p><code>fetch</code> writes the artifact only after its length and hashes match the signed metadata. Then:
+stop the node; keep the current program as the rollback copy (for example <code>4eve.previous</code>);
+install the new one; run <code>4eve doctor</code> and <code>4eve audit --collection &lt;c&gt;</code> as the smoke test;
+start the node and check <code>/api/v1/health/ready</code>. If any step fails, stop, restore the kept
+program, start again and report the failure (<code>docs/RECOVERY.md</code> §8).</p>
+<ul>
+<li>The update state holds the newest metadata and root this installation verified (rollback
+  protection) and its rollout identifier. Back it up with the workspace; do not delete it to
+  silence an error.</li>
+<li>Removable media and mirrors: <code>--repo F:\4eve-updates</code> or <code>--repo file:///F:/4eve-updates</code>.
+  Sites offline longer than the timestamp validity may pass <code>--allow-expired</code>, which prints a
+  warning: signatures, hashes and rollback protection still apply, freeze protection does not.</li>
+<li>Over the network: <code>--repo https://updates.example.org/4eve/</code> (any static web server that
+  serves the repository's <code>metadata/</code> and <code>targets/</code> folders as they are). Plain <code>http://</code> is
+  accepted only on this machine, or with <code>--allow-http</code> on a network you trust; redirects are
+  refused, so give the final address. The transport adds no trust: metadata and artifacts are
+  verified exactly as from media. A server learns that an installation checked for updates
+  and which files it fetched, nothing more (the rollout identifier stays on the installation).
+  A server that cannot be reached, or answers with an error, ends the command with
+  <code>UPDATE_UNAVAILABLE</code> and nothing changes; run it again later or use media.</li>
+</ul>
+<p><strong>Rollback.</strong> An operator may always restore the program they kept. For every installation,
+the trusted rollback is to recommend the previous version:
+<code>4eve dist promote updates --version 1.3.2 --platform windows-x86_64 --key ...</code>; <code>check</code>
+then reports <code>sanctioned-rollback</code> and <code>fetch</code> accepts the older version. Any other downgrade
+is refused unless the operator passes <code>--allow-downgrade</code>. A defective or compromised build
+is then withdrawn from the signed targets and its file deleted:
+<code>4eve dist retract updates --version 1.4.0 --platform windows-x86_64 --key ...</code> (the
+recommended version cannot be retracted; promote another one first).</p>
+<p><strong>Rotation, loss and compromise of update keys.</strong> Keys change through a new root version,
+which installations follow without a new installer:</p>
+<ol>
+<li>Draft: <code>4eve dist rotate updates --timestamp-key timestamp-2.pub.json</code> (any of
+   <code>--root-key</code>, <code>--root-threshold</code>, <code>--targets-key</code>, <code>--snapshot-key</code>, <code>--timestamp-key</code>,
+   <code>--root-expires</code>). The draft waits in <code>root-draft/</code>, invisible to clients.</li>
+<li>Sign: a threshold of the <strong>current</strong> root keys and a threshold of the <strong>next</strong> root keys
+   run <code>4eve dist sign-root</code>; a retiring holder's signature counts for the current root. Once
+   both thresholds are met the root moves into <code>metadata/</code>.</li>
+<li>Re-sign immediately with the new keys: <code>refresh --key timestamp-2.pk8</code> if only the
+   timestamp key changed, otherwise <code>refresh</code> with the targets, snapshot and timestamp keys.
+   Until then installations refuse the repository (they fail closed).</li>
+</ol>
+<p>Installations walk the chain of root versions from the one they trust and remember the newest,
+so a mirror that hides newer root versions cannot hold them on retired keys.</p>
+<ul>
+<li>A lost or compromised timestamp, snapshot or targets key: rotate that role. After a
+  compromise, review <code>4eve dist status</code> before re-signing (a stolen targets key can list a
+  build) and retract anything you did not publish.</li>
+<li>A lost root key: while at least k root keys remain, rotate it out. With fewer than k left the
+  repository can no longer change its keys: start a new repository with new root keys and ship
+  its root with a new installer; installations adopt it with a new <code>--state</code> directory.</li>
+<li>Keep root and targets keys offline, encrypted and backed up separately; never on the host
+  that serves the repository.</li>
+</ul>
+<h2 id="capacity-model-formulas">Capacity model (formulas)<a class="headerlink" href="#capacity-model-formulas" title="Permanent link">&para;</a></h2>
+<p>Decimal units. All numbers are hypotheses until measured on your hardware.</p>
+<ul>
+<li>Replica storage = unique bytes × Σ(share of bytes × copies). Example: 100 million files ×
+  5 MB = 500 TB unique; 10% of bytes at 5 copies and 90% at 3 gives a factor of 3.2, so
+  1.6 PB of replicas; keeping 20% free means 1.6 / 0.8 = 2 PB installed, before filesystem
+  overhead, versions, derivatives, indexes, growth and staging.</li>
+<li>Transfer seconds = bytes × 8 / (nominal bit/s × observed utilization). Example: 500 TB at
+  1 Gbit/s and 70% utilization ≈ 5.7 million s ≈ 66 days of ideal continuous transfer.</li>
+<li>Scrub budget per day = custody bytes / policy window in days. Example: 2 TB over 90 days
+  ≈ 22 GB per day of full reads, on top of repair and restore traffic.</li>
+</ul>
+<p><code>4eve capacity</code> computes these from stated assumptions and repeats inputs, formulas and what
+is not included (filesystem overhead and parity, versions and derivatives, growth and staging,
+repair traffic and media logistics). The specification's example:</p>
+<div class="highlight"><pre><span></span><code>4eve<span class="w"> </span>capacity<span class="w"> </span>--files<span class="w"> </span><span class="m">100000000</span><span class="w"> </span>--average<span class="w"> </span>5MB<span class="w"> </span>--tier<span class="w"> </span><span class="m">10</span>%:5<span class="w"> </span>--tier<span class="w"> </span><span class="m">90</span>%:3<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--committed<span class="w"> </span><span class="m">1</span>.5PB<span class="w"> </span>--volunteer<span class="w"> </span>1PB<span class="w"> </span>--cost<span class="w"> </span><span class="nv">storage_tb_month</span><span class="o">=</span><span class="m">2</span><span class="w"> </span>--cost<span class="w"> </span><span class="nv">staff</span><span class="o">=</span><span class="m">12000</span>
+<span class="c1"># replica factor 3.200, replica storage 1.600 PB, installed (20% free) 2.000 PB,</span>
+<span class="c1"># first full copy 66.1 days at 1 Gbit/s and 70%, committed shortfall 500 TB</span>
+</code></pre></div>
+<ul>
+<li><code>--tier SHARE:COPIES</code> (shares of bytes add to 100%), <code>--free-percent</code>, <code>--link-bps</code>,
+  <code>--utilization-percent</code>, <code>--paths</code> (independent network paths used at once),
+  <code>--failed-percent</code> (transfers repeated), <code>--read-rate</code> and <code>--scrub-days</code> (full-read cycle).</li>
+<li><code>--committed</code> is capacity backed by agreements; <code>--volunteer</code> is reported but never counted
+  toward the target. Size the committed capacity, and a twelve-month continuity budget for it,
+  before expanding (GOVERNANCE.md).</li>
+<li><code>--cost NAME=RATE</code>: <code>storage_tb_month</code> (per installed TB), <code>replica_tb_month</code>, <code>egress_tb</code>
+  (one full copy per month), any other name is a fixed monthly amount (staff, audit, rights
+  review, accessibility work, recovery exercises). No vendor prices are built in: label your
+  own assumptions and their dates when you publish a plan.</li>
+<li>Units are decimal (kB, MB, GB, TB, PB); binary units are refused rather than converted.</li>
+</ul>
+<p>Measured benchmarks for this machine are in <code>docs/BENCHMARKS.md</code>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../CURATOR/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Curator">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Curator
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../deploy/" class="md-footer__link md-footer__link--next" aria-label="Next: Deployment">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Deployment
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Code under the Apache License 2.0 · documentation under CC BY 4.0 · test vectors and fixtures under CC0 1.0
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/dragoscv/4eve-library" target="_blank" rel="noopener" title="Source code, issues and releases on GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "content.tabs.link", "navigation.footer", "navigation.indexes", "navigation.instant", "navigation.sections", "navigation.tabs", "navigation.top", "search.highlight", "search.suggest", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../assets/mermaid.min.js"></script>
+      
+    
+  </body>
+</html>

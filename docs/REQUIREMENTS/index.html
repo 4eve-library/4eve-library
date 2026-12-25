@@ -1,0 +1,4293 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A public digital library that people other than its founders can verify, recover, rebuild and read offline.">
+      
+      
+        <meta name="author" content="Dragos Catalin and the 4Eve Library contributors">
+      
+      
+        <link rel="canonical" href="https://dragoscv.github.io/4eve-library/docs/REQUIREMENTS/">
+      
+      
+        <link rel="prev" href="../STATUS/">
+      
+      
+        <link rel="next" href="../BENCHMARKS/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/logo.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Requirements - 4Eve Library</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/site.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#requirements-traceability-matrix" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="4Eve Library" class="md-header__button md-logo" aria-label="4Eve Library" data-md-component="logo">
+      
+  <img src="../../assets/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            4Eve Library
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Requirements
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../download/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Download
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../get-started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Get started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../READER/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Guides
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../spec/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Specification
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../PRODUCT/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Project
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../ro/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Română
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="https://github.com/dragoscv/4eve-library" class="md-tabs__link">
+        
+  
+  
+    
+  
+  GitHub
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="4Eve Library" class="md-nav__button md-logo" aria-label="4Eve Library" data-md-component="logo">
+      
+  <img src="../../assets/logo.svg" alt="logo">
+
+    </a>
+    4Eve Library
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../download/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Download
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../get-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Get started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../apps/desktop/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../READER/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reader
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../apps/mobile/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Android app
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CURATOR/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Curator
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../OPERATOR/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operator
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deploy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../RECOVERY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recovery
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SUCCESSION/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Succession
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../RIGHTS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rights
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../INTELLIGENCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OCR, knowledge graph and assistant
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PRIVACY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Privacy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ACCESSIBILITY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accessibility
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../I18N/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Languages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BUILD/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Building from source
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../spec/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Specification
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Specification
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/v1/INTERCHANGE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interchange format
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/v1/TRUST/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Trust model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/v1/SYNC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Synchronization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/v1/ARCHIVAL/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Archival packages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/v1/DATA-DICTIONARY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data dictionary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/v1/IMPLEMENTATION-GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Implementation guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Project
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PRODUCT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Product
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../STATUS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Status and evidence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Requirements
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Requirements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#brand-language-and-voice-02" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Brand, language and voice (§02)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#product-boundaries-03" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Product boundaries (§03)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#journeys-04" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Journeys (§04)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#experience-and-accessibility-05" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Experience and accessibility (§05)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#architecture-06" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Architecture (§06)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#domain-model-and-format-07" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Domain model and format (§07)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ingestion-and-rights-08" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ingestion and rights (§08)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sync-trust-continuity-09" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sync, trust, continuity (§09)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#preservation-10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Preservation (§10)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#search-and-intelligence-11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Search and intelligence (§11)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#interfaces-and-operations-1213" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interfaces and operations (§12–§13)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scale-governance-evidence-1417" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scale, governance, evidence (§14–§17)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BENCHMARKS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Benchmarks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../COMPATIBILITY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Compatibility
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../THREAT-MODEL/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Threat model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SECURITY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security policy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GOVERNANCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Governance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../LICENSING/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Licensing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DEPENDENCIES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dependencies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../RELEASE-CHECKLIST/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Release checklist
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CHANGELOG/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CONTRIBUTING/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CODE_OF_CONDUCT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Code of conduct
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_16" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../DECISIONS/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decisions
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6_16" id="__nav_6_16_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_16_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_16">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Decisions
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DECISIONS/0001-repository-layout-and-toolchain/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0001: Repository layout and pinned toolchain
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DECISIONS/0002-directory-bundle-format/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0002: A plain directory bundle with content-addressed objects and signed manifests
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DECISIONS/0003-strict-json/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0003: Strict JSON and deterministic generation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DECISIONS/0004-signatures-and-trust/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0004: Ed25519 detached signatures with a context prefix; trust from separate references
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DECISIONS/0005-custody-publication-search-personal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0005: Separate custody, publication, search and personal data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DECISIONS/0006-restore-staging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0006: Restore through journaled staging with verify-after-write
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DECISIONS/0007-rights-evaluation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0007: Rights evaluation is conservative, scoped and clock-aware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DECISIONS/0008-search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0008: Lexical search with SQLite FTS5 and an explicit folding normalizer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DECISIONS/0009-independent-verifier/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0009: An independent verifier in Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DECISIONS/0010-web-delivery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0010: Web delivery as a static PWA served by the node
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DECISIONS/0011-contracts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0011: Published contracts with closed validation and generated types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DECISIONS/0012-multi-party-approval-and-delegation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0012: Multi-party approval through proposals; in-band delegations authenticated by custodians
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DECISIONS/0013-application-updates-tuf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0013: Application updates through TUF with the tough library
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DECISIONS/0014-curator-workspace-authentication/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0014: A loopback-only web curator workspace with one-time codes from the CLI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DECISIONS/0015-federation-by-pull/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0015: Federation by pull: feeds, a read-only bundle view and signed node inventories
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DECISIONS/0016-archival-adapters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0016: Archival adapters around the bundle, validated by independent tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DECISIONS/0017-optional-intelligence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0017: Optional intelligence: extractive, permission-checked, removable
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DECISIONS/0018-ocr-corrections-and-graph/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0018: OCR as attributed derivatives, corrections as new files, an advisory knowledge graph
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DECISIONS/0019-desktop-app/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0019: A desktop app around the same node: launcher, one window per library, opt-in preservation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DECISIONS/0020-mobile-app/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0020: A mobile app as a client of a node, with a verified shelf of saved editions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DECISIONS/0021-licenses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0021: Apache-2.0 for code, CC BY 4.0 for documentation, CC0 for test data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DECISIONS/0022-hosting-and-distribution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0022: Hosting, continuous verification and distribution on GitHub
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../ro/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Română
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Română
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ro/download/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Descărcare
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://github.com/dragoscv/4eve-library" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitHub
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#brand-language-and-voice-02" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Brand, language and voice (§02)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#product-boundaries-03" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Product boundaries (§03)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#journeys-04" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Journeys (§04)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#experience-and-accessibility-05" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Experience and accessibility (§05)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#architecture-06" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Architecture (§06)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#domain-model-and-format-07" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Domain model and format (§07)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ingestion-and-rights-08" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ingestion and rights (§08)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sync-trust-continuity-09" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sync, trust, continuity (§09)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#preservation-10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Preservation (§10)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#search-and-intelligence-11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Search and intelligence (§11)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#interfaces-and-operations-1213" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interfaces and operations (§12–§13)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scale-governance-evidence-1417" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scale, governance, evidence (§14–§17)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="requirements-traceability-matrix">Requirements traceability matrix<a class="headerlink" href="#requirements-traceability-matrix" title="Permanent link">&para;</a></h1>
+<p>Stable IDs. Status: <strong>Done</strong> (implemented and tested here), <strong>Partial</strong> (implemented with
+named gaps), <strong>Planned</strong> (not started; milestone shown), <strong>External</strong> (needs the owner or a
+third party). Evidence names the test or command that demonstrates the requirement.
+Last updated with docs/STATUS.md.</p>
+<h2 id="brand-language-and-voice-02">Brand, language and voice (§02)<a class="headerlink" href="#brand-language-and-voice-02" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+<th>MS</th>
+<th>Owner</th>
+<th>Evidence</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BR-01</td>
+<td>Name "4Eve Library" exact; slug <code>4eve-library</code>; CLI <code>4eve</code>; identifiers <code>four_eve</code></td>
+<td>M0</td>
+<td>all</td>
+<td><code>Cargo.toml</code>, <code>crates/*</code>, <code>4eve --help</code></td>
+<td>Done</td>
+</tr>
+<tr>
+<td>BR-02</td>
+<td>No assumed domain, trademark or package name; configurable origins</td>
+<td>M0</td>
+<td>node, web</td>
+<td><code>--listen</code>, relative API base in web</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>L10N-01</td>
+<td>English default even under another OS/browser locale</td>
+<td>M2</td>
+<td>web, i18n</td>
+<td>e2e <code>journeys.spec.ts</code> › A01 (Edge with ro-RO browser locale opens <code>/en/</code>)</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>L10N-02</td>
+<td>Explicit localized URL / saved choice wins; persisted locally, no account</td>
+<td>M2</td>
+<td>web</td>
+<td>e2e A01: <code>#lang</code> choice persists across restarts; explicit <code>/en/</code> URL wins over saved <code>ro</code></td>
+<td>Done</td>
+</tr>
+<tr>
+<td>L10N-03</td>
+<td>Romanian full second locale from first UI release</td>
+<td>M2</td>
+<td>i18n</td>
+<td><code>packages/i18n/messages/ro.json</code> (362 keys, one/few/other plurals, comma-below ș ț)</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>L10N-04</td>
+<td>Typed resources; key parity, interpolation, missing-key checks in CI; pseudo-locale</td>
+<td>M2</td>
+<td>i18n</td>
+<td><code>packages/i18n/scripts/check.mjs</code> (parity, placeholders, CLDR categories, pseudo drift) + compile-time parity in <code>src/index.ts</code>; pseudo-locale e2e in <code>layout.spec.ts</code>; CI workflow configured, not executed here</td>
+<td>Done (local)</td>
+</tr>
+<tr>
+<td>L10N-05</td>
+<td>BCP 47 tags on records; UTC interchange timestamps; originals and diacritics kept; search folding separate</td>
+<td>M1</td>
+<td>core, catalog</td>
+<td><code>model.rs</code> tests, <code>normalize.rs</code> tests</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>L10N-06</td>
+<td>UI, document, search and translation languages independent</td>
+<td>M2</td>
+<td>web</td>
+<td>e2e A01: Romanian UI lists English and Romanian titles unchanged with correct <code>lang</code></td>
+<td>Done</td>
+</tr>
+<tr>
+<td>L10N-07</td>
+<td>Canonical docs, CLI help, diagnostics in English; stable machine codes</td>
+<td>M0</td>
+<td>all</td>
+<td><code>spec/v1/error-codes.json</code></td>
+<td>Done</td>
+</tr>
+</tbody>
+</table>
+<h2 id="product-boundaries-03">Product boundaries (§03)<a class="headerlink" href="#product-boundaries-03" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+<th>MS</th>
+<th>Owner</th>
+<th>Evidence</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PB-01</td>
+<td>Browse/read authorized works without registration; offline search/verify/export/recovery</td>
+<td>M1–M2</td>
+<td>cli, node, web</td>
+<td><code>recovery_fixture</code> tests (no network code in core)</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>PB-02</td>
+<td>Independent catalogs; no universal admin, global key, central domain, blockchain, payment</td>
+<td>M0</td>
+<td>core</td>
+<td>trust per collection (TRUST.md)</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>PB-03</td>
+<td>Custody, description, distribution and personal reading separated</td>
+<td>M1</td>
+<td>storage</td>
+<td>vault vs bundle vs local profile (ADR-0005)</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>PB-04</td>
+<td>Sharing opt-in; reading never enrolls a host</td>
+<td>M4</td>
+<td>sync</td>
+<td>sharing is opt-in on both sides (<code>4eve serve --share</code>, <code>4eve follow add</code> by an operator); the reader app and readers' devices have no hosting code path; SYNC.md §1</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>PB-05</td>
+<td>Public network only for authorized material; no DRM bypass; withdrawn not republished</td>
+<td>M1</td>
+<td>storage, policy</td>
+<td>DRM EPUB/PDF rejected; <code>OBJECT_NOT_AUTHORIZED</code> vector; withdrawal test</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>PB-06</td>
+<td>Protocol, format, vectors, minimal reader independently implementable</td>
+<td>M1</td>
+<td>spec, tools</td>
+<td>Python verifier passes 31/31 vectors</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>PB-07</td>
+<td>Century-scale migration: human-readable instructions, original bytes, provenance</td>
+<td>M1</td>
+<td>spec</td>
+<td><code>recovery/RECOVERY.txt</code> in every release</td>
+<td>Done</td>
+</tr>
+</tbody>
+</table>
+<h2 id="journeys-04">Journeys (§04)<a class="headerlink" href="#journeys-04" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+<th>MS</th>
+<th>Owner</th>
+<th>Evidence</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>J-READ</td>
+<td>Search, compare editions, open, navigate, bookmark, save offline, restart offline, resume</td>
+<td>M2</td>
+<td>web, node</td>
+<td>e2e <code>journeys.spec.ts</code> › A02 (search → edition → cite → save offline → read → highlight/bookmark → in-book search → offline reload) and <code>offline.spec.ts</code> › A11; resume restores the saved block (no long demo text to assert scrolling)</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>J-RESEARCH</td>
+<td>Side-by-side scan/transcription/translation; cite edition/release/locator in text, BibTeX, RIS, CSL JSON; export notes</td>
+<td>M2</td>
+<td>catalog, web</td>
+<td><code>formats.spec.ts</code> (scan + OCR + transcription side by side; translation compare); cite dialog (text, BibTeX, RIS, CSL JSON) in A02; notes Markdown + JSON export in My Library</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>J-CONTRIB</td>
+<td>Import with origin/rights, duplicates, validation errors, staged diff, explicit approval, custody report</td>
+<td>M1/M3</td>
+<td>storage, web</td>
+<td><code>recovery_fixture::setup</code> (approval required, separation of duties); web curator workspace: stage a folder, findings per item, approve/hold/reject with reasons, release preview (added/changed/removed), confirmed publication, custody view (<code>admin_api.rs</code>, e2e <code>curate.spec.ts</code> J-CURATE); descriptions of one work from several sources compared side by side and grouped reversibly (<code>descriptions_from_two_sources_are_compared_and_grouped_reversibly</code>, e2e J-STEWARD)</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>J-PRESERVE</td>
+<td>Opt-in hosting with quotas, quiet hours, verification, pause, handoff</td>
+<td>M4</td>
+<td>sync</td>
+<td>operators opt in per collection (<code>follow add</code>), cap what they hold (<code>--quota-bytes</code>) and each run (<code>--max-bytes</code>), schedule outside quiet hours (<code>--follow-interval</code> or the OS scheduler), pause and resume (<code>follow pause/resume</code>), verify (<code>audit --collection &lt;mirror&gt;</code>, <code>placement check</code>) and follow handoffs and successors through new references (<code>follow trust</code>); drills A05–A07, A15 (<code>federation.rs</code>); desktop volunteer mode (opt-in folder, storage limit per collection, data limit per update, automatic updates every 6 or 24 hours only while the app is open and outside quiet hours, check, pause, resume, stop keeping or deleting files; <code>volunteer.rs</code> tests, desktop journeys)</td>
+<td>Done (mains-power and metered-network detection not built; the desktop app serves nothing to other computers)</td>
+</tr>
+<tr>
+<td>J-RESTORE</td>
+<td>Removable media, no DB, trusted refs, missing/conflicting inputs, fresh destination, rebuild index, independent verify, report</td>
+<td>M1</td>
+<td>core, cli, tools</td>
+<td><code>recovery_fixture</code> steps 1–6</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>J-APPEAL</td>
+<td>Evidence-backed correction/rights concern, case tracking, second reviewer</td>
+<td>M3</td>
+<td>storage, web</td>
+<td>report file from the edition page; <code>4eve case open --from-report</code>; token-based status (<code>POST /api/v1/case-status</code>) in My Library; review request decided by a different reviewer; e2e <code>cases.spec.ts</code>, <code>cases.rs</code></td>
+<td>Done</td>
+</tr>
+<tr>
+<td>ROLE-01</td>
+<td>Capability matrix with least privilege, collection scope, separate approval</td>
+<td>M1/M3</td>
+<td>storage</td>
+<td>one matrix enforced in <code>access.rs</code> (curator, rights-reviewer, publisher, operator, auditor; collection-scoped curators and reviewers; separation of duties; k-of-n custodian approval; publishers only under an active delegation); <code>4eve identity capabilities</code>; <code>stewardship.rs</code> › permissions test; <code>signing.rs</code></td>
+<td>Done (web sessions and reauthentication: SEC-03)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="experience-and-accessibility-05">Experience and accessibility (§05)<a class="headerlink" href="#experience-and-accessibility-05" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+<th>MS</th>
+<th>Owner</th>
+<th>Evidence</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UX-01</td>
+<td>Original wordmark; warm paper, ink, teal, amber; light/dark/sepia/high-contrast tokens; contrast verified</td>
+<td>M2</td>
+<td>web</td>
+<td><code>apps/web/tests/contrast.test.ts</code> (5 themes × 28 pairs) + axe colour-contrast in 4 themes</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>UX-02</td>
+<td>Self-hosted fonts with system fallbacks; no remote fonts</td>
+<td>M2</td>
+<td>web</td>
+<td>Source Serif 4 (OFL) self-hosted via @fontsource; A11 proves zero network responses</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>UX-03</td>
+<td>Home: search first, browse by subject/language/collection/format, editorial selections, recently added, continue reading, counts with scope and snapshot date</td>
+<td>M2</td>
+<td>web</td>
+<td><code>HomeView.tsx</code>; featured selections via <code>4eve collection feature</code> (<code>curation.rs</code>); counts with scope and snapshot date</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>UX-04</td>
+<td>Search: opt-in shareable filters, keyboard nav, list/grid, stable sort, grouped editions, advanced builder, local saved searches, no private queries in URLs</td>
+<td>M2</td>
+<td>web, catalog</td>
+<td>e2e search privacy/typo/share test, keyboard <code>/</code> and arrow keys, list/grid, saved searches (<code>library.spec.ts</code>), <code>buildQuery</code> unit test</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>UX-05</td>
+<td>Work/edition: roles, alternates, relations, identifiers, corrections, institution, rights, size, checksum, accessibility, last verification; contextual actions with reasons</td>
+<td>M2</td>
+<td>web, node</td>
+<td><code>EditionDetails.tsx</code>; A03 e2e (restricted copy explains <code>RIGHTS_AUDIENCE</code>, metadata-only explains <code>NO_FILES</code>)</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>UX-06</td>
+<td>Reader: EPUB, PDF, text; TOC, history, in-book search, position, zoom, typography, highlights, notes, shortcuts, print, screen reader; anchors with context; orphan detection; scans never misrepresented</td>
+<td>M2</td>
+<td>web</td>
+<td>text, EPUB (sanitized, script-less sandbox), PDF (pdf.js text layer), scan; TOC, history, find, zoom, typography, highlights/notes/bookmarks with anchors (<code>lib.test.ts</code> re-anchoring/orphans), shortcuts, print gated by download permission; manual screen-reader pass not done</td>
+<td>Partial</td>
+</tr>
+<tr>
+<td>UX-07</td>
+<td>My Library: shelves, favorites, downloads, progress, annotations, privacy, quota, backup/import/export/delete</td>
+<td>M2</td>
+<td>web</td>
+<td>e2e <code>library.spec.ts</code> (shelves, favorites, saved searches, export, delete all, import; no personal data in requests)</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>UX-08</td>
+<td>Preserve, Catalogs, Restore views; Unknown vs Lost; no secrets in public views</td>
+<td>M3</td>
+<td>web</td>
+<td>Preserve page: scope (catalogs, release, checksum, verification time and method), custody verification age and repair backlog, offline copies as counts with the next due date, failure risks grouped by node storage, removable media and administration (independence stated as unproven), Unknown vs Lost (e2e <code>preserve page publishes verification age without storage details</code>); Catalogs and trust page: authentication, trusted keys and threshold, reference fingerprint, pinned release, succession, published policy (<code>GET /api/v1/catalogs/{c}/trust</code>, closed <code>CatalogTrust</code> validation; e2e <code>catalogs page shows trust settings, keys and the published policy without paths</code>); curator workspace: offline copies with due dates, verification and recorded loss, and a three-step restore wizard (<code>admin_api.rs</code> › <code>policy_comparison_keys_and_exports_follow_the_same_rules_as_the_cli</code>, e2e J-STEWARD); no paths, labels or secrets in public views</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>UX-09</td>
+<td>Curator workspace (batch import, comparison, queue, policy, release preview, cases, audit log, keys, handoff, export)</td>
+<td>M3</td>
+<td>web</td>
+<td><code>/curate/</code> (<code>4eve serve --admin</code>, ADR-0014): overview, review queue with batch staging and decisions, release preview and confirmed publication, proposals (read, sign, discard), rights cases (read, decide), custody and repair, audit log; exact tables with captions; consequences stated before every lasting action; English and Romanian, 360 px, axe clean (e2e <code>curate.spec.ts</code>, 3 tests; <code>admin_api.rs</code>, 2 tests) ; policy editor with pilot classes and a draft that a signed release applies, side-by-side comparison with reversible grouping, keys and custodians (handoff as key rotation, custodian and threshold changes, revocation, delegations), verified export of the release and of the trusted reference (<code>admin_api.rs</code> 3 tests; e2e <code>curate.spec.ts</code> J-STEWARD with every admin answer validated against the closed contract); copies across nodes with status, repair order, next steps and checks of pinned nodes (<code>admin_api.rs</code> › <code>placement_across_nodes_is_read_and_checked_through_the_workspace</code>, e2e J-ACK)</td>
+<td>Done (registering cases from report files, appeals, partner notifications and redaction use <code>4eve case</code>)</td>
+</tr>
+<tr>
+<td>UX-10</td>
+<td>All system states designed; no dead controls</td>
+<td>M2</td>
+<td>web</td>
+<td>loading, empty, zero results, offline, expired/denied permission, not found, tampered bytes; insufficient space refused before anything is fetched (<code>db.test.ts</code>); an interrupted save keeps nothing and says so (<code>db.test.ts</code>, e2e <code>library.spec.ts</code>); stale policy: a saved copy opened offline shows when it was saved and which release's permissions it carries, and is removed once the library no longer allows keeping it (same tests); revoked trust: a followed copy held back by keys its reference does not list, or by conflicting releases or a pause, says so on the Catalogs page (<code>/trust</code> <code>follow</code>, <code>federation.rs</code> › <code>readers_of_a_copy_held_back_by_new_keys_are_told_why_until_its_operator_trusts_them</code>, e2e <code>journeys.spec.ts</code>); incompatible schema: a personal export or a browser library written by a newer version of the app is explained and nothing changes (<code>db.test.ts</code>, e2e); recovery failures and partial restores in the restore wizard; revoked keys on the Catalogs page</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>A11Y-01</td>
+<td>WCAG 2.2 AA journeys; keyboard, focus, reduced motion, zoom/reflow, touch, color-independent cues</td>
+<td>M2</td>
+<td>web</td>
+<td><code>a11y.spec.ts</code>: axe WCAG 2.2 AA zero violations on 9 pages × 4 locale/theme combinations plus open panels and dialogs; keyboard test; reduced-motion setting; manual assistive-technology pass not done</td>
+<td>Partial</td>
+</tr>
+<tr>
+<td>A11Y-02</td>
+<td>Inspect at 360, 390, 768, 1280, 1920 and ultrawide</td>
+<td>M2</td>
+<td>web</td>
+<td><code>layout.spec.ts</code>: 360, 390, 768, 1280, 1920, 3440 px without overflow or clipped controls; screenshots in <code>docs/screenshots/</code></td>
+<td>Done</td>
+</tr>
+<tr>
+<td>A11Y-03</td>
+<td>Print-friendly records and recovery guide</td>
+<td>M2</td>
+<td>web</td>
+<td>print CSS for records and the recovery guide; print button on About; not verified on paper</td>
+<td>Partial</td>
+</tr>
+</tbody>
+</table>
+<h2 id="architecture-06">Architecture (§06)<a class="headerlink" href="#architecture-06" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+<th>MS</th>
+<th>Owner</th>
+<th>Evidence</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AR-01</td>
+<td>Portable Rust core, streaming I/O, explicit errors</td>
+<td>M1</td>
+<td>core</td>
+<td><code>crates/core</code></td>
+<td>Done</td>
+</tr>
+<tr>
+<td>AR-02</td>
+<td>Rust CLI and node; loopback API</td>
+<td>M1/M2</td>
+<td>cli</td>
+<td><code>4eve serve</code> (<code>node_api.rs</code>)</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>AR-03</td>
+<td>Content-addressed files + SQLite FTS5; rebuildable indexes</td>
+<td>M1</td>
+<td>storage, catalog</td>
+<td>A04 test</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>AR-04</td>
+<td>Next.js 16 App Router, strict TS, Tailwind, PWA</td>
+<td>M2</td>
+<td>apps/web</td>
+<td><code>apps/web</code> (Next 16.5.3 static export, strict TS 6.0.3, Tailwind 4.3.5, hand-written service worker); <code>pnpm build</code></td>
+<td>Done</td>
+</tr>
+<tr>
+<td>AR-05</td>
+<td>Tauri 2 desktop</td>
+<td>M5</td>
+<td>apps/desktop</td>
+<td><code>apps/desktop</code> (Tauri 2.13.1, a Cargo workspace of its own, ADR-0019): launcher for libraries in folders and on removable media (native folder and file pickers), copies checked against a separately obtained reference before reading, one window per library served by the shipped <code>4eve</code> node on loopback with the shared React web interface, launcher-only capabilities, nodes that stop with their window, the app, or by themselves when the app ends otherwise (<code>serve --stop-with-stdin</code>); English and Romanian; Rust tests (6) and WebDriver journeys (40 checks, axe) on Windows 11 (WebView2) and Ubuntu 24.04 in WSL2 (WebKitGTK 4.1, Xvfb); NSIS installer built and its unpacked app passes the same journeys</td>
+<td>Partial (macOS not built or tested; installers unsigned and the app's own update channel and identifier wait for owner decisions)</td>
+</tr>
+<tr>
+<td>AR-06</td>
+<td>Expo mobile</td>
+<td>M5</td>
+<td>apps/mobile</td>
+<td><code>apps/mobile</code> (Expo SDK 58, React Native 0.88.2, its own npm lockfile): connect to a node (<code>https://</code> anywhere, plain <code>http://</code> only to this device, enforced by the app and by Android's network security configuration), collections, search, reading of text editions after their checksum matches, a chosen subset kept on the device (only files the rights allow offline, checked when saved and when read), reading with the library unreachable, removal of withdrawn editions, English and Romanian; only the Internet permission; unit tests (8) and journeys through the real app on an Android 15 emulator (20 checks, adb and UI Automator)</td>
+<td>Partial (Android on an emulator only; iOS not built (no Mac); EPUB and PDF open in the web or desktop readers; release signing and the identifier wait for owner decisions)</td>
+</tr>
+<tr>
+<td>AR-07</td>
+<td>Linux x86-64/ARM64 appliance incl. Raspberry Pi 4B</td>
+<td>M5</td>
+<td>deploy</td>
+<td><code>deploy/docker/Dockerfile</code> (x86-64 built and run; ARM64 cross-compiled and run under QEMU), <code>deploy/systemd/</code> (verified, sandbox exercised), <code>4eve probe</code></td>
+<td>Partial (no Raspberry Pi 4B or other ARM64 hardware exercised; optional LAN portal is the node itself)</td>
+</tr>
+<tr>
+<td>AR-08</td>
+<td>Independent Python verifier and minimal offline reader</td>
+<td>M1</td>
+<td>tools/recovery</td>
+<td>conformance test</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>AR-10</td>
+<td>Offline build kit: build without network from verified, vendored sources</td>
+<td>M5</td>
+<td>scripts</td>
+<td><code>scripts/offline-kit.mjs</code>: a kit made on Windows verified (38,343 checksums) and built the CLI and web app on Linux inside a network namespace with only loopback (docs/BUILD.md)</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>AR-11</td>
+<td>Independent interoperable importer</td>
+<td>M5</td>
+<td>tools/recovery</td>
+<td>the Python tool's <code>restore</code> (byte-identical to <code>4eve restore</code>, agreement on every vector) and <code>extract</code> (plain files and catalog for other systems); BagIt import with fixity checked first</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>AR-09</td>
+<td>Interfaces for blob storage, catalog, policy, transport, identity, clock, jobs, search, OCR, embeddings, AI</td>
+<td>M1–M6</td>
+<td>all</td>
+<td>Clock, SpaceProbe, policy, catalog, sync sources; embeddings (<code>Embedder</code>), the assistant's answer contract, the OCR provider (<code>OcrProvider</code>: local Tesseract, any engine's hOCR) and the knowledge-graph edge contract (<code>four_eve_intelligence</code>)</td>
+<td>Partial (job queue: see DM-08)</td>
+</tr>
+<tr>
+<td>AR-10</td>
+<td>Contracts shared Rust↔TS with drift checks</td>
+<td>M2</td>
+<td>packages/contracts</td>
+<td><code>packages/contracts</code>: closed validation of live API responses and written bundles (<code>apps/web/e2e/contracts.spec.ts</code>), generated <code>contracts.ts</code> used by the web app, drift check in <code>verify.mjs</code></td>
+<td>Done</td>
+</tr>
+<tr>
+<td>AR-11</td>
+<td>Policy enforced at every data-serving boundary incl. exporter and raw objects</td>
+<td>M1/M2</td>
+<td>node, storage</td>
+<td>content/object endpoints evaluate policy per artifact (A03 raw-object 403); offline saves require <code>offline_export</code>; exporter uses release inclusion rule</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>AR-12</td>
+<td>Static recovery reader without Next.js/Node/service worker/remote fonts/login</td>
+<td>M1</td>
+<td>tools/recovery</td>
+<td><code>reader.html</code>, <code>four_eve_recovery.py html</code></td>
+<td>Done</td>
+</tr>
+</tbody>
+</table>
+<h2 id="domain-model-and-format-07">Domain model and format (§07)<a class="headerlink" href="#domain-model-and-format-07" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+<th>MS</th>
+<th>Owner</th>
+<th>Evidence</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DM-01</td>
+<td>Work/expression/edition with roles, titles, translation lineage, dated precision, identifiers, subjects</td>
+<td>M1</td>
+<td>core</td>
+<td>DATA-DICTIONARY; demo fixtures</td>
+<td>Partial (expression is modeled as edition language + relations)</td>
+</tr>
+<tr>
+<td>DM-02</td>
+<td>Artifact/derivative/segment: SHA-256, size, media type, role, source, transformation, quality</td>
+<td>M1</td>
+<td>core</td>
+<td><code>ArtifactRecord</code>; mill scan fixture</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>DM-03</td>
+<td>Collection/release: curator, sequence, predecessor, membership</td>
+<td>M1</td>
+<td>core</td>
+<td><code>ReleaseDoc</code></td>
+<td>Done</td>
+</tr>
+<tr>
+<td>DM-04</td>
+<td>Rights record/decision/case incl. appeal</td>
+<td>M1/M3</td>
+<td>policy, storage</td>
+<td>rights records and review decisions; cases with private evidence references, reasoned decisions, one review, partner notifications, redaction (<code>crates/storage/src/cases.rs</code>)</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>DM-05</td>
+<td>Custody &amp; verification records (operator, placement group, last full read)</td>
+<td>M3/M4</td>
+<td>storage</td>
+<td>vault rows: last full read, last check and result (damaged separate from age); repair and quarantine events; <code>custody status</code>; per copy across nodes: holder, declared operator and failure domains, release, last full read by the holder or another node, proof type (reported, sampled, fully verified, witnessed) in <code>placement status</code></td>
+<td>Done</td>
+</tr>
+<tr>
+<td>DM-06</td>
+<td>Identity/trust incl. rotation, revocation, successor</td>
+<td>M1/M3</td>
+<td>core, storage</td>
+<td>TRUST.md; revoked-key vectors; handoff retires keys with <code>valid_until</code>; <code>collection revoke</code>; <code>successor_of</code> releases (<code>stewardship.rs</code>)</td>
+<td>Done (keystore integration: SEC-02)</td>
+</tr>
+<tr>
+<td>DM-07</td>
+<td>Personal library isolated locally</td>
+<td>M2</td>
+<td>web</td>
+<td>IndexedDB profile (<code>lib/db.ts</code>, <code>db.test.ts</code>); <code>library.spec.ts</code> proves no personal data leaves the browser</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>DM-08</td>
+<td>Jobs/events: operation id, idempotency, actor, timestamps, policy/schema version</td>
+<td>M1/M3</td>
+<td>storage</td>
+<td><code>events</code> table with operation id, actor, policy version; idempotent repair; exclusive workspace lease</td>
+<td>Partial (job queue planned)</td>
+</tr>
+<tr>
+<td>DM-09</td>
+<td>ISBN/DOI as aliases only; duplicate ISBN claims preserved</td>
+<td>M1</td>
+<td>catalog</td>
+<td>demo duplicate ISBN; identifier tier test</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>DM-10</td>
+<td>Dedup bytes only within compatible boundaries; never grant restricted use via unrelated record</td>
+<td>M1</td>
+<td>policy</td>
+<td>most-specific-scope precedence; A03</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>DM-11</td>
+<td>Originals never rewritten; derivatives separately attributed</td>
+<td>M1</td>
+<td>storage</td>
+<td>mill OCR + transcription artifacts</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>FMT-01</td>
+<td>Minimal v1 directory profile with documented layout, encoding, paths, limits, timestamps</td>
+<td>M0</td>
+<td>spec</td>
+<td>INTERCHANGE.md</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>FMT-02</td>
+<td>Release authenticates full closure; non-circular detached signatures with context</td>
+<td>M1</td>
+<td>core</td>
+<td>TRUST.md; vectors</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>FMT-03</td>
+<td>Strict UTF-8 JSON, duplicate-key rejection, bounded nesting/integers, deterministic generation</td>
+<td>M1</td>
+<td>core, tools</td>
+<td>strict_json tests; vectors; drift test</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>FMT-04</td>
+<td>Complete snapshot, incremental, metadata-only, partial report defined</td>
+<td>M1</td>
+<td>spec</td>
+<td>INTERCHANGE §8</td>
+<td>Partial (incremental packages M4)</td>
+</tr>
+<tr>
+<td>FMT-05</td>
+<td>OCFL/BagIt/PREMIS mappings with independent validation</td>
+<td>M5</td>
+<td>spec</td>
+<td><code>spec/v1/ARCHIVAL.md</code>, ADR-0016; <code>4eve package</code> (bagit, ocfl, premis, checkout), BagIt import; <code>crates/cli/tests/archival.rs</code>; independent validators in <code>tools/interop/check.py</code> (bagit-python, ocfl-py, PREMIS 3.0 XSD): Linux 9/9</td>
+<td>Done (ocfl-py checks run on Linux only)</td>
+</tr>
+<tr>
+<td>FMT-06</td>
+<td>Legacy inventory read-only importer with trusted digest; free-text rights reviewed</td>
+<td>M1</td>
+<td>core, storage</td>
+<td><code>legacy_inventory_is_imported_read_only_with_rights_review</code></td>
+<td>Done</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ingestion-and-rights-08">Ingestion and rights (§08)<a class="headerlink" href="#ingestion-and-rights-08" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+<th>MS</th>
+<th>Owner</th>
+<th>Evidence</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ING-01</td>
+<td>Separate state machines: ingestion, publication eligibility, availability, preservation health</td>
+<td>M1/M3</td>
+<td>storage</td>
+<td>item states; release inclusion; audit</td>
+<td>Partial</td>
+</tr>
+<tr>
+<td>ING-02</td>
+<td>Folder, CSV, JSON, EPUB, PDF, text imports; OPDS/OAI-PMH/MARCXML/DC/IIIF adapters</td>
+<td>M1/M5</td>
+<td>storage</td>
+<td>JSON manifest + folder; <code>4eve convert</code> turns CSV, MARCXML, Dublin Core, saved OAI-PMH responses (oai_dc or MARCXML), OPDS 1 and 2 feeds and IIIF Presentation 2 and 3 manifests (with local scans as pages) into an import folder with a curator-supplied rights template, never inferred rights, and downloads nothing; <code>4eve harvest</code> saves the metadata pages of an OAI-PMH repository (HTTPS, paced, resumable, each page's digest recorded) for <code>convert</code> to read offline (<code>adapters.rs</code> unit tests: ISBD punctuation, MARC language codes and language names to BCP 47, dates with precision and approximation, identifiers, HTML removal, language maps, natural page order, acquisition links, DTDs refused; <code>crates/cli/tests/adapters.rs</code>: each format staged, reviewed and published, a node's own OPDS 2 feed converted, an OAI-PMH repository on this machine harvested page by page (busy answer, continuation, protocol errors, refusals) and the harvest converted, unsafe or incomplete input refused)</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>ING-03</td>
+<td>Provenance and source terms required</td>
+<td>M1</td>
+<td>storage</td>
+<td><code>IMPORT_PROVENANCE_REQUIRED</code></td>
+<td>Done</td>
+</tr>
+<tr>
+<td>ING-04</td>
+<td>Staging outside public paths; limits on size, count, nesting, ratio, dimensions</td>
+<td>M1</td>
+<td>storage</td>
+<td><code>ImportLimits</code>; zip ratio/entries checks</td>
+<td>Done (CPU/memory/time limits: Planned)</td>
+</tr>
+<tr>
+<td>ING-05</td>
+<td>Content-signature detection; unsafe paths/links rejected; active content disabled; explicit scan failures</td>
+<td>M1</td>
+<td>storage</td>
+<td><code>detect_media_type</code>, <code>check_content</code></td>
+<td>Partial (parsers not process-isolated)</td>
+</tr>
+<tr>
+<td>ING-06</td>
+<td>Exact duplicates vs likely bibliographic matches; reversible merges</td>
+<td>M1/M3</td>
+<td>storage, web</td>
+<td>import findings; <code>review compare</code> reports <code>same-bytes</code> separately from <code>shared-identifier</code> and <code>same-title</code>, field by field with each source; <code>review group/ungroup</code> and the web comparison dialog list an edition under another work and undo it, keeping both descriptions, files, rights and claims (<code>descriptions_from_two_sources_are_compared_and_grouped_reversibly</code>, e2e J-STEWARD)</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>ING-12</td>
+<td>Page-level comparison for corrections where possible</td>
+<td>M6</td>
+<td>core, cli, web</td>
+<td><code>four_eve_core::textdiff</code> (pages at form feeds, word-level LCS with character offsets, whole-page fallback past 4,000,000 word pairs); <code>4eve ocr compare</code>; web reader marks the differences between machine OCR and the current transcription (<code>lib/diff.ts</code>, <code>lib.test.ts</code>); <code>crates/cli/tests/transcriptions.rs</code>, <code>e2e/formats.spec.ts</code></td>
+<td>Done</td>
+</tr>
+<tr>
+<td>ING-07</td>
+<td>Structured permissions for all listed actions; conservative evaluation over subject/object/action/purpose/audience/operator/territory/version/time</td>
+<td>M1</td>
+<td>policy</td>
+<td>policy unit tests</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>ING-08</td>
+<td>Unknown/disputed rights held; deny with reason offline</td>
+<td>M1</td>
+<td>policy</td>
+<td><code>ReviewPending</code>, <code>Disputed</code> tests</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>ING-09</td>
+<td>Atomic publication of reviewed, authorized artifacts only</td>
+<td>M1</td>
+<td>storage, core</td>
+<td>release staging + rename</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>ING-10</td>
+<td>Corrections, complaints, orders, expiry, appeals with case workflow and partner notification</td>
+<td>M3/M4</td>
+<td>storage, node, web</td>
+<td>case workflow (<code>4eve case</code>), <code>rights expiring</code>; restrictions apply at once to node and CLI search, listings, content, feeds and exports; saved web copies of withdrawn editions removed; partner notifications and acknowledgments recorded (<code>cases.rs</code>, <code>db.test.ts</code>); partners receive withdrawals with each release through sync and apply them before anything else, also after a partition (A05); a pinned peer's signed inventory acknowledges its notification automatically once it holds the release carrying the outcome (<code>acknowledge_from_inventory</code> unit tests, A05 drill, e2e J-ACK); the curator workspace lists cases by state with their history and pending acknowledgments</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>ING-11</td>
+<td>Jurisdiction review documented; no global copyright formula</td>
+<td>M7</td>
+<td>docs</td>
+<td>docs/RIGHTS.md</td>
+<td>Partial (qualified legal review: External)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sync-trust-continuity-09">Sync, trust, continuity (§09)<a class="headerlink" href="#sync-trust-continuity-09" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+<th>MS</th>
+<th>Owner</th>
+<th>Evidence</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SY-01</td>
+<td>Verified removable-media transfer</td>
+<td>M1</td>
+<td>core</td>
+<td>restore from copies</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>SY-02</td>
+<td>Resumable HTTPS between consenting nodes; LAN discovery opt-in; libp2p later</td>
+<td>M4</td>
+<td>sync, cli</td>
+<td>read-only bundle view (<code>serve --share</code>, <code>spec/openapi/sync-v1.json</code>) and the HTTPS source (rustls, no redirects, ranges for resume; plain HTTP only on loopback or with <code>--allow-http</code>); explicit invitations and contact lists (<code>node card [--contacts]</code>, <code>peer add</code>); removable media as sources; A05–A07, A15 drills</td>
+<td>Partial (opt-in LAN discovery and a libp2p/QUIC peer transport: later)</td>
+</tr>
+<tr>
+<td>SY-03</td>
+<td>Per-curator feeds, signed monotonic releases, trust from separate references</td>
+<td>M1</td>
+<td>core</td>
+<td>TRUST.md</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>SY-04</td>
+<td>Transfer only required items; ranges, backpressure, retries, quotas, pause/resume, cancel, space reservation</td>
+<td>M1/M4</td>
+<td>core</td>
+<td>sync engine: only the missing closure, single-range resume from partial files, bounded parallelism (1–16), limited retries rotating sources, per-run budget (<code>--max-bytes</code>) and per-feed quota (<code>--quota-bytes</code>), resume across runs from the stage, cancellation flag, space reservation with headroom before any transfer; <code>follow pause/resume</code>; restore resume + space checks</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>SY-05</td>
+<td>Stage, apply restrictions, validate, atomic switch; keep previous version; no withdrawn grant restored by rollback</td>
+<td>M1/M4</td>
+<td>core, storage</td>
+<td>release staging; <code>RELEASE_ROLLBACK</code> in both verifiers and restore (vectors <code>invalid-rollback</code>, <code>valid-history-below-floor</code>); <code>rollback_never_restores_a_withdrawn_item</code>; sync stages outside the bundle, applies the newest release's withdrawals first, verifies, switches by renaming the release directory and keeps the previous release in use until then (A05)</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>SY-06</td>
+<td>Detect duplicate/gap/stale/conflicting releases; freeze only that feed</td>
+<td>M1/M4</td>
+<td>core</td>
+<td><code>RELEASE_CONFLICT</code>, <code>SIGNATURE_CONFLICT</code> vector; across sources: conflicting versions freeze one feed with evidence while others continue, gaps kept as history gaps, stale sources reported, resolution by a person (<code>follow resolve</code>), never by vote (A06)</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>SY-07</td>
+<td>CRDT/versioned merges only for personal annotations/drafts</td>
+<td>M5</td>
+<td>web</td>
+<td>personal data is never synced by nodes (SYNC.md §7); rights, approvals and trust changes are never merged automatically</td>
+<td>Planned (opt-in, end-to-end encrypted cross-device sync with the desktop and mobile apps)</td>
+</tr>
+<tr>
+<td>SY-08</td>
+<td>Delegation, rotation, revocation, continuity docs, 3-of-5 configurable</td>
+<td>M3</td>
+<td>core, storage, verifier</td>
+<td>per-collection threshold (<code>collection create --threshold</code>, changed only by <code>collection custodians</code> transitions signed under both rules); proposals signed locally or on custodians' own devices (<code>proposal export</code>, <code>4eve sign</code>, <code>proposal attach</code>) with stale detection; handoff with key retirement; revocation by another curator; delegated routine publishing (<code>collection delegate/undelegate</code>, <code>4eve.delegation/1</code> verified by both verifiers, TRUST.md §6.4); 9 threshold and delegation vectors; <code>signing.rs</code> (4 tests); docs/CURATOR.md §7, SUCCESSION.md, GOVERNANCE.md</td>
+<td>Done (institutional independence of custodians is a governance fact the software cannot verify; keystores: SEC-02)</td>
+</tr>
+<tr>
+<td>SY-09</td>
+<td>Successor feed with own keys linking to last authenticated release</td>
+<td>M3</td>
+<td>core, storage</td>
+<td><code>4eve collection succeed</code>; A09 test (new id and keys, items back to review, withdrawals kept, old reference refuses successor, Python verifier accepts)</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>SY-10</td>
+<td>Application updates protected separately (TUF or equivalent)</td>
+<td>M3</td>
+<td>update, cli</td>
+<td><code>crates/update</code> (TUF 1.0 via awslabs <code>tough</code>), <code>4eve dist</code> / <code>4eve update</code>, ADR-0013; <code>updates.rs</code>: k-of-n root ceremony, tampered artifacts and metadata, rollback, freeze, downgrades, staged rollout, retraction, key rotation followed by installed clients; offline path through directories and <code>file://</code> media; network path over <code>https://</code> (plain HTTP only on this machine or when allowed, no redirects) verified the same way, including a tampered server (<code>repositories_served_over_http_are_verified_like_local_copies</code>); reproducible builds (<code>docs/BUILD.md</code>) and dependency inventory (<code>docs/DEPENDENCIES.md</code>)</td>
+<td>Done (project root keys and the timestamp host: owner decisions)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="preservation-10">Preservation (§10)<a class="headerlink" href="#preservation-10" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+<th>MS</th>
+<th>Owner</th>
+<th>Evidence</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PR-01</td>
+<td>Configurable copy policies (5/3 copies, operators, sites, offline)</td>
+<td>M3/M4</td>
+<td>storage, web</td>
+<td><code>4eve collection policy</code> and the web policy editor: standard and priority pilot classes, impossible targets refused, weaker targets noted, changes published in <code>policies/public/collection-policy.json</code> by a release signed under the collection's rule; the strictest online verification window drives custody status and scrubs (<code>a_policy_draft_takes_effect_only_when_a_signed_release_publishes_it</code>); <code>placement status</code> counts verified copies, independent operators, declared sites, offline copies and copies per operator against the published targets (A07)</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>PR-02</td>
+<td>Failure domains tracked; reported/sampled/verified/witnessed/expired/inaccessible/corrupt states</td>
+<td>M3/M4</td>
+<td>storage</td>
+<td>vault check results separate fully verified, damaged/missing and never-read copies (<code>custody status</code>); offline media are current, overdue, unknown (unreachable, integrity not judged), damaged or lost (<code>offline_copies_fall_due_by_policy_and_an_unreachable_medium_is_unknown_not_lost</code>); nodes declare nine failure domains in signed cards (undeclared ones are unknown); every copy is reported, sampled, fully verified, witnessed, expired, inaccessible, corrupt or stale (<code>placement status</code>, A07); the Preserve page groups risks by node storage, removable media, copy targets and administration</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>PR-03</td>
+<td>Daily inventory comparison, sampled reads, full scrubs, verification age</td>
+<td>M3/M4</td>
+<td>storage</td>
+<td><code>4eve custody scrub</code> (least recently verified first, budgets), <code>custody status</code>, published verification age (<code>/api/v1/health</code>, Preserve page); offline media due within the collection's offline window, read in full on demand (<code>custody media verify</code>, web Custody section) and kept offline between checks; <code>placement check</code> compares signed inventories of every peer and reads random samples (or everything with <code>--full</code>); <code>audit --collection &lt;mirror&gt;</code> reads mirrors in full</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>PR-04</td>
+<td>Repair ranking, reservation, isolation, write-elsewhere, verify, record</td>
+<td>M3/M4</td>
+<td>storage</td>
+<td><code>4eve repair plan|run</code>: ranking (unrepairable, last copy, structure, age), space reservation, quarantine, temp write + rename, re-read, events, lease, withdrawn data not self-replicated (A08 test); mirrors quarantine damaged files on audit and fetch verified copies on the next sync (A07); withdrawn data is removed from mirrors, never replicated (A05); across nodes, <code>4eve placement plan</code> ranks collections by verified copies (none, then one), the loss after any one declared failure domain, missing independent placements, verification age, uniqueness and the sources left, never by access counts, with next steps for each (<code>placement.rs</code> › <code>repairs_are_ranked_by_each_documented_criterion_before_the_next</code>; A07 before and after a provider loss; uniqueness in A05); the same order, reasons and next steps in the curator workspace's Copies section, in English and Romanian, with checks of pinned nodes on request (<code>admin_api.rs</code>, e2e J-ACK)</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>PR-05</td>
+<td>Healthy/below target/critical/last copy/unknown/lost states; correlated-loss measurement</td>
+<td>M3/M4</td>
+<td>storage, web</td>
+<td>repair priorities <code>last-verified-copy</code> and <code>unrepairable</code>; Unknown vs Lost explained on the Preserve page and kept apart for offline media: unreachable media are unknown, a loss is a determination with a reason code, reversed by a verified read (<code>offline_copies_fall_due_by_policy_and_an_unreachable_medium_is_unknown_not_lost</code>); collections are healthy, below target, critical, last verified copy or unknown with reasons (<code>placement status</code>); <code>placement loss</code> measures copies, objects, bytes and works recoverable after removing each declared operator, provider, site or other domain (A07); counts on the Preserve page and in health</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>PR-06</td>
+<td>Erasure coding only after evaluation</td>
+<td>M7</td>
+<td>—</td>
+<td>not used</td>
+<td>Done (by exclusion)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="search-and-intelligence-11">Search and intelligence (§11)<a class="headerlink" href="#search-and-intelligence-11" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+<th>MS</th>
+<th>Owner</th>
+<th>Evidence</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SR-01</td>
+<td>Local lexical search over identifiers, names, titles, subjects, publishers, languages, dates, formats, permitted full text</td>
+<td>M1</td>
+<td>catalog</td>
+<td><code>4eve search</code>; A04 test</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>SR-02</td>
+<td>Exact identifiers ranked first; explanations; deterministic order; snapshot-bound pagination</td>
+<td>M1</td>
+<td>catalog</td>
+<td>search unit tests; cursor test</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>SR-03</td>
+<td>Phrases, fields, year ranges, facets, typo suggestions, diacritic-insensitive, work/edition views</td>
+<td>M1</td>
+<td>catalog</td>
+<td><code>parses_fields_phrases_years_and_identifiers</code>; normalize tests</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>SR-04</td>
+<td>Test Targu Jiu/Târgu Jiu, comma/cedilla, mixed script, duplicate ISBNs, translations, combining chars, missing dates</td>
+<td>M1</td>
+<td>catalog</td>
+<td><code>search_cases</code> integration test (4 tests) + web find-in-book folding (<code>lib.test.ts</code>)</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>SR-05</td>
+<td>No leakage via search side channels; audience-specific indexes</td>
+<td>M1</td>
+<td>catalog</td>
+<td>index built only from permitted records</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>AI-01</td>
+<td>OCR provider interface with coordinates, confidence, review, history</td>
+<td>M6</td>
+<td>intelligence, cli, web</td>
+<td><code>OcrProvider</code> (local Tesseract, hOCR from any engine), <code>4eve ocr prepare</code> gated by <code>ocr</code>/<code>transform</code> grants; OCR text and OCR layer (<code>spec/v1/schemas/ocr-layer.schema.json</code>: page coordinates, per-word confidence, languages, engine) as attributed derivatives of the retained scan, validated at import; corrections as new derived transcriptions (<code>4eve ocr correct</code>, <code>CorrectText</code>), history (<code>ocr history</code>, <code>read --artifact</code>), superseded texts kept but not searched or cited; web side-by-side review (word boxes over the scan, uncertain words listed, differences, correction history); <code>intelligence.rs</code>, <code>transcriptions.rs</code>, <code>e2e/formats.spec.ts</code> (axe); ADR-0018</td>
+<td>Done (no OCR engine bundled; recognition quality not measured here)</td>
+</tr>
+<tr>
+<td>AI-02</td>
+<td>Local embeddings/hybrid retrieval, versioned</td>
+<td>M6</td>
+<td>cli, node</td>
+<td><code>four_eve_intelligence</code>: <code>Embedder</code> interface, local model <code>4eve-hashing-ngram-v1</code> (lexical hashing, honestly labeled, no model files), passage index per release and audience versioned by model, dimensions, preprocessing, normalizer, release SHA-256, audience and purpose; stale indexes refused until rebuilt; BM25 + vector rank fusion; <code>4eve semantic build/status</code>; unit tests and <code>crates/cli/tests/intelligence.rs</code></td>
+<td>Done (neural models: not available here)</td>
+</tr>
+<tr>
+<td>AI-03</td>
+<td>Knowledge graph with provenance</td>
+<td>M6</td>
+<td>intelligence, cli, node, web</td>
+<td><code>4eve graph export</code> (JSON <code>4eve.graph/1</code> with schema, GraphML, DOT): works, editions, people, institutions, concepts and claims; declared, quoted and inferred edges with provenance and confidence (<code>folded-name/1</code>, <code>title-mention/1</code>, <code>numeric-statements/1</code>); audience-scoped (list, index, read, machine-process), withdrawals at once; <code>graph pending</code>/<code>graph review</code> confirm, reject and reverse inferences (<code>ReviewGraph</code>, events); <code>serve --graph</code> + <code>GET /api/v1/catalogs/{c}/graph</code> (public audience, every node and edge checked again per answer), web <strong>Connections</strong> page and edition section; <code>intelligence.rs</code>, <code>emitted.mjs</code>, <code>e2e/connections.spec.ts</code>; ADR-0018</td>
+<td>Done (heuristic methods only)</td>
+</tr>
+<tr>
+<td>AI-04</td>
+<td>Grounded research assistant with permission checks and abstention</td>
+<td>M6</td>
+<td>cli, node, web</td>
+<td>extractive answers with exact citations verified against the release's files; gate (metadata, index, read, machine_process, live restrictions, source selection) before retrieval and before output; abstention without side channels; disagreement and OCR flags; quoted instructions never followed; <code>4eve ask</code>, <code>serve --assistant</code> + <code>POST /api/v1/catalogs/{c}/ask</code>, web <strong>Ask</strong> page with reader hand-off; evaluator <code>4eve semantic evaluate</code>; tests for invented citations, contradictions, prompt injection, withdrawal, restricted passages (<code>crates/cli/tests/intelligence.rs</code>, <code>node_api.rs</code>, <code>e2e/assistant.spec.ts</code>); ADR-0017</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>AI-05</td>
+<td>Installation with all AI removed passes all tests</td>
+<td>M1</td>
+<td>all</td>
+<td><code>scripts/ai-free.mjs</code> (in <code>verify.mjs</code>): no intelligence crate in the dependency tree without default features, and the whole CLI suite passes in that build (<code>tests/ai_free.rs</code>)</td>
+<td>Done</td>
+</tr>
+</tbody>
+</table>
+<h2 id="interfaces-and-operations-1213">Interfaces and operations (§12–§13)<a class="headerlink" href="#interfaces-and-operations-1213" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+<th>MS</th>
+<th>Owner</th>
+<th>Evidence</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>API-01</td>
+<td>Versioned OpenAPI, JSON Schemas, stable exit codes, typed clients</td>
+<td>M2</td>
+<td>spec, node</td>
+<td><code>spec/openapi/node-v1.json</code> (OpenAPI 3.1), <code>spec/v1/schemas/*.schema.json</code>, <code>spec/v1/error-codes.json</code>; <code>packages/contracts</code> checks; generated TS client types</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>API-02</td>
+<td>Structured errors with codes, messages, correlation IDs, retry semantics</td>
+<td>M2</td>
+<td>node</td>
+<td>RFC 9457 Problem Details with stable code and correlation id (<code>node_api.rs</code>)</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>API-03</td>
+<td>Cursor pagination, snapshot identity, conditional and range requests</td>
+<td>M2</td>
+<td>node</td>
+<td>cursor pagination with snapshot check, ETag/304, single ranges/416 (<code>node_api.rs</code>, <code>search_cases.rs</code>)</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>CLI-01</td>
+<td>Command families from §12 run when their milestone is complete</td>
+<td>M1–M4</td>
+<td>cli</td>
+<td><code>4eve --help</code>; tests; <code>repair plan</code> (M3); <code>follow</code>, <code>node</code>, <code>peer</code>, <code>placement</code> (M4)</td>
+<td>Done (for M1–M4)</td>
+</tr>
+<tr>
+<td>CLI-02</td>
+<td>One guarded demo command; never overwrites; no network</td>
+<td>M1</td>
+<td>cli</td>
+<td><code>4eve demo</code> refuses non-empty dirs</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>CLI-03</td>
+<td>JSON output, progress on stderr, dry runs, safe cancellation</td>
+<td>M1/M3/M4</td>
+<td>cli</td>
+<td><code>--json</code>; interruption tests; <code>repair plan</code> dry run; <code>sync --dry-run</code> / <code>follow sync --dry-run</code> (drill A05 asserts nothing changes); writers fail fast with <code>WORKSPACE_BUSY</code></td>
+<td>Done</td>
+</tr>
+<tr>
+<td>CLI-04</td>
+<td>PowerShell and POSIX examples tested</td>
+<td>M1</td>
+<td>docs</td>
+<td>PowerShell exercises run by hand on Windows (STATUS); <code>scripts/exercises/readme-posix.sh</code> runs every README shell exercise on Linux (37/37) and <code>restore-exercise.sh</code> the A14 exercise</td>
+<td>Done (macOS not exercised)</td>
+</tr>
+<tr>
+<td>SEC-01</td>
+<td>Threat model with abuse cases, mitigations, residual risks, tests</td>
+<td>M0</td>
+<td>docs</td>
+<td>docs/THREAT-MODEL.md (assets, boundaries, abuse cases with evidence, including partitions, malicious sources, equivocation, key replacement, the bundle view, forged placement and transport attacks)</td>
+<td>Done (AI abuse cases added with M6)</td>
+</tr>
+<tr>
+<td>SEC-02</td>
+<td>Established crypto libraries; keystores; disposable test identities</td>
+<td>M1</td>
+<td>core, storage</td>
+<td>ed25519-dalek; test identities refused in production</td>
+<td>Partial (keystore integration planned)</td>
+</tr>
+<tr>
+<td>SEC-03</td>
+<td>Privileged actions: roles, reauthentication, audit trail; loopback admin</td>
+<td>M1/M3</td>
+<td>storage, node</td>
+<td>collection-scoped roles (<code>access.rs</code>), audit events for every write, loopback-only node by default; web curator workspace answers loopback peers only (also with <code>--allow-remote</code>) and refuses proxy headers, one-time codes from the CLI (no passwords), short sessions (30 min idle, 8 h), anti-forgery token, fresh code for critical actions, <code>admin.request</code> audit events, <code>4eve admin sessions/end</code> (ADR-0014; <code>admin_api.rs</code>, <code>codes_work_once_and_sessions_expire_when_idle_or_old</code>, <code>only_direct_requests_from_this_machine_reach_the_workspace</code>)</td>
+<td>Done (hardware-backed authentication: SEC-02)</td>
+</tr>
+<tr>
+<td>SEC-04</td>
+<td>No tracking, no remote fonts, no raw queries/reading history collected</td>
+<td>M2</td>
+<td>web, node</td>
+<td>no analytics/ads/remote fonts; node logs route templates only; A11 zero network responses; <code>library.spec.ts</code> privacy assertion</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>SEC-05</td>
+<td>Health, readiness, queue, audit age, coverage, backlog, space, sync lag metrics</td>
+<td>M3/M4</td>
+<td>node</td>
+<td><code>/api/v1/health</code> (readiness, verification age, damaged backlog, last scrub/repair, offline copies by state with the next due date, free space loopback-only, collections per placement status and peers checked, followed collections per state with the largest lag and the oldest success), <code>/api/v1/ready</code>; review queue and repair backlog in the curator workspace; alert thresholds in OPERATOR.md</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>SEC-06</td>
+<td>Runbooks for corruption, deletion, key loss, failed updates, disk, network, disputes, exit, clean media</td>
+<td>M3</td>
+<td>docs</td>
+<td>docs/RECOVERY.md (all listed cases, including the failed-update table), OPERATOR.md (update installation, smoke test, rollback)</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>SEC-07</td>
+<td>Packages, containers, SBOM, checksums, signed releases, upgrade/rollback</td>
+<td>M7</td>
+<td>deploy, update</td>
+<td>container image (non-root, read-only root, no capabilities, health check), sandboxed systemd unit, CycloneDX SBOM and license inventory with drift check (<code>scripts/sbom.mjs</code>), <code>scripts/release.mjs</code> (archive, SHA256SUMS, notes, optional TUF publication), reproducible profile (identical Linux builds), upgrade and rollback notes (<code>deploy/README.md</code>), <code>docs/RELEASE-CHECKLIST.md</code></td>
+<td>Partial (no release signed with project keys: owner decision)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="scale-governance-evidence-1417">Scale, governance, evidence (§14–§17)<a class="headerlink" href="#scale-governance-evidence-1417" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+<th>MS</th>
+<th>Owner</th>
+<th>Evidence</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SC-01</td>
+<td>Reproducible capacity model with formulas and sample inputs</td>
+<td>M7</td>
+<td>tools, docs</td>
+<td>formulas and worked examples in OPERATOR.md; <code>4eve capacity</code> (replicas, installed space, transfer and read times, committed versus volunteer capacity, cost lines from stated rates) reproduces the specification's example (<code>capacity.rs</code> tests)</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>SC-02</td>
+<td>Funding, governance, succession, appeals documentation</td>
+<td>M7</td>
+<td>docs</td>
+<td>docs/GOVERNANCE.md (proposal with owner decisions), docs/SUCCESSION.md</td>
+<td>Partial</td>
+</tr>
+<tr>
+<td>T-01</td>
+<td>Deterministic fixtures, temp dirs, local identities, isolated nodes</td>
+<td>M1</td>
+<td>tests</td>
+<td>all tests use tempdirs</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>T-02</td>
+<td>Demo collection ≥12 works incl. EN/RO, editions, translation, OCR scan, EPUB, PDF, metadata-only, restricted, correction, withdrawal, expiry</td>
+<td>M1</td>
+<td>cli</td>
+<td><code>4eve demo</code> (13 works, 16 editions)</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>T-03</td>
+<td>Controllable clock incl. backward and unknown time</td>
+<td>M1</td>
+<td>core, policy</td>
+<td>clock + policy tests; <code>FOUR_EVE_SIMULATED_TIME</code></td>
+<td>Done</td>
+</tr>
+<tr>
+<td>T-04</td>
+<td>Native test harness for desktop and mobile</td>
+<td>M5</td>
+<td>apps/desktop, apps/mobile</td>
+<td><code>apps/desktop/tests/desktop.e2e.mjs</code>: WebDriver through the real app window (tauri-driver with Edge WebDriver on Windows, WebKitWebDriver on Linux), fresh demo, isolated configuration and web view profile, axe; <code>apps/mobile/tests/mobile.e2e.mjs</code>: adb and UI Automator through the real app on an Android emulator (never a physical device), a fresh demo node reached through <code>adb reverse</code>, app data cleared first; both run by <code>verify.mjs</code></td>
+<td>Partial (no harness for macOS or iOS)</td>
+</tr>
+<tr>
+<td>RF-1..RF-6</td>
+<td>Mandatory recovery fixture steps 1–6</td>
+<td>M1</td>
+<td>cli</td>
+<td><code>crates/cli/tests/recovery_fixture.rs</code></td>
+<td>Done</td>
+</tr>
+<tr>
+<td>A01–A15</td>
+<td>Required system scenarios</td>
+<td>M1–M7</td>
+<td>all</td>
+<td>see STATUS scenario table</td>
+<td>Partial</td>
+</tr>
+<tr>
+<td>BENCH-01</td>
+<td>Pilot benchmarks on a declared machine with distributions</td>
+<td>M7</td>
+<td>tools</td>
+<td><code>scripts/bench/run.py</code> (real CLI and node; GNU time; <code>--search-only</code>); docs/BENCHMARKS.md: 1,000 records with files and 100,000 metadata records on a declared machine, distributions for search, CPU and peak memory per step, storage; the three targets met under the stated workload; four scale fixes found and verified</td>
+<td>Partial (synthetic, one x86-64 machine, one client; no files at 100,000; no physical-scale restoration or ARM64 hardware)</td>
+</tr>
+<tr>
+<td>DOC-01</td>
+<td>README, PRODUCT, ARCHITECTURE, DECISIONS, STATUS, guides, SECURITY, threat model, changelog</td>
+<td>M0–M7</td>
+<td>docs</td>
+<td>README, PRODUCT, ARCHITECTURE (diagrams), DECISIONS, STATUS, READER, CURATOR, OPERATOR, RECOVERY, SUCCESSION, RIGHTS, PRIVACY, ACCESSIBILITY, I18N, GOVERNANCE, SECURITY, THREAT-MODEL, CONTRIBUTING, CODE_OF_CONDUCT, CHANGELOG, COMPATIBILITY (versioning and deprecation), RELEASE-CHECKLIST, BUILD, DEPENDENCIES (generated), sample configuration (<code>docs/examples</code>, <code>deploy/systemd/4eve-node.env.example</code>)</td>
+<td>Done (governance adoption of the compatibility windows: owner decision)</td>
+</tr>
+<tr>
+<td>VER-01</td>
+<td>Top-level verify command with faster subsets; no hidden skips</td>
+<td>M0</td>
+<td>scripts</td>
+<td><code>node scripts/verify.mjs</code> (28 steps, desktop and mobile included) and <code>--fast</code>; summary lists steps not run and why</td>
+<td>Done</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../STATUS/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Status and evidence">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Status and evidence
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../BENCHMARKS/" class="md-footer__link md-footer__link--next" aria-label="Next: Benchmarks">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Benchmarks
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Code under the Apache License 2.0 · documentation under CC BY 4.0 · test vectors and fixtures under CC0 1.0
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/dragoscv/4eve-library" target="_blank" rel="noopener" title="Source code, issues and releases on GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "content.tabs.link", "navigation.footer", "navigation.indexes", "navigation.instant", "navigation.sections", "navigation.tabs", "navigation.top", "search.highlight", "search.suggest", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../assets/mermaid.min.js"></script>
+      
+    
+  </body>
+</html>

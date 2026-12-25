@@ -1,0 +1,134 @@
+/* 4Eve Library documentation site: the web app's colors (teal, cream, gold), system fonts only. */
+:root {
+  --fe-teal: #0b5a5b;
+  --fe-teal-light: #2f7f80;
+  --fe-teal-dark: #073f40;
+  --fe-cream: #f8f4ec;
+  --fe-gold: #b7791f;
+  --fe-book: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+}
+
+[data-md-color-primary="custom"] {
+  --md-primary-fg-color: var(--fe-teal);
+  --md-primary-fg-color--light: var(--fe-teal-light);
+  --md-primary-fg-color--dark: var(--fe-teal-dark);
+  --md-primary-bg-color: #fff;
+  --md-primary-bg-color--light: #ffffffb3;
+}
+
+[data-md-color-accent="custom"] {
+  --md-accent-fg-color: var(--fe-gold);
+  --md-accent-fg-color--transparent: #b7791f1a;
+  --md-accent-bg-color: #fff;
+  --md-accent-bg-color--light: #ffffffb3;
+}
+
+[data-md-color-scheme="slate"] {
+  --md-hue: 185;
+  --md-typeset-a-color: #6ec9c7;
+}
+
+[data-md-color-scheme="slate"][data-md-color-accent="custom"] {
+  --md-accent-fg-color: #e3a64a;
+}
+
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3 {
+  font-family: var(--fe-book);
+  font-weight: 600;
+}
+
+.md-typeset h1 {
+  color: var(--md-default-fg-color);
+}
+
+/* Home page */
+.fe-hero {
+  text-align: center;
+  padding: 2.4rem 1rem 1.6rem;
+  margin-bottom: 1rem;
+  border-radius: 0.8rem;
+  background: linear-gradient(180deg, var(--fe-cream), transparent);
+}
+
+[data-md-color-scheme="slate"] .fe-hero {
+  background: linear-gradient(180deg, #0b5a5b59, transparent);
+}
+
+.md-typeset .fe-hero h1 {
+  font-size: 2.6rem;
+  margin: 0.4rem 0 0.2rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.md-typeset .fe-hero img {
+  width: 6rem;
+  height: 6rem;
+}
+
+.md-typeset .fe-tagline {
+  font-family: var(--fe-book);
+  font-size: 1.3rem;
+  font-style: italic;
+  color: var(--fe-gold);
+  margin: 0 0 1rem;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .fe-tagline {
+  color: #e3a64a;
+}
+
+.md-typeset .fe-lead {
+  max-width: 38rem;
+  margin: 0 auto 1.4rem;
+  font-size: 0.95rem;
+}
+
+.md-typeset .fe-hero .md-button {
+  margin: 0.25rem;
+}
+
+.md-typeset .fe-note {
+  font-size: 0.7rem;
+  color: var(--md-default-fg-color--light);
+}
+
+.fe-shots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 0.8rem;
+}
+
+.md-typeset .fe-shots img {
+  display: block;
+  border-radius: 0.4rem;
+  box-shadow: var(--md-shadow-z2);
+}
+
+.md-typeset .fe-shots p {
+  margin: 0;
+}
+
+/* Download page */
+.md-typeset .fe-file {
+  font-size: 0.72rem;
+  color: var(--md-default-fg-color--light);
+  overflow-wrap: anywhere;
+}
+
+.md-typeset .fe-sha,
+.md-typeset .fe-sha code {
+  font-size: 0.62rem;
+  overflow-wrap: anywhere;
+}
+
+.md-typeset .md-button {
+  margin: 0.2rem 0.4rem 0.2rem 0;
+}
+
+/* Diagrams */
+.md-typeset .mermaid {
+  text-align: center;
+}
