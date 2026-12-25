@@ -1,4 +1,5 @@
 node_modules/
-android/
-ios/
+# The native projects expo prebuild generates (not fastlane/metadata/android, the store listing).
+/android/
+/ios/
 .expo/

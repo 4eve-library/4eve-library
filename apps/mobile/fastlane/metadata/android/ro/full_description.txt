@@ -1,0 +1,22 @@
+4Eve Library este cititorul pentru bibliotecile 4Eve: biblioteci digitale publice construite astfel încât oricine să le poată verifica, copia, recupera și citi offline, chiar și fără oamenii care le-au pornit.
+
+Scrie adresa unei biblioteci, răsfoiește-i colecțiile, caută titluri, persoane și subiecte și citește. Înainte să afișeze un text, aplicația îl verifică cu suma de control publicată în versiunea semnată a bibliotecii, așa că citești exact ce a publicat biblioteca.
+
+EDIȚIILE TALE, CU TINE
+• Salvează pe telefon sau pe tabletă edițiile pe care le alegi. Fiecare fișier este verificat când se salvează.
+• Citește-le fără conexiune. Copia salvată este verificată din nou când o deschizi.
+• Când o bibliotecă retrage o ediție, aplicația îți șterge copia data viitoare când verifică la bibliotecă.
+
+CONFIDENȚIALITATE DIN CONSTRUCȚIE
+• Fără cont, fără analiză de utilizare, fără reclame și fără urmărire.
+• Aplicația contactează doar adresa bibliotecii pe care o introduci, prin HTTPS.
+• Adresa, limba aleasă și edițiile salvate rămân pe dispozitivul tău și nu intră în copiile de siguranță ale dispozitivului.
+
+ÎN ROMÂNĂ ȘI ÎN ENGLEZĂ
+Alege limba din Setări; alegerea rămâne pe dispozitivul tău.
+
+DE CE AI NEVOIE
+Aplicația citește dintr-un nod de bibliotecă 4Eve. Folosește adresa unei biblioteci care are unul sau pornește-ți propriul nod cu programul gratuit 4eve pentru Windows, macOS și Linux. Aplicația citește edițiile în text simplu; edițiile EPUB și PDF se deschid în cititorul web al bibliotecii sau în aplicația 4Eve Library pentru calculator.
+
+LIBER ȘI DESCHIS
+4Eve Library este software liber (licența Apache 2.0). Codul sursă, specificația formatului, ghidurile și uneltele independente de recuperare se află la https://github.com/4eve-library/4eve-library

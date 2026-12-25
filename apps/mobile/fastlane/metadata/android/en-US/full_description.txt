@@ -1,0 +1,22 @@
+4Eve Library is the reader for 4Eve libraries: public digital libraries built so that anyone can check them, copy them, recover them and read them offline, even without the people who started them.
+
+Enter the address of a library, browse its collections, search titles, people and subjects, and read. Before a text is shown, the app checks it against the checksum published in the library's signed release, so you read exactly what the library published.
+
+KEEP EDITIONS WITH YOU
+• Save the editions you choose on your phone or tablet. Every file is checked as it is saved.
+• Read them without a connection. The saved copy is checked again when you open it.
+• When a library withdraws an edition, the app removes your copy the next time it checks with the library.
+
+PRIVATE BY DESIGN
+• No account, no analytics, no advertising and no tracking.
+• The app contacts only the library address you enter, over HTTPS.
+• The address, your language and your saved editions stay on your device and are left out of device backups.
+
+ENGLISH AND ROMANIAN
+Choose the language in Settings; the choice is kept on your device.
+
+WHAT YOU NEED
+The app reads from a 4Eve library node. Use the address of a library that runs one, or run your own with the free 4eve software for Windows, macOS and Linux. The app reads plain-text editions; EPUB and PDF editions open in the library's web reader or in the 4Eve Library desktop app.
+
+FREE AND OPEN
+4Eve Library is free software (Apache License 2.0). The source code, the format specification, the guides and the independent recovery tools are at https://github.com/4eve-library/4eve-library

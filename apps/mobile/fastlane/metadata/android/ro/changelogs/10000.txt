@@ -1,0 +1,1 @@
+Prima versiune stabilă: colecțiile unei biblioteci, căutare și lectură, cu fiecare fișier verificat după suma de control publicată; ediții salvate pe dispozitiv și citite offline; română și engleză.

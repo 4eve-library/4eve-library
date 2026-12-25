@@ -1,0 +1,1 @@
+First stable release: a library's collections, search and reading, with every file checked against its published checksum; editions saved on the device and read offline; English and Romanian.
