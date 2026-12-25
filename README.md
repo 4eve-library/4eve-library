@@ -8,7 +8,6 @@
 <p align="center"><em>Read today. Preserve for tomorrow.</em></p>
 
 <p align="center">
-  <a href="https://github.com/dragoscv/4eve-library/actions/workflows/verify.yml"><img alt="verify" src="https://github.com/dragoscv/4eve-library/actions/workflows/verify.yml/badge.svg"></a>
   <a href="https://github.com/dragoscv/4eve-library/releases/latest"><img alt="latest release" src="https://img.shields.io/github/v/release/dragoscv/4eve-library?color=0b5a5b&amp;label=release"></a>
   <a href="LICENSE"><img alt="code license: Apache-2.0" src="https://img.shields.io/badge/code-Apache--2.0-0b5a5b"></a>
   <a href="docs/LICENSING.md"><img alt="docs license: CC BY 4.0" src="https://img.shields.io/badge/docs-CC%20BY%204.0-b7791f"></a>

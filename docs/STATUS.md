@@ -295,8 +295,9 @@ bit-for-bit identical to the published one (SHA-256
 ## Next executable steps
 
 1. Once GitHub Actions runs for the account: let `verify` run on its four platforms and record the
-   results here; switch Pages back to the `pages` workflow (`build_type=workflow`); publish 1.0.1
-   through the `release` workflow (macOS builds, attestations, desktop packages built on Ubuntu 22.04).
+   results here, and add its status badge back to the README; switch Pages back to the `pages`
+   workflow (`build_type=workflow`); publish 1.0.1 through the `release` workflow (macOS builds,
+   attestations, desktop packages built on Ubuntu 22.04).
 2. M5: iOS and the desktop app on macOS need a Mac (or the CI runners above); physical phones and
    real ARM64 hardware need devices. The same journeys apply (`apps/mobile/tests/mobile.e2e.mjs`
    drives emulators only by design).
