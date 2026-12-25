@@ -79,9 +79,11 @@ jobs:
       - name: Python packages for the independent verifier, the interoperability validators and the documentation site
         run: |
           python -m pip install cryptography -r site/requirements.txt
-          python -m venv target/interop/venv
-          if [ "$RUNNER_OS" = "Windows" ]; then VENV_PY=target/interop/venv/Scripts/python; else VENV_PY=target/interop/venv/bin/python; fi
+          # Outside target/, which the Rust cache saves and prunes.
+          python -m venv "$RUNNER_TEMP/interop-venv"
+          if [ "$RUNNER_OS" = "Windows" ]; then VENV_PY="$RUNNER_TEMP/interop-venv/Scripts/python.exe"; else VENV_PY="$RUNNER_TEMP/interop-venv/bin/python"; fi
           "$VENV_PY" -m pip install -r tools/interop/requirements.txt
+          echo "INTEROP_PYTHON=$VENV_PY" >> "$GITHUB_ENV"
       - name: JavaScript dependencies
         run: pnpm install --frozen-lockfile
       - name: Mobile app dependencies (its own npm lockfile)
